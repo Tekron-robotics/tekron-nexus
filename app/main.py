@@ -4,7 +4,7 @@ from pathlib import Path
 from typing import Optional
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
-from pydantic import BaseModel, Field, HttpUrl
+from pydantic import BaseModel, Field\nfrom app.sources import search_ted, search_sam
 
 DB_PATH = os.getenv('NEXUS_DB', 'nexus.db')
 app = FastAPI(title='TEKRON NEXUS', version='0.1.0', description='Global deal intelligence and autonomous commerce workspace')
@@ -153,3 +153,56 @@ def summary():
 @app.get('/', response_class=HTMLResponse)
 def dashboard():
     return '''<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TEKRON NEXUS</title><style>body{margin:0;background:#101216;color:#f4f4f4;font:15px Arial}header{padding:26px 5%;background:#191d23;border-bottom:3px solid #f36b21}h1{margin:0;color:#ff792e;letter-spacing:2px}main{padding:25px 5%;max-width:1200px;margin:auto}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}.card{background:#1b2028;padding:18px;border:1px solid #343b45;border-radius:10px}.num{font-size:28px;color:#ff792e;font-weight:bold}table{width:100%;border-collapse:collapse;margin-top:18px}td,th{text-align:left;padding:12px;border-bottom:1px solid #343b45}button{background:#f36b21;color:#111;border:0;padding:10px 14px;border-radius:6px;font-weight:bold;cursor:pointer}input,textarea{background:#11151a;color:#fff;border:1px solid #48515d;padding:10px;border-radius:6px;width:100%;box-sizing:border-box;margin:5px 0 12px}.muted{color:#aab2bd}.pill{color:#ff9b62}</style></head><body><header><h1>TEKRON NEXUS</h1><div class="muted">Find the Opportunity. Make the Connection. Close the Deal.</div></header><main><div class="cards" id="stats"></div><h2>Opportunity pipeline</h2><p class="muted">Only verified source records are labelled verified. Draft outreach is not sent automatically.</p><table><thead><tr><th>Opportunity</th><th>Buyer</th><th>Value</th><th>Score</th><th>Status</th><th>Evidence</th></tr></thead><tbody id="rows"></tbody></table><h2>Add opportunity</h2><form id="form"><label>Title</label><input name="title" required minlength="3"><label>Buyer / organization</label><input name="buyer"><label>Source URL</label><input name="source_url" type="url"><label>Estimated value (numeric)</label><input name="estimated_value" type="number" min="0" step="0.01"><label>Currency</label><input name="currency" value="USD"><label>Region</label><input name="region"><label>Category</label><input name="category"><label>Deadline</label><input name="deadline" placeholder="YYYY-MM-DD"><label>Description</label><textarea name="description" rows="3"></textarea><button>Add to pipeline</button></form><p id="msg" class="muted"></p></main><script>async function load(){let s=await fetch('/api/summary').then(r=>r.json());document.getElementById('stats').innerHTML=[['Opportunities',s.opportunities],['Verified',s.verified_opportunities],['Qualified',s.qualified_pipeline],['Outreach drafts',s.outreach_drafts],['Tracked value',s.tracked_estimated_value.toLocaleString()]].map(x=>`<div class="card"><div class="muted">${x[0]}</div><div class="num">${x[1]}</div></div>`).join('');let a=await fetch('/api/opportunities').then(r=>r.json());document.getElementById('rows').innerHTML=a.map(o=>`<tr><td>${esc(o.title)}</td><td>${esc(o.buyer||'—')}</td><td>${o.currency} ${o.estimated_value??'—'}</td><td>${o.score}</td><td>${o.status}</td><td class="pill">${o.verification}</td></tr>`).join('')||'<tr><td colspan="6">No opportunities yet. Add one below.</td></tr>'}function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}document.getElementById('form').addEventListener('submit',async e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));d.estimated_value=d.estimated_value?Number(d.estimated_value):null;let r=await fetch('/api/opportunities',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});let j=await r.json();document.getElementById('msg').textContent=r.ok?'Opportunity added. ID: '+j.id:(j.detail||'Unable to save');if(r.ok){e.target.reset();load()}});load();</script></body></html>'''
+
+
+@app.get('/api/sources')
+def source_status():
+    return {
+        'sources': [
+            {'name': 'TED', 'region': 'European Union', 'authentication': 'Not required for published-notice search', 'status': 'available'},
+            {'name': 'SAM.gov', 'region': 'United States federal', 'authentication': 'SAM_API_KEY required', 'status': 'configured' if os.getenv('SAM_API_KEY') else 'awaiting_api_key'}
+        ]
+    }
+
+
+async def _import_source_records(records):
+    imported = 0
+    duplicates = 0
+    now = datetime.now(timezone.utc).isoformat()
+    with db() as c:
+        for item in records:
+            item['score'] = score_opportunity(item)
+            try:
+                c.execute(
+                    'INSERT INTO opportunities VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                    (str(uuid.uuid4()), item['title'], item['buyer'], item['source'], item['source_url'],
+                     item['region'], item['category'], item['estimated_value'], item['currency'],
+                     item['deadline'], item['description'], 'discovered', 'unverified',
+                     item['score'], now, now)
+                )
+                imported += 1
+            except sqlite3.IntegrityError:
+                duplicates += 1
+    return {'imported': imported, 'duplicates_skipped': duplicates, 'returned_by_source': len(records)}
+
+
+@app.post('/api/sources/ted/search')
+async def import_ted(query: str, limit: int = 50):
+    try:
+        records = await search_ted(query, limit)
+        result = await _import_source_records(records)
+        return {'source': 'TED', 'query': query, **result}
+    except Exception as exc:
+        raise HTTPException(502, f'TED source request failed: {type(exc).__name__}: {exc}')
+
+
+@app.post('/api/sources/sam/search')
+async def import_sam(keyword: str = '', limit: int = 50):
+    try:
+        records = await search_sam(keyword, limit)
+        result = await _import_source_records(records)
+        return {'source': 'SAM.gov', 'keyword': keyword, **result}
+    except RuntimeError as exc:
+        raise HTTPException(503, str(exc))
+    except Exception as exc:
+        raise HTTPException(502, f'SAM.gov source request failed: {type(exc).__name__}: {exc}')
