@@ -37,3 +37,27 @@ An opportunity is not a buyer commitment; an estimated procurement value is not 
 5. Add cloud deployment with managed PostgreSQL and worker processes.
 
 No paid API key is required for the current MVP. Live procurement connectors and cloud hosting are not yet configured.
+
+
+## Live procurement source connectors
+
+The API now includes two source adapters:
+
+- **TED (EU):** public search of published procurement notices. Official documentation says the published-notice Search API is anonymous and uses `POST /v3/notices/search`.
+- **SAM.gov (U.S. federal):** current opportunity search. The official public API requires a SAM.gov public API key and mandatory posted-date range parameters.
+
+### Endpoints
+
+- `GET /api/sources` — connector readiness and authentication requirements.
+- `POST /api/sources/ted/search?query=...` — search TED and import returned notices.
+- `POST /api/sources/sam/search?keyword=...` — search SAM.gov and import returned notices.
+
+Imported records are always marked `unverified` until a human or a future source-validation process checks the original notice. Duplicate source URLs are skipped. The SAM.gov adapter requires `SAM_API_KEY` in the server environment; never commit this key to Git.
+
+Official API references:
+- TED Search API: https://docs.ted.europa.eu/api/latest/search.html
+- SAM.gov Get Opportunities Public API: https://open.gsa.gov/api/get-opportunities-public-api/
+
+### Important current limitation
+
+The source adapters have been committed, but live API response compatibility and a successful GitHub Actions test run have not yet been verified. Do not treat imported results as validated bid opportunities until the original notice, eligibility, deadlines, and buyer details are checked.
