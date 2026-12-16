@@ -82,7 +82,7 @@ def create_opportunity(data: OpportunityIn):
     oid = str(uuid.uuid4())
     try:
         with db() as c:
-            c.execute('INSERT INTO opportunities VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', (oid,item['title'],item['buyer'],item['source'],item['source_url'],item['region'],item['category'],item['estimated_value'],item['currency'],item['deadline'],item['description'],'discovered',item['verification'],item['score'],now,now))
+            c.execute('INSERT INTO opportunities VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', (oid,item['title'],item['buyer'],item['source'],item['source_url'],item['region'],item['category'],item['estimated_value'],item['currency'],item['deadline'],item['description'],'discovered',item['verification'],item['score'],now,now))
     except sqlite3.IntegrityError:
         raise HTTPException(409, 'An opportunity with this source URL already exists.')
     return {'id':oid, **item, 'status':'discovered','created_at':now}
