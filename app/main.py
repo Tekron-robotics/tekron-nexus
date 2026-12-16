@@ -1,0 +1,155 @@
+import os, sqlite3, json, uuid
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Optional
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import HTMLResponse
+from pydantic import BaseModel, Field, HttpUrl
+
+DB_PATH = os.getenv('NEXUS_DB', 'nexus.db')
+app = FastAPI(title='TEKRON NEXUS', version='0.1.0', description='Global deal intelligence and autonomous commerce workspace')
+
+def db():
+    con = sqlite3.connect(DB_PATH)
+    con.row_factory = sqlite3.Row
+    return con
+
+def init_db():
+    with db() as c:
+        c.executescript('''
+        CREATE TABLE IF NOT EXISTS opportunities(id TEXT PRIMARY KEY,title TEXT NOT NULL,buyer TEXT,source TEXT,source_url TEXT,region TEXT,category TEXT,estimated_value REAL,currency TEXT DEFAULT 'USD',deadline TEXT,description TEXT,status TEXT DEFAULT 'discovered',verification TEXT DEFAULT 'unverified',score INTEGER DEFAULT 0,created_at TEXT NOT NULL,updated_at TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS contacts(id TEXT PRIMARY KEY,opportunity_id TEXT,name TEXT,organization TEXT,title TEXT,email TEXT,source_url TEXT,verified INTEGER DEFAULT 0,notes TEXT,created_at TEXT NOT NULL,FOREIGN KEY(opportunity_id) REFERENCES opportunities(id));
+        CREATE TABLE IF NOT EXISTS outreach(id TEXT PRIMARY KEY,opportunity_id TEXT,contact_id TEXT,channel TEXT DEFAULT 'email',subject TEXT,body TEXT,status TEXT DEFAULT 'draft',created_at TEXT NOT NULL,FOREIGN KEY(opportunity_id) REFERENCES opportunities(id),FOREIGN KEY(contact_id) REFERENCES contacts(id));
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_opp_url ON opportunities(source_url) WHERE source_url IS NOT NULL AND source_url <> '';
+        ''')
+
+@app.on_event('startup')
+def startup(): init_db()
+
+class OpportunityIn(BaseModel):
+    title: str = Field(min_length=3, max_length=300)
+    buyer: Optional[str] = None
+    source: Optional[str] = None
+    source_url: Optional[str] = None
+    region: Optional[str] = None
+    category: Optional[str] = None
+    estimated_value: Optional[float] = Field(default=None, ge=0)
+    currency: str = 'USD'
+    deadline: Optional[str] = None
+    description: Optional[str] = None
+    verification: str = 'unverified'
+
+class ContactIn(BaseModel):
+    opportunity_id: str
+    name: Optional[str] = None
+    organization: Optional[str] = None
+    title: Optional[str] = None
+    email: Optional[str] = None
+    source_url: Optional[str] = None
+    verified: bool = False
+    notes: Optional[str] = None
+
+class OutreachIn(BaseModel):
+    opportunity_id: str
+    contact_id: Optional[str] = None
+    subject: str
+    body: str
+
+class StatusIn(BaseModel): status: str
+
+def score_opportunity(o):
+    score = 0
+    value = o.get('estimated_value')
+    if value is not None: score += 25 if value >= 1000000 else 18 if value >= 100000 else 10 if value >= 10000 else 4
+    if o.get('deadline'): score += 10
+    if o.get('buyer'): score += 10
+    if o.get('source_url'): score += 10
+    if o.get('description'): score += 10
+    if o.get('verification') == 'verified': score += 20
+    if o.get('category'): score += 5
+    return min(score, 100)
+
+def rowdict(row): return dict(row) if row else None
+
+@app.get('/health')
+def health(): return {'status':'ok','app':'TEKRON NEXUS','version':'0.1.0'}
+
+@app.post('/api/opportunities')
+def create_opportunity(data: OpportunityIn):
+    now = datetime.now(timezone.utc).isoformat()
+    item = data.model_dump()
+    item['score'] = score_opportunity(item)
+    oid = str(uuid.uuid4())
+    try:
+        with db() as c:
+            c.execute('INSERT INTO opportunities VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', (oid,item['title'],item['buyer'],item['source'],item['source_url'],item['region'],item['category'],item['estimated_value'],item['currency'],item['deadline'],item['description'],'discovered',item['verification'],item['score'],now,now))
+    except sqlite3.IntegrityError:
+        raise HTTPException(409, 'An opportunity with this source URL already exists.')
+    return {'id':oid, **item, 'status':'discovered','created_at':now}
+
+@app.get('/api/opportunities')
+def list_opportunities(q: Optional[str]=None, status: Optional[str]=None, limit: int=100):
+    sql = 'SELECT * FROM opportunities WHERE 1=1'; args=[]
+    if q: sql += ' AND (title LIKE ? OR buyer LIKE ? OR description LIKE ?)'; args += [f'%{q}%']*3
+    if status: sql += ' AND status=?'; args.append(status)
+    sql += ' ORDER BY score DESC, created_at DESC LIMIT ?'; args.append(min(max(limit,1),500))
+    with db() as c: return [rowdict(r) for r in c.execute(sql,args).fetchall()]
+
+@app.get('/api/opportunities/{oid}')
+def get_opportunity(oid: str):
+    with db() as c: r=c.execute('SELECT * FROM opportunities WHERE id=?',(oid,)).fetchone()
+    if not r: raise HTTPException(404,'Opportunity not found')
+    return rowdict(r)
+
+@app.patch('/api/opportunities/{oid}/status')
+def update_opportunity_status(oid: str, data: StatusIn):
+    allowed={'discovered','researching','qualified','outreach_ready','in_discussion','proposal_sent','won','lost','on_hold'}
+    if data.status not in allowed: raise HTTPException(400,'Invalid status')
+    with db() as c:
+        cur=c.execute('UPDATE opportunities SET status=?,updated_at=? WHERE id=?',(data.status,datetime.now(timezone.utc).isoformat(),oid))
+        if not cur.rowcount: raise HTTPException(404,'Opportunity not found')
+    return {'id':oid,'status':data.status}
+
+@app.post('/api/contacts')
+def create_contact(data: ContactIn):
+    cid=str(uuid.uuid4()); now=datetime.now(timezone.utc).isoformat()
+    with db() as c:
+        if not c.execute('SELECT 1 FROM opportunities WHERE id=?',(data.opportunity_id,)).fetchone(): raise HTTPException(404,'Opportunity not found')
+        c.execute('INSERT INTO contacts VALUES (?,?,?,?,?,?,?,?,?,?)',(cid,data.opportunity_id,data.name,data.organization,data.title,data.email,data.source_url,int(data.verified),data.notes,now))
+    return {'id':cid,**data.model_dump(),'created_at':now}
+
+@app.get('/api/contacts')
+def list_contacts(opportunity_id: Optional[str]=None):
+    with db() as c:
+        if opportunity_id: rows=c.execute('SELECT * FROM contacts WHERE opportunity_id=? ORDER BY created_at DESC',(opportunity_id,)).fetchall()
+        else: rows=c.execute('SELECT * FROM contacts ORDER BY created_at DESC').fetchall()
+    return [rowdict(r) for r in rows]
+
+@app.post('/api/outreach')
+def create_outreach(data: OutreachIn):
+    rid=str(uuid.uuid4()); now=datetime.now(timezone.utc).isoformat()
+    with db() as c:
+        if not c.execute('SELECT 1 FROM opportunities WHERE id=?',(data.opportunity_id,)).fetchone(): raise HTTPException(404,'Opportunity not found')
+        if data.contact_id and not c.execute('SELECT 1 FROM contacts WHERE id=? AND opportunity_id=?',(data.contact_id,data.opportunity_id)).fetchone(): raise HTTPException(400,'Contact does not belong to this opportunity')
+        c.execute('INSERT INTO outreach VALUES (?,?,?,?,?,?,?,?)',(rid,data.opportunity_id,data.contact_id,'email',data.subject,data.body,'draft',now))
+    return {'id':rid,'status':'draft','subject':data.subject,'body':data.body,'created_at':now}
+
+@app.get('/api/outreach')
+def list_outreach(status: Optional[str]='draft'):
+    with db() as c:
+        rows=c.execute('SELECT * FROM outreach WHERE status=? ORDER BY created_at DESC',(status,)).fetchall() if status else c.execute('SELECT * FROM outreach ORDER BY created_at DESC').fetchall()
+    return [rowdict(r) for r in rows]
+
+@app.get('/api/summary')
+def summary():
+    with db() as c:
+        total=c.execute('SELECT COUNT(*) FROM opportunities').fetchone()[0]
+        verified=c.execute("SELECT COUNT(*) FROM opportunities WHERE verification='verified'").fetchone()[0]
+        qualified=c.execute("SELECT COUNT(*) FROM opportunities WHERE status IN ('qualified','outreach_ready','in_discussion','proposal_sent')").fetchone()[0]
+        drafts=c.execute("SELECT COUNT(*) FROM outreach WHERE status='draft'").fetchone()[0]
+        value=c.execute("SELECT COALESCE(SUM(estimated_value),0) FROM opportunities WHERE status NOT IN ('lost')").fetchone()[0]
+    return {'opportunities':total,'verified_opportunities':verified,'qualified_pipeline':qualified,'outreach_drafts':drafts,'tracked_estimated_value':value,'currency_note':'Values may use mixed currencies; normalize before aggregating.'}
+
+@app.get('/', response_class=HTMLResponse)
+def dashboard():
+    return '''<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TEKRON NEXUS</title><style>body{margin:0;background:#101216;color:#f4f4f4;font:15px Arial}header{padding:26px 5%;background:#191d23;border-bottom:3px solid #f36b21}h1{margin:0;color:#ff792e;letter-spacing:2px}main{padding:25px 5%;max-width:1200px;margin:auto}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}.card{background:#1b2028;padding:18px;border:1px solid #343b45;border-radius:10px}.num{font-size:28px;color:#ff792e;font-weight:bold}table{width:100%;border-collapse:collapse;margin-top:18px}td,th{text-align:left;padding:12px;border-bottom:1px solid #343b45}button{background:#f36b21;color:#111;border:0;padding:10px 14px;border-radius:6px;font-weight:bold;cursor:pointer}input,textarea{background:#11151a;color:#fff;border:1px solid #48515d;padding:10px;border-radius:6px;width:100%;box-sizing:border-box;margin:5px 0 12px}.muted{color:#aab2bd}.pill{color:#ff9b62}</style></head><body><header><h1>TEKRON NEXUS</h1><div class="muted">Find the Opportunity. Make the Connection. Close the Deal.</div></header><main><div class="cards" id="stats"></div><h2>Opportunity pipeline</h2><p class="muted">Only verified source records are labelled verified. Draft outreach is not sent automatically.</p><table><thead><tr><th>Opportunity</th><th>Buyer</th><th>Value</th><th>Score</th><th>Status</th><th>Evidence</th></tr></thead><tbody id="rows"></tbody></table><h2>Add opportunity</h2><form id="form"><label>Title</label><input name="title" required minlength="3"><label>Buyer / organization</label><input name="buyer"><label>Source URL</label><input name="source_url" type="url"><label>Estimated value (numeric)</label><input name="estimated_value" type="number" min="0" step="0.01"><label>Currency</label><input name="currency" value="USD"><label>Region</label><input name="region"><label>Category</label><input name="category"><label>Deadline</label><input name="deadline" placeholder="YYYY-MM-DD"><label>Description</label><textarea name="description" rows="3"></textarea><button>Add to pipeline</button></form><p id="msg" class="muted"></p></main><script>async function load(){let s=await fetch('/api/summary').then(r=>r.json());document.getElementById('stats').innerHTML=[['Opportunities',s.opportunities],['Verified',s.verified_opportunities],['Qualified',s.qualified_pipeline],['Outreach drafts',s.outreach_drafts],['Tracked value',s.tracked_estimated_value.toLocaleString()]].map(x=>`<div class="card"><div class="muted">${x[0]}</div><div class="num">${x[1]}</div></div>`).join('');let a=await fetch('/api/opportunities').then(r=>r.json());document.getElementById('rows').innerHTML=a.map(o=>`<tr><td>${esc(o.title)}</td><td>${esc(o.buyer||'—')}</td><td>${o.currency} ${o.estimated_value??'—'}</td><td>${o.score}</td><td>${o.status}</td><td class="pill">${o.verification}</td></tr>`).join('')||'<tr><td colspan="6">No opportunities yet. Add one below.</td></tr>'}function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}document.getElementById('form').addEventListener('submit',async e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));d.estimated_value=d.estimated_value?Number(d.estimated_value):null;let r=await fetch('/api/opportunities',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});let j=await r.json();document.getElementById('msg').textContent=r.ok?'Opportunity added. ID: '+j.id:(j.detail||'Unable to save');if(r.ok){e.target.reset();load()}});load();</script></body></html>'''
