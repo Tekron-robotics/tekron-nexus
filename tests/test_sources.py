@@ -28,3 +28,38 @@ def test_sam_normalization_uses_official_notice_reference():
     assert item["buyer"] == "Example Department"
     assert item["source_url"] == "https://sam.gov/opp/abc123/view"
     assert item["verification"] == "unverified"
+
+
+def test_combined_discovery_imports_available_sources(client, monkeypatch):
+    async def ted(query, limit):
+        return [{
+            "title": "EU robotics inspection contract",
+            "buyer": "EU Utility",
+            "source": "TED",
+            "source_url": "https://ted.example/notice/1",
+            "region": "EU",
+            "category": "Public procurement",
+            "estimated_value": None,
+            "currency": "EUR",
+            "deadline": None,
+            "description": "Robotics inspection",
+            "verification": "unverified",
+        }]
+
+    async def sam(query, limit):
+        raise RuntimeError("SAM_API_KEY is not configured")
+
+    monkeypatch.setattr(main, "search_ted", ted)
+    monkeypatch.setattr(main, "search_sam", sam)
+    response = client.post("/api/discovery/search", params={"query": "robotics"})
+    assert response.status_code == 200
+    body = response.json()
+    assert body["status"] == "ok"
+    assert body["sources"]["TED"]["imported"] == 1
+    assert body["sources"]["SAM.gov"]["status"] == "unavailable"
+    assert len(client.get("/api/opportunities").json()) == 1
+
+
+def test_combined_discovery_rejects_short_query(client):
+    response = client.post("/api/discovery/search", params={"query": " "})
+    assert response.status_code == 422
