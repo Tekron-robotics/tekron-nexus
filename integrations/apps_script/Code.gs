@@ -139,6 +139,47 @@ function searchTed(query) {
   return {returned: records.length, imported: added, duplicates: duplicates, source: "TED", note: "All notices remain unverified until the original notice is checked."};
 }
 
+
+/**
+ * Scheduled discovery entry point. Searches several commercial categories
+ * and isolates failures so one bad query does not stop the remaining searches.
+ */
+function batchSearch() {
+  const queries = [
+    "robotics", "automation", "construction", "energy",
+    "logistics", "healthcare", "utilities", "public safety"
+  ];
+  const results = [];
+  queries.forEach(query => {
+    try {
+      results.push({query: query, ok: true, result: searchTed(query)});
+    } catch (error) {
+      results.push({query: query, ok: false, error: String(error && error.message || error)});
+    }
+  });
+  return {
+    ok: results.some(x => x.ok),
+    queries: results,
+    imported: results.reduce((n, x) => n + (x.ok ? Number(x.result.imported || 0) : 0), 0),
+    failed: results.filter(x => !x.ok).length
+  };
+}
+
+/**
+ * Replaces only this project's NEXUS discovery trigger with the working
+ * batch entry point. Safe to run again: it will not create duplicates.
+ */
+function installNexusTrigger() {
+  ScriptApp.getProjectTriggers().forEach(trigger => {
+    const handler = trigger.getHandlerFunction();
+    if (handler === "searchTed" || handler === "batchSearch") {
+      ScriptApp.deleteTrigger(trigger);
+    }
+  });
+  ScriptApp.newTrigger("batchSearch").timeBased().everyHours(6).create();
+  return {ok: true, handler: "batchSearch", schedule: "every 6 hours"};
+}
+
 function addContact(input) {
   const oppId = String(input.opportunity_id || "");
   if (!rows_("Opportunities").some(x => String(x.id) === oppId)) throw new Error("Choose an existing opportunity.");
