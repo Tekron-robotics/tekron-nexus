@@ -29,3 +29,14 @@ def test_sam_normalization_uses_official_notice_reference():
     assert item["source_url"] == "https://sam.gov/opp/abc123/view"
     assert item["verification"] == "unverified"
 
+
+
+def test_ted_normalization_unwraps_currency_code_list():
+    item = normalize_ted({
+        "publication-number": "654321-2026",
+        "notice-title": "Industrial robotics equipment",
+        "total-value": "420000",
+        "total-value-cur": ["DKK"],
+    })
+    assert item["currency"] == "DKK"
+    assert item["estimated_value"] == 420000
