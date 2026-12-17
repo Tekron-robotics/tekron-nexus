@@ -112,7 +112,7 @@ async def search_ted(query: str, limit: int = 50) -> list[dict]:
         "fields": [
             "publication-number", "notice-title", "buyer-name", "buyer-country",
             "publication-date", "deadline-receipt-request", "total-value",
-            "total-value-cur", "links"
+            "total-value-cur"
         ],
         "limit": min(max(limit, 1), 100),
         "page": 1,
