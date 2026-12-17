@@ -42,6 +42,10 @@ def normalize_ted(record: dict) -> dict:
             buyer = buyer[0] if buyer else None
     value = _first(record, "estimated-value", "estimatedValue", "total-value", "totalValue")
     currency = _first(record, "estimated-value-currency", "total-value-cur", "currency", "estimatedValueCurrency") or "EUR"
+    if isinstance(currency, (list, tuple)):
+        currency = currency[0] if currency else "EUR"
+    if isinstance(currency, dict):
+        currency = _first(currency, "code", "value", "currency") or "EUR"
     if isinstance(value, dict):
         currency = _first(value, "currency") or currency
         value = _first(value, "amount", "value")
