@@ -60,4 +60,4 @@ Official API references:
 
 ### Important current limitation
 
-The source adapters have been committed, but live API response compatibility and a successful GitHub Actions test run have not yet been verified. Do not treat imported results as validated bid opportunities until the original notice, eligibility, deadlines, and buyer details are checked.
+GitHub Actions CI is passing on the current main branch (Python compile check plus 8 automated tests covering scoring, API workflows, duplicate protection, draft-only outreach, and TED/SAM normalization). Live API response compatibility and live ingestion have not yet been verified. Do not treat imported results as validated bid opportunities until the original notice, eligibility, deadlines, and buyer details are checked.
