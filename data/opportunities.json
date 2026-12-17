@@ -1,6 +1,6 @@
 {
   "product": "TEKRON NEXUS",
-  "generated_at": "2026-12-17T02:37:40.315808+00:00",
+  "generated_at": "2026-12-17T02:44:12.747733+00:00",
   "queries": [
     "robotics",
     "automation",
@@ -56,7 +56,7 @@
       "region": "DNK",
       "category": "Public procurement",
       "estimated_value": 405710.0,
-      "currency": "['DKK']",
+      "currency": "DKK",
       "deadline": null,
       "description": "TED publication reference: 424742-2026",
       "verification": "unverified"
@@ -69,7 +69,7 @@
       "region": "ROU",
       "category": "Public procurement",
       "estimated_value": 4831404.0,
-      "currency": "['RON']",
+      "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 425343-2026",
       "verification": "unverified"
@@ -82,7 +82,7 @@
       "region": "DNK",
       "category": "Public procurement",
       "estimated_value": 305000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-08-17T10:00:00Z",
       "description": "TED publication reference: 426072-2026",
       "verification": "unverified"
@@ -95,7 +95,7 @@
       "region": "HRV",
       "category": "Public procurement",
       "estimated_value": 76700.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-06-30T12:00:00+02:00",
       "description": "TED publication reference: 426185-2026",
       "verification": "unverified"
@@ -121,7 +121,7 @@
       "region": "PRT",
       "category": "Public procurement",
       "estimated_value": 223444.62,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 427315-2026",
       "verification": "unverified"
@@ -147,7 +147,7 @@
       "region": "ITA",
       "category": "Public procurement",
       "estimated_value": 1035840.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 429640-2026",
       "verification": "unverified"
@@ -160,7 +160,7 @@
       "region": "DEU",
       "category": "Public procurement",
       "estimated_value": 152700.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 432711-2026",
       "verification": "unverified"
@@ -173,7 +173,7 @@
       "region": "GRC",
       "category": "Public procurement",
       "estimated_value": 517812.71,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-07-29T15:00:00+03:00",
       "description": "TED publication reference: 432731-2026",
       "verification": "unverified"
@@ -186,7 +186,7 @@
       "region": "ROU",
       "category": "Public procurement",
       "estimated_value": 1336597.88,
-      "currency": "['RON']",
+      "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 433019-2026",
       "verification": "unverified"
@@ -199,7 +199,7 @@
       "region": "FRA",
       "category": "Public procurement",
       "estimated_value": 91500000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-07-27T12:00:00+02:00",
       "description": "TED publication reference: 434865-2026",
       "verification": "unverified"
@@ -212,7 +212,7 @@
       "region": "DEU",
       "category": "Public procurement",
       "estimated_value": 1127599.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 435179-2026",
       "verification": "unverified"
@@ -225,7 +225,7 @@
       "region": "GRC",
       "category": "Public procurement",
       "estimated_value": 97980.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 435869-2026",
       "verification": "unverified"
@@ -238,7 +238,7 @@
       "region": "HRV",
       "category": "Public procurement",
       "estimated_value": 76700.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-06-30T12:00:00+02:00",
       "description": "TED publication reference: 437784-2026",
       "verification": "unverified"
@@ -264,7 +264,7 @@
       "region": "NOR",
       "category": "Public procurement",
       "estimated_value": 5000000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 438704-2026",
       "verification": "unverified"
@@ -277,7 +277,7 @@
       "region": "IRL",
       "category": "Public procurement",
       "estimated_value": 8926800.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 441944-2026",
       "verification": "unverified"
@@ -290,7 +290,7 @@
       "region": "DEU",
       "category": "Public procurement",
       "estimated_value": null,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 443071-2026",
       "verification": "unverified"
@@ -303,7 +303,7 @@
       "region": "GRC",
       "category": "Public procurement",
       "estimated_value": 441916.16,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-07-27T15:00:00+03:00",
       "description": "TED publication reference: 445003-2026",
       "verification": "unverified"
@@ -316,7 +316,7 @@
       "region": "IRL",
       "category": "Public procurement",
       "estimated_value": 2500000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-08-04T18:00:00+01:00",
       "description": "TED publication reference: 445913-2026",
       "verification": "unverified"
@@ -329,7 +329,7 @@
       "region": "HRV",
       "category": "Public procurement",
       "estimated_value": 76700.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-07-07T12:00:00+02:00",
       "description": "TED publication reference: 446011-2026",
       "verification": "unverified"
@@ -342,7 +342,7 @@
       "region": "IRL",
       "category": "Public procurement",
       "estimated_value": 8926800.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 446484-2026",
       "verification": "unverified"
@@ -355,7 +355,7 @@
       "region": "ROU",
       "category": "Public procurement",
       "estimated_value": 48742.0,
-      "currency": "['RON']",
+      "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 447456-2026",
       "verification": "unverified"
@@ -381,7 +381,7 @@
       "region": "ESP",
       "category": "Public procurement",
       "estimated_value": 3626916.07,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 449552-2026",
       "verification": "unverified"
@@ -420,7 +420,7 @@
       "region": "PRT",
       "category": "Public procurement",
       "estimated_value": 277417.18,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 454211-2026",
       "verification": "unverified"
@@ -433,7 +433,7 @@
       "region": "NOR",
       "category": "Public procurement",
       "estimated_value": 3200000.0,
-      "currency": "['NOK']",
+      "currency": "NOK",
       "deadline": null,
       "description": "TED publication reference: 454321-2026",
       "verification": "unverified"
@@ -446,7 +446,7 @@
       "region": "IRL",
       "category": "Public procurement",
       "estimated_value": 16500.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 458546-2026",
       "verification": "unverified"
@@ -459,7 +459,7 @@
       "region": "DEU",
       "category": "Public procurement",
       "estimated_value": 350000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-08-04T12:00:00+02:00",
       "description": "TED publication reference: 460425-2026",
       "verification": "unverified"
@@ -472,7 +472,7 @@
       "region": "FIN",
       "category": "Public procurement",
       "estimated_value": 11000000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-09-04T09:00:00Z",
       "description": "TED publication reference: 461587-2026",
       "verification": "unverified"
@@ -485,7 +485,7 @@
       "region": "ITA",
       "category": "Public procurement",
       "estimated_value": 2450000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-09-04T13:00:00+01:00",
       "description": "TED publication reference: 461986-2026",
       "verification": "unverified"
@@ -498,7 +498,7 @@
       "region": "BGR",
       "category": "Public procurement",
       "estimated_value": 17039.82,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 462376-2026",
       "verification": "unverified"
@@ -511,7 +511,7 @@
       "region": "ROU",
       "category": "Public procurement",
       "estimated_value": 497740.0,
-      "currency": "['RON']",
+      "currency": "RON",
       "deadline": "2026-07-29T15:00:00+03:00",
       "description": "TED publication reference: 463206-2026",
       "verification": "unverified"
@@ -524,7 +524,7 @@
       "region": "MLT",
       "category": "Public procurement",
       "estimated_value": 679917.74,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 463529-2026",
       "verification": "unverified"
@@ -563,7 +563,7 @@
       "region": "POL",
       "category": "Public procurement",
       "estimated_value": 42808.92,
-      "currency": "['PLN']",
+      "currency": "PLN",
       "deadline": null,
       "description": "TED publication reference: 467306-2026",
       "verification": "unverified"
@@ -589,7 +589,7 @@
       "region": "HUN",
       "category": "Public procurement",
       "estimated_value": 1318733639.0,
-      "currency": "['HUF']",
+      "currency": "HUF",
       "deadline": null,
       "description": "TED publication reference: 424870-2026",
       "verification": "unverified"
@@ -602,7 +602,7 @@
       "region": "POL",
       "category": "Public procurement",
       "estimated_value": 1037742.0,
-      "currency": "['PLN']",
+      "currency": "PLN",
       "deadline": null,
       "description": "TED publication reference: 425011-2026",
       "verification": "unverified"
@@ -628,7 +628,7 @@
       "region": "NOR",
       "category": "Public procurement",
       "estimated_value": 4500000.0,
-      "currency": "['NOK']",
+      "currency": "NOK",
       "deadline": "2026-08-06T12:00:00+02:00",
       "description": "TED publication reference: 425083-2026",
       "verification": "unverified"
@@ -667,7 +667,7 @@
       "region": "NLD",
       "category": "Public procurement",
       "estimated_value": 1500000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-10-26T12:00:00+01:00",
       "description": "TED publication reference: 425631-2026",
       "verification": "unverified"
@@ -680,7 +680,7 @@
       "region": "POL",
       "category": "Public procurement",
       "estimated_value": 4940523.5,
-      "currency": "['PLN']",
+      "currency": "PLN",
       "deadline": null,
       "description": "TED publication reference: 426658-2026",
       "verification": "unverified"
@@ -693,7 +693,7 @@
       "region": "BEL",
       "category": "Public procurement",
       "estimated_value": 601216.25,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 426678-2026",
       "verification": "unverified"
@@ -732,7 +732,7 @@
       "region": "ESP",
       "category": "Public procurement",
       "estimated_value": 24995709.47,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-07-24T14:00:00+02:00",
       "description": "TED publication reference: 427359-2026",
       "verification": "unverified"
@@ -745,7 +745,7 @@
       "region": "POL",
       "category": "Public procurement",
       "estimated_value": 339814.81,
-      "currency": "['PLN']",
+      "currency": "PLN",
       "deadline": null,
       "description": "TED publication reference: 427388-2026",
       "verification": "unverified"
@@ -758,7 +758,7 @@
       "region": "HUN",
       "category": "Public procurement",
       "estimated_value": 2028000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 427652-2026",
       "verification": "unverified"
@@ -771,7 +771,7 @@
       "region": "HUN",
       "category": "Public procurement",
       "estimated_value": 372455541.0,
-      "currency": "['HUF']",
+      "currency": "HUF",
       "deadline": null,
       "description": "TED publication reference: 427739-2026",
       "verification": "unverified"
@@ -784,7 +784,7 @@
       "region": "FRA",
       "category": "Public procurement",
       "estimated_value": 213009.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 427820-2026",
       "verification": "unverified"
@@ -797,7 +797,7 @@
       "region": "FRA",
       "category": "Public procurement",
       "estimated_value": 95000000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 428295-2026",
       "verification": "unverified"
@@ -810,7 +810,7 @@
       "region": "ESP",
       "category": "Public procurement",
       "estimated_value": 653747.95,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-07-24T13:00:00+02:00",
       "description": "TED publication reference: 428314-2026",
       "verification": "unverified"
@@ -823,7 +823,7 @@
       "region": "HUN",
       "category": "Public procurement",
       "estimated_value": 177769458.0,
-      "currency": "['HUF']",
+      "currency": "HUF",
       "deadline": null,
       "description": "TED publication reference: 428673-2026",
       "verification": "unverified"
@@ -836,7 +836,7 @@
       "region": "SWE",
       "category": "Public procurement",
       "estimated_value": 20000000.0,
-      "currency": "['SEK']",
+      "currency": "SEK",
       "deadline": null,
       "description": "TED publication reference: 428953-2026",
       "verification": "unverified"
@@ -875,7 +875,7 @@
       "region": "POL",
       "category": "Public procurement",
       "estimated_value": 2273280.0,
-      "currency": "['PLN']",
+      "currency": "PLN",
       "deadline": null,
       "description": "TED publication reference: 429279-2026",
       "verification": "unverified"
@@ -888,7 +888,7 @@
       "region": "POL",
       "category": "Public procurement",
       "estimated_value": 1412960.22,
-      "currency": "['PLN']",
+      "currency": "PLN",
       "deadline": null,
       "description": "TED publication reference: 429653-2026",
       "verification": "unverified"
@@ -927,7 +927,7 @@
       "region": "ESP",
       "category": "Public procurement",
       "estimated_value": 390562.08,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-07-10T14:00:00+02:00",
       "description": "TED publication reference: 429945-2026",
       "verification": "unverified"
@@ -940,7 +940,7 @@
       "region": "BEL",
       "category": "Public procurement",
       "estimated_value": 880216.25,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 430055-2026",
       "verification": "unverified"
@@ -966,7 +966,7 @@
       "region": "POL",
       "category": "Public procurement",
       "estimated_value": 353357.08,
-      "currency": "['PLN']",
+      "currency": "PLN",
       "deadline": null,
       "description": "TED publication reference: 430541-2026",
       "verification": "unverified"
@@ -979,7 +979,7 @@
       "region": "NOR",
       "category": "Public procurement",
       "estimated_value": 10000000.0,
-      "currency": "['NOK']",
+      "currency": "NOK",
       "deadline": null,
       "description": "TED publication reference: 430689-2026",
       "verification": "unverified"
@@ -992,7 +992,7 @@
       "region": "ESP",
       "category": "Public procurement",
       "estimated_value": 309724.8,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-07-27T23:59:00+02:00",
       "description": "TED publication reference: 430997-2026",
       "verification": "unverified"
@@ -1005,7 +1005,7 @@
       "region": "IRL",
       "category": "Public procurement",
       "estimated_value": 500000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 431078-2026",
       "verification": "unverified"
@@ -1031,7 +1031,7 @@
       "region": "FRA",
       "category": "Public procurement",
       "estimated_value": 4970000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 431228-2026",
       "verification": "unverified"
@@ -1044,7 +1044,7 @@
       "region": "ROU",
       "category": "Public procurement",
       "estimated_value": 3719616.39,
-      "currency": "['RON']",
+      "currency": "RON",
       "deadline": "2026-07-20T15:00:00+03:00",
       "description": "TED publication reference: 431751-2026",
       "verification": "unverified"
@@ -1057,7 +1057,7 @@
       "region": "HUN",
       "category": "Public procurement",
       "estimated_value": 218823500.0,
-      "currency": "['HUF']",
+      "currency": "HUF",
       "deadline": null,
       "description": "TED publication reference: 431761-2026",
       "verification": "unverified"
@@ -1070,7 +1070,7 @@
       "region": "HUN",
       "category": "Public procurement",
       "estimated_value": 973669910.0,
-      "currency": "['HUF']",
+      "currency": "HUF",
       "deadline": null,
       "description": "TED publication reference: 431788-2026",
       "verification": "unverified"
@@ -1096,7 +1096,7 @@
       "region": "SWE",
       "category": "Public procurement",
       "estimated_value": 140000000.0,
-      "currency": "['SEK']",
+      "currency": "SEK",
       "deadline": "2026-09-01T23:59:00+02:00",
       "description": "TED publication reference: 424661-2026",
       "verification": "unverified"
@@ -1161,7 +1161,7 @@
       "region": "NOR",
       "category": "Public procurement",
       "estimated_value": 42247587.0,
-      "currency": "['NOK']",
+      "currency": "NOK",
       "deadline": "2026-08-17T10:00:00Z",
       "description": "TED publication reference: 424695-2026",
       "verification": "unverified"
@@ -1174,7 +1174,7 @@
       "region": "ESP",
       "category": "Public procurement",
       "estimated_value": 97100.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 424696-2026",
       "verification": "unverified"
@@ -1187,7 +1187,7 @@
       "region": "PRT",
       "category": "Public procurement",
       "estimated_value": 1887255.47,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-07-20T16:00:59Z",
       "description": "TED publication reference: 424704-2026",
       "verification": "unverified"
@@ -1200,7 +1200,7 @@
       "region": "NOR",
       "category": "Public procurement",
       "estimated_value": 250000000.0,
-      "currency": "['NOK']",
+      "currency": "NOK",
       "deadline": "2026-08-10T10:00:00Z",
       "description": "TED publication reference: 424712-2026",
       "verification": "unverified"
@@ -1252,7 +1252,7 @@
       "region": "DEU",
       "category": "Public procurement",
       "estimated_value": 75097.34,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 424721-2026",
       "verification": "unverified"
@@ -1317,7 +1317,7 @@
       "region": "DEU",
       "category": "Public procurement",
       "estimated_value": 10961217.26,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 424755-2026",
       "verification": "unverified"
@@ -1343,7 +1343,7 @@
       "region": "SWE",
       "category": "Public procurement",
       "estimated_value": 12000000.0,
-      "currency": "['SEK']",
+      "currency": "SEK",
       "deadline": "2034-09-13T23:59:00+02:00",
       "description": "TED publication reference: 424763-2026",
       "verification": "unverified"
@@ -1395,7 +1395,7 @@
       "region": "NLD",
       "category": "Public procurement",
       "estimated_value": 12500000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-07-17T15:00:00Z",
       "description": "TED publication reference: 424781-2026",
       "verification": "unverified"
@@ -1408,7 +1408,7 @@
       "region": "AUT",
       "category": "Public procurement",
       "estimated_value": 224536.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 424788-2026",
       "verification": "unverified"
@@ -1447,7 +1447,7 @@
       "region": "IRL",
       "category": "Public procurement",
       "estimated_value": 435875.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 424793-2026",
       "verification": "unverified"
@@ -1460,7 +1460,7 @@
       "region": "HRV",
       "category": "Public procurement",
       "estimated_value": 66797673.41,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 424803-2026",
       "verification": "unverified"
@@ -1512,7 +1512,7 @@
       "region": "DNK",
       "category": "Public procurement",
       "estimated_value": 74092571.0,
-      "currency": "['DKK']",
+      "currency": "DKK",
       "deadline": "2026-08-24T15:00:00+02:00",
       "description": "TED publication reference: 424820-2026",
       "verification": "unverified"
@@ -1551,7 +1551,7 @@
       "region": "DEU",
       "category": "Public procurement",
       "estimated_value": null,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 424837-2026",
       "verification": "unverified"
@@ -1564,7 +1564,7 @@
       "region": "CZE",
       "category": "Public procurement",
       "estimated_value": 428410000.0,
-      "currency": "['CZK']",
+      "currency": "CZK",
       "deadline": "2026-06-24T15:00:00+02:00",
       "description": "TED publication reference: 424840-2026",
       "verification": "unverified"
@@ -1577,7 +1577,7 @@
       "region": "LTU",
       "category": "Public procurement",
       "estimated_value": 1726500.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 424849-2026",
       "verification": "unverified"
@@ -1590,7 +1590,7 @@
       "region": "CZE",
       "category": "Public procurement",
       "estimated_value": 6630000.0,
-      "currency": "['CZK']",
+      "currency": "CZK",
       "deadline": null,
       "description": "TED publication reference: 424860-2026",
       "verification": "unverified"
@@ -1603,7 +1603,7 @@
       "region": "DEU",
       "category": "Public procurement",
       "estimated_value": 439595.52,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-07-20T10:00:00+02:00",
       "description": "TED publication reference: 424702-2026",
       "verification": "unverified"
@@ -1616,7 +1616,7 @@
       "region": "DEU",
       "category": "Public procurement",
       "estimated_value": null,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 424749-2026",
       "verification": "unverified"
@@ -1629,7 +1629,7 @@
       "region": "POL",
       "category": "Public procurement",
       "estimated_value": 632071.2,
-      "currency": "['PLN']",
+      "currency": "PLN",
       "deadline": "2026-07-02T10:00:00+02:00",
       "description": "TED publication reference: 424765-2026",
       "verification": "unverified"
@@ -1642,7 +1642,7 @@
       "region": "ITA",
       "category": "Public procurement",
       "estimated_value": 62898732.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-07-21T12:00:00+02:00",
       "description": "TED publication reference: 424857-2026",
       "verification": "unverified"
@@ -1668,7 +1668,7 @@
       "region": "DEU",
       "category": "Public procurement",
       "estimated_value": 1390295.69,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 425064-2026",
       "verification": "unverified"
@@ -1720,7 +1720,7 @@
       "region": "DEU",
       "category": "Public procurement",
       "estimated_value": null,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 425211-2026",
       "verification": "unverified"
@@ -1733,7 +1733,7 @@
       "region": "GRC",
       "category": "Public procurement",
       "estimated_value": 1000000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-07-28T17:00:00+03:00",
       "description": "TED publication reference: 425299-2026",
       "verification": "unverified"
@@ -1759,7 +1759,7 @@
       "region": "NOR",
       "category": "Public procurement",
       "estimated_value": 1300000000.0,
-      "currency": "['NOK']",
+      "currency": "NOK",
       "deadline": "2026-07-17T10:00:00Z",
       "description": "TED publication reference: 425385-2026",
       "verification": "unverified"
@@ -1772,7 +1772,7 @@
       "region": "HRV",
       "category": "Public procurement",
       "estimated_value": 14200000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-06-30T14:30:00+02:00",
       "description": "TED publication reference: 425463-2026",
       "verification": "unverified"
@@ -1785,7 +1785,7 @@
       "region": "DEU",
       "category": "Public procurement",
       "estimated_value": null,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 425490-2026",
       "verification": "unverified"
@@ -1798,7 +1798,7 @@
       "region": "ROU",
       "category": "Public procurement",
       "estimated_value": 2159178.78,
-      "currency": "['RON']",
+      "currency": "RON",
       "deadline": "2026-07-31T15:00:00+03:00",
       "description": "TED publication reference: 425524-2026",
       "verification": "unverified"
@@ -1811,7 +1811,7 @@
       "region": "DNK",
       "category": "Public procurement",
       "estimated_value": 20000000.0,
-      "currency": "['DKK']",
+      "currency": "DKK",
       "deadline": "2026-07-31T21:30:00Z",
       "description": "TED publication reference: 425541-2026",
       "verification": "unverified"
@@ -1824,7 +1824,7 @@
       "region": "FIN",
       "category": "Public procurement",
       "estimated_value": 1930000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-08-14T10:00:00Z",
       "description": "TED publication reference: 425565-2026",
       "verification": "unverified"
@@ -1837,7 +1837,7 @@
       "region": "HRV",
       "category": "Public procurement",
       "estimated_value": 573764.14,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-07-21T12:00:00+02:00",
       "description": "TED publication reference: 425677-2026",
       "verification": "unverified"
@@ -1850,7 +1850,7 @@
       "region": "FIN",
       "category": "Public procurement",
       "estimated_value": 160000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-07-20T15:00:00+03:00",
       "description": "TED publication reference: 425688-2026",
       "verification": "unverified"
@@ -1863,7 +1863,7 @@
       "region": "POL",
       "category": "Public procurement",
       "estimated_value": 31625.0,
-      "currency": "['PLN']",
+      "currency": "PLN",
       "deadline": null,
       "description": "TED publication reference: 425692-2026",
       "verification": "unverified"
@@ -1876,7 +1876,7 @@
       "region": "LUX",
       "category": "Public procurement",
       "estimated_value": 250000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-07-24T11:00:00+02:00",
       "description": "TED publication reference: 425698-2026",
       "verification": "unverified"
@@ -1902,7 +1902,7 @@
       "region": "ESP",
       "category": "Public procurement",
       "estimated_value": 772249.89,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 425899-2026",
       "verification": "unverified"
@@ -1941,7 +1941,7 @@
       "region": "SWE",
       "category": "Public procurement",
       "estimated_value": 2500000.0,
-      "currency": "['SEK']",
+      "currency": "SEK",
       "deadline": "2026-07-20T23:59:59+02:00",
       "description": "TED publication reference: 426266-2026",
       "verification": "unverified"
@@ -1967,7 +1967,7 @@
       "region": "SWE",
       "category": "Public procurement",
       "estimated_value": 100000000.0,
-      "currency": "['SEK']",
+      "currency": "SEK",
       "deadline": null,
       "description": "TED publication reference: 426362-2026",
       "verification": "unverified"
@@ -1980,7 +1980,7 @@
       "region": "HRV",
       "category": "Public procurement",
       "estimated_value": 5700000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-07-08T09:00:00+02:00",
       "description": "TED publication reference: 426376-2026",
       "verification": "unverified"
@@ -1993,7 +1993,7 @@
       "region": "ROU",
       "category": "Public procurement",
       "estimated_value": 1297512.0,
-      "currency": "['RON']",
+      "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 426490-2026",
       "verification": "unverified"
@@ -2006,7 +2006,7 @@
       "region": "HRV",
       "category": "Public procurement",
       "estimated_value": 4000000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-06-30T08:30:00+02:00",
       "description": "TED publication reference: 426511-2026",
       "verification": "unverified"
@@ -2019,7 +2019,7 @@
       "region": "IRL",
       "category": "Public procurement",
       "estimated_value": 10000000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 426520-2026",
       "verification": "unverified"
@@ -2045,7 +2045,7 @@
       "region": "SWE",
       "category": "Public procurement",
       "estimated_value": 12000000.0,
-      "currency": "['SEK']",
+      "currency": "SEK",
       "deadline": "2026-08-14T00:00:00+02:00",
       "description": "TED publication reference: 426558-2026",
       "verification": "unverified"
@@ -2058,7 +2058,7 @@
       "region": "POL",
       "category": "Public procurement",
       "estimated_value": 4472313.86,
-      "currency": "['PLN']",
+      "currency": "PLN",
       "deadline": null,
       "description": "TED publication reference: 426649-2026",
       "verification": "unverified"
@@ -2071,7 +2071,7 @@
       "region": "ESP",
       "category": "Public procurement",
       "estimated_value": 359300000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-07-27T16:00:00+02:00",
       "description": "TED publication reference: 426734-2026",
       "verification": "unverified"
@@ -2084,7 +2084,7 @@
       "region": "ESP",
       "category": "Public procurement",
       "estimated_value": 1462678.61,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 426811-2026",
       "verification": "unverified"
@@ -2097,7 +2097,7 @@
       "region": "ESP",
       "category": "Public procurement",
       "estimated_value": 3000000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-07-15T23:00:00+02:00",
       "description": "TED publication reference: 426898-2026",
       "verification": "unverified"
@@ -2110,7 +2110,7 @@
       "region": "PRT",
       "category": "Public procurement",
       "estimated_value": 590000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-07-02T17:00:59Z",
       "description": "TED publication reference: 424792-2026",
       "verification": "unverified"
@@ -2123,7 +2123,7 @@
       "region": "ROU",
       "category": "Public procurement",
       "estimated_value": 6144419.15,
-      "currency": "['RON']",
+      "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 424874-2026",
       "verification": "unverified"
@@ -2136,7 +2136,7 @@
       "region": "PRT",
       "category": "Public procurement",
       "estimated_value": 3736750.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-07-20T17:00:59Z",
       "description": "TED publication reference: 425283-2026",
       "verification": "unverified"
@@ -2149,7 +2149,7 @@
       "region": "BEL",
       "category": "Public procurement",
       "estimated_value": 2600000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 425476-2026",
       "verification": "unverified"
@@ -2162,7 +2162,7 @@
       "region": "ROU",
       "category": "Public procurement",
       "estimated_value": 661471.0,
-      "currency": "['RON']",
+      "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 426230-2026",
       "verification": "unverified"
@@ -2175,7 +2175,7 @@
       "region": "PRT",
       "category": "Public procurement",
       "estimated_value": 1235000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-07-02T17:00:59Z",
       "description": "TED publication reference: 426344-2026",
       "verification": "unverified"
@@ -2188,7 +2188,7 @@
       "region": "PRT",
       "category": "Public procurement",
       "estimated_value": 8352.33,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 426588-2026",
       "verification": "unverified"
@@ -2201,7 +2201,7 @@
       "region": "ROU",
       "category": "Public procurement",
       "estimated_value": 5498418.68,
-      "currency": "['RON']",
+      "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 426984-2026",
       "verification": "unverified"
@@ -2214,7 +2214,7 @@
       "region": "PRT",
       "category": "Public procurement",
       "estimated_value": 453000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-07-18T23:59:59Z",
       "description": "TED publication reference: 427216-2026",
       "verification": "unverified"
@@ -2227,7 +2227,7 @@
       "region": "PRT",
       "category": "Public procurement",
       "estimated_value": 255240.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-07-20T23:59:59Z",
       "description": "TED publication reference: 427349-2026",
       "verification": "unverified"
@@ -2240,7 +2240,7 @@
       "region": "DNK",
       "category": "Public procurement",
       "estimated_value": 34000000.0,
-      "currency": "['DKK']",
+      "currency": "DKK",
       "deadline": "2026-09-14T11:00:00Z",
       "description": "TED publication reference: 427485-2026",
       "verification": "unverified"
@@ -2253,7 +2253,7 @@
       "region": "PRT",
       "category": "Public procurement",
       "estimated_value": 1500000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-07-20T17:00:59Z",
       "description": "TED publication reference: 427749-2026",
       "verification": "unverified"
@@ -2266,7 +2266,7 @@
       "region": "PRT",
       "category": "Public procurement",
       "estimated_value": 253710.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 428302-2026",
       "verification": "unverified"
@@ -2279,7 +2279,7 @@
       "region": "ROU",
       "category": "Public procurement",
       "estimated_value": 5647851.6,
-      "currency": "['RON']",
+      "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 428327-2026",
       "verification": "unverified"
@@ -2292,7 +2292,7 @@
       "region": "PRT",
       "category": "Public procurement",
       "estimated_value": 193500.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 428543-2026",
       "verification": "unverified"
@@ -2305,7 +2305,7 @@
       "region": "ROU",
       "category": "Public procurement",
       "estimated_value": 3154162.08,
-      "currency": "['RON']",
+      "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 428937-2026",
       "verification": "unverified"
@@ -2318,7 +2318,7 @@
       "region": "DEU",
       "category": "Public procurement",
       "estimated_value": 1555000000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 428942-2026",
       "verification": "unverified"
@@ -2331,7 +2331,7 @@
       "region": "PRT",
       "category": "Public procurement",
       "estimated_value": 6067984.2,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 429001-2026",
       "verification": "unverified"
@@ -2344,7 +2344,7 @@
       "region": "ROU",
       "category": "Public procurement",
       "estimated_value": 15265353.55,
-      "currency": "['RON']",
+      "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 429280-2026",
       "verification": "unverified"
@@ -2357,7 +2357,7 @@
       "region": "ROU",
       "category": "Public procurement",
       "estimated_value": 493809.48,
-      "currency": "['RON']",
+      "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 429424-2026",
       "verification": "unverified"
@@ -2370,7 +2370,7 @@
       "region": "ROU",
       "category": "Public procurement",
       "estimated_value": 2054256.08,
-      "currency": "['RON']",
+      "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 429620-2026",
       "verification": "unverified"
@@ -2383,7 +2383,7 @@
       "region": "ROU",
       "category": "Public procurement",
       "estimated_value": 35199249.52,
-      "currency": "['RON']",
+      "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 430032-2026",
       "verification": "unverified"
@@ -2396,7 +2396,7 @@
       "region": "ROU",
       "category": "Public procurement",
       "estimated_value": 8780268.82,
-      "currency": "['RON']",
+      "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 430402-2026",
       "verification": "unverified"
@@ -2409,7 +2409,7 @@
       "region": "PRT",
       "category": "Public procurement",
       "estimated_value": 296770.5,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 430467-2026",
       "verification": "unverified"
@@ -2422,7 +2422,7 @@
       "region": "DNK",
       "category": "Public procurement",
       "estimated_value": 199500000.0,
-      "currency": "['DKK']",
+      "currency": "DKK",
       "deadline": "2026-08-12T08:00:00Z",
       "description": "TED publication reference: 430675-2026",
       "verification": "unverified"
@@ -2435,7 +2435,7 @@
       "region": "ROU",
       "category": "Public procurement",
       "estimated_value": 8026619.89,
-      "currency": "['RON']",
+      "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 430775-2026",
       "verification": "unverified"
@@ -2448,7 +2448,7 @@
       "region": "ROU",
       "category": "Public procurement",
       "estimated_value": 22376955.91,
-      "currency": "['RON']",
+      "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 430966-2026",
       "verification": "unverified"
@@ -2461,7 +2461,7 @@
       "region": "DNK",
       "category": "Public procurement",
       "estimated_value": 430000000.0,
-      "currency": "['DKK']",
+      "currency": "DKK",
       "deadline": "2026-06-30T12:00:00Z",
       "description": "TED publication reference: 431141-2026",
       "verification": "unverified"
@@ -2474,7 +2474,7 @@
       "region": "PRT",
       "category": "Public procurement",
       "estimated_value": 15917679.25,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 431175-2026",
       "verification": "unverified"
@@ -2487,7 +2487,7 @@
       "region": "ROU",
       "category": "Public procurement",
       "estimated_value": 682298.58,
-      "currency": "['RON']",
+      "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 431435-2026",
       "verification": "unverified"
@@ -2500,7 +2500,7 @@
       "region": "ROU",
       "category": "Public procurement",
       "estimated_value": 36898548.97,
-      "currency": "['RON']",
+      "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 431780-2026",
       "verification": "unverified"
@@ -2513,7 +2513,7 @@
       "region": "PRT",
       "category": "Public procurement",
       "estimated_value": 2500000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-07-24T17:00:59Z",
       "description": "TED publication reference: 431843-2026",
       "verification": "unverified"
@@ -2526,7 +2526,7 @@
       "region": "ROU",
       "category": "Public procurement",
       "estimated_value": 481013.0,
-      "currency": "['RON']",
+      "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 431858-2026",
       "verification": "unverified"
@@ -2539,7 +2539,7 @@
       "region": "PRT",
       "category": "Public procurement",
       "estimated_value": 1132875.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 431892-2026",
       "verification": "unverified"
@@ -2552,7 +2552,7 @@
       "region": "PRT",
       "category": "Public procurement",
       "estimated_value": 173300.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-07-28T17:00:59Z",
       "description": "TED publication reference: 432000-2026",
       "verification": "unverified"
@@ -2565,7 +2565,7 @@
       "region": "HUN",
       "category": "Public procurement",
       "estimated_value": 3897637795.0,
-      "currency": "['HUF']",
+      "currency": "HUF",
       "deadline": null,
       "description": "TED publication reference: 432013-2026",
       "verification": "unverified"
@@ -2578,7 +2578,7 @@
       "region": "ROU",
       "category": "Public procurement",
       "estimated_value": 367566.67,
-      "currency": "['RON']",
+      "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 432112-2026",
       "verification": "unverified"
@@ -2591,7 +2591,7 @@
       "region": "ROU",
       "category": "Public procurement",
       "estimated_value": 3805355.0,
-      "currency": "['RON']",
+      "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 432150-2026",
       "verification": "unverified"
@@ -2604,7 +2604,7 @@
       "region": "DNK",
       "category": "Public procurement",
       "estimated_value": 16000000.0,
-      "currency": "['DKK']",
+      "currency": "DKK",
       "deadline": "2026-09-01T11:00:00Z",
       "description": "TED publication reference: 432188-2026",
       "verification": "unverified"
@@ -2617,7 +2617,7 @@
       "region": "IRL",
       "category": "Public procurement",
       "estimated_value": 0.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-07-21T12:00:00+01:00",
       "description": "TED publication reference: 432463-2026",
       "verification": "unverified"
@@ -2630,7 +2630,7 @@
       "region": "FRA",
       "category": "Public procurement",
       "estimated_value": 2395019.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 425005-2026",
       "verification": "unverified"
@@ -2643,7 +2643,7 @@
       "region": "POL",
       "category": "Public procurement",
       "estimated_value": 914636.67,
-      "currency": "['PLN']",
+      "currency": "PLN",
       "deadline": null,
       "description": "TED publication reference: 425107-2026",
       "verification": "unverified"
@@ -2656,7 +2656,7 @@
       "region": "ESP",
       "category": "Public procurement",
       "estimated_value": 418019.62,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 425246-2026",
       "verification": "unverified"
@@ -2669,7 +2669,7 @@
       "region": "ESP",
       "category": "Public procurement",
       "estimated_value": 3871600.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 425529-2026",
       "verification": "unverified"
@@ -2682,7 +2682,7 @@
       "region": "AUT",
       "category": "Public procurement",
       "estimated_value": 335496.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 425886-2026",
       "verification": "unverified"
@@ -2695,7 +2695,7 @@
       "region": "ROU",
       "category": "Public procurement",
       "estimated_value": 897449.4,
-      "currency": "['RON']",
+      "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 426236-2026",
       "verification": "unverified"
@@ -2708,7 +2708,7 @@
       "region": "BEL",
       "category": "Public procurement",
       "estimated_value": 5775000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 426290-2026",
       "verification": "unverified"
@@ -2721,7 +2721,7 @@
       "region": "POL",
       "category": "Public procurement",
       "estimated_value": 63647.0,
-      "currency": "['PLN']",
+      "currency": "PLN",
       "deadline": null,
       "description": "TED publication reference: 426696-2026",
       "verification": "unverified"
@@ -2734,7 +2734,7 @@
       "region": "ITA",
       "category": "Public procurement",
       "estimated_value": 2736097.12,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 426756-2026",
       "verification": "unverified"
@@ -2747,7 +2747,7 @@
       "region": "CZE",
       "category": "Public procurement",
       "estimated_value": 4953422.88,
-      "currency": "['CZK']",
+      "currency": "CZK",
       "deadline": null,
       "description": "TED publication reference: 427590-2026",
       "verification": "unverified"
@@ -2773,7 +2773,7 @@
       "region": "DEU",
       "category": "Public procurement",
       "estimated_value": null,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 428051-2026",
       "verification": "unverified"
@@ -2786,7 +2786,7 @@
       "region": "PRT",
       "category": "Public procurement",
       "estimated_value": 744900.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 428096-2026",
       "verification": "unverified"
@@ -2812,7 +2812,7 @@
       "region": "ROU",
       "category": "Public procurement",
       "estimated_value": 152267.33,
-      "currency": "['RON']",
+      "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 428280-2026",
       "verification": "unverified"
@@ -2825,7 +2825,7 @@
       "region": "CZE",
       "category": "Public procurement",
       "estimated_value": 123387000.0,
-      "currency": "['CZK']",
+      "currency": "CZK",
       "deadline": null,
       "description": "TED publication reference: 428378-2026",
       "verification": "unverified"
@@ -2838,7 +2838,7 @@
       "region": "POL",
       "category": "Public procurement",
       "estimated_value": 7240723.05,
-      "currency": "['PLN']",
+      "currency": "PLN",
       "deadline": null,
       "description": "TED publication reference: 428570-2026",
       "verification": "unverified"
@@ -2851,7 +2851,7 @@
       "region": "ROU",
       "category": "Public procurement",
       "estimated_value": 390666.72,
-      "currency": "['RON']",
+      "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 428635-2026",
       "verification": "unverified"
@@ -2864,7 +2864,7 @@
       "region": "ROU",
       "category": "Public procurement",
       "estimated_value": 4580845.4,
-      "currency": "['RON']",
+      "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 428684-2026",
       "verification": "unverified"
@@ -2877,7 +2877,7 @@
       "region": "POL",
       "category": "Public procurement",
       "estimated_value": 308716.11,
-      "currency": "['PLN']",
+      "currency": "PLN",
       "deadline": null,
       "description": "TED publication reference: 428832-2026",
       "verification": "unverified"
@@ -2890,7 +2890,7 @@
       "region": "DEU",
       "category": "Public procurement",
       "estimated_value": null,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 428852-2026",
       "verification": "unverified"
@@ -2903,7 +2903,7 @@
       "region": "ESP",
       "category": "Public procurement",
       "estimated_value": 5209880.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 428866-2026",
       "verification": "unverified"
@@ -2916,7 +2916,7 @@
       "region": "ROU",
       "category": "Public procurement",
       "estimated_value": 797453.2,
-      "currency": "['RON']",
+      "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 429008-2026",
       "verification": "unverified"
@@ -2929,7 +2929,7 @@
       "region": "SVN",
       "category": "Public procurement",
       "estimated_value": 420720.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 429130-2026",
       "verification": "unverified"
@@ -2942,7 +2942,7 @@
       "region": "CZE",
       "category": "Public procurement",
       "estimated_value": 33289000.0,
-      "currency": "['CZK']",
+      "currency": "CZK",
       "deadline": null,
       "description": "TED publication reference: 429491-2026",
       "verification": "unverified"
@@ -2955,7 +2955,7 @@
       "region": "ROU",
       "category": "Public procurement",
       "estimated_value": 27865740.0,
-      "currency": "['RON']",
+      "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 429938-2026",
       "verification": "unverified"
@@ -2968,7 +2968,7 @@
       "region": "ROU",
       "category": "Public procurement",
       "estimated_value": 1296439.05,
-      "currency": "['RON']",
+      "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 430141-2026",
       "verification": "unverified"
@@ -2981,7 +2981,7 @@
       "region": "HUN",
       "category": "Public procurement",
       "estimated_value": 894174410.0,
-      "currency": "['HUF']",
+      "currency": "HUF",
       "deadline": null,
       "description": "TED publication reference: 430547-2026",
       "verification": "unverified"
@@ -2994,7 +2994,7 @@
       "region": "ROU",
       "category": "Public procurement",
       "estimated_value": 1800269.3,
-      "currency": "['RON']",
+      "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 430725-2026",
       "verification": "unverified"
@@ -3007,7 +3007,7 @@
       "region": "ROU",
       "category": "Public procurement",
       "estimated_value": 2452560.0,
-      "currency": "['RON']",
+      "currency": "RON",
       "deadline": "2026-07-29T15:00:00+03:00",
       "description": "TED publication reference: 424901-2026",
       "verification": "unverified"
@@ -3033,7 +3033,7 @@
       "region": "ROU",
       "category": "Public procurement",
       "estimated_value": 53381952.52,
-      "currency": "['RON']",
+      "currency": "RON",
       "deadline": "2026-07-28T15:00:00+03:00",
       "description": "TED publication reference: 426114-2026",
       "verification": "unverified"
@@ -3046,7 +3046,7 @@
       "region": "NOR",
       "category": "Public procurement",
       "estimated_value": 118000000.0,
-      "currency": "['NOK']",
+      "currency": "NOK",
       "deadline": "2032-08-09T10:00:00Z",
       "description": "TED publication reference: 426385-2026",
       "verification": "unverified"
@@ -3059,7 +3059,7 @@
       "region": "DEU",
       "category": "Public procurement",
       "estimated_value": 271100.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 426548-2026",
       "verification": "unverified"
@@ -3072,7 +3072,7 @@
       "region": "FRA",
       "category": "Public procurement",
       "estimated_value": 450000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-07-06T16:00:00+02:00",
       "description": "TED publication reference: 426816-2026",
       "verification": "unverified"
@@ -3085,7 +3085,7 @@
       "region": "POL",
       "category": "Public procurement",
       "estimated_value": 27628.8,
-      "currency": "['PLN']",
+      "currency": "PLN",
       "deadline": null,
       "description": "TED publication reference: 426910-2026",
       "verification": "unverified"
@@ -3098,7 +3098,7 @@
       "region": "FRA",
       "category": "Public procurement",
       "estimated_value": 7789000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-07-30T12:00:00+02:00",
       "description": "TED publication reference: 427035-2026",
       "verification": "unverified"
@@ -3124,7 +3124,7 @@
       "region": "IRL",
       "category": "Public procurement",
       "estimated_value": 0.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-07-09T12:00:00+01:00",
       "description": "TED publication reference: 427451-2026",
       "verification": "unverified"
@@ -3137,7 +3137,7 @@
       "region": "NOR",
       "category": "Public procurement",
       "estimated_value": 100000000.0,
-      "currency": "['NOK']",
+      "currency": "NOK",
       "deadline": "2026-08-17T10:00:00Z",
       "description": "TED publication reference: 427610-2026",
       "verification": "unverified"
@@ -3150,7 +3150,7 @@
       "region": "HRV",
       "category": "Public procurement",
       "estimated_value": 550000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-07-20T10:00:00+02:00",
       "description": "TED publication reference: 427928-2026",
       "verification": "unverified"
@@ -3163,7 +3163,7 @@
       "region": "SVK",
       "category": "Public procurement",
       "estimated_value": 5079958.92,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-07-03T09:30:00+02:00",
       "description": "TED publication reference: 428261-2026",
       "verification": "unverified"
@@ -3189,7 +3189,7 @@
       "region": "CZE",
       "category": "Public procurement",
       "estimated_value": 6800000.0,
-      "currency": "['CZK']",
+      "currency": "CZK",
       "deadline": "2026-07-23T10:00:00+02:00",
       "description": "TED publication reference: 429061-2026",
       "verification": "unverified"
@@ -3202,7 +3202,7 @@
       "region": "SWE",
       "category": "Public procurement",
       "estimated_value": 6830000.0,
-      "currency": "['SEK']",
+      "currency": "SEK",
       "deadline": null,
       "description": "TED publication reference: 430190-2026",
       "verification": "unverified"
@@ -3215,7 +3215,7 @@
       "region": "DEU",
       "category": "Public procurement",
       "estimated_value": 624000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 430545-2026",
       "verification": "unverified"
@@ -3254,7 +3254,7 @@
       "region": "FRA",
       "category": "Public procurement",
       "estimated_value": 3000000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 431149-2026",
       "verification": "unverified"
@@ -3319,7 +3319,7 @@
       "region": "DEU",
       "category": "Public procurement",
       "estimated_value": null,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 433139-2026",
       "verification": "unverified"
@@ -3332,7 +3332,7 @@
       "region": "FRA",
       "category": "Public procurement",
       "estimated_value": 0.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-07-27T12:00:00+02:00",
       "description": "TED publication reference: 433206-2026",
       "verification": "unverified"
@@ -3345,7 +3345,7 @@
       "region": "HRV",
       "category": "Public procurement",
       "estimated_value": 550000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-07-20T10:00:00+02:00",
       "description": "TED publication reference: 433929-2026",
       "verification": "unverified"
@@ -3358,7 +3358,7 @@
       "region": "SVK",
       "category": "Public procurement",
       "estimated_value": 3990.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 433930-2026",
       "verification": "unverified"
@@ -3371,7 +3371,7 @@
       "region": "SVK",
       "category": "Public procurement",
       "estimated_value": 10000000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-07-27T10:00:00+02:00",
       "description": "TED publication reference: 434243-2026",
       "verification": "unverified"
@@ -3384,7 +3384,7 @@
       "region": "SVK",
       "category": "Public procurement",
       "estimated_value": 235900.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 434255-2026",
       "verification": "unverified"
@@ -3397,7 +3397,7 @@
       "region": "ROU",
       "category": "Public procurement",
       "estimated_value": 987000.0,
-      "currency": "['RON']",
+      "currency": "RON",
       "deadline": "2026-07-20T15:00:00+03:00",
       "description": "TED publication reference: 434494-2026",
       "verification": "unverified"
@@ -3423,7 +3423,7 @@
       "region": "SVK",
       "category": "Public procurement",
       "estimated_value": 27781.84,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 435536-2026",
       "verification": "unverified"
@@ -3436,7 +3436,7 @@
       "region": "POL",
       "category": "Public procurement",
       "estimated_value": 446400.0,
-      "currency": "['PLN']",
+      "currency": "PLN",
       "deadline": null,
       "description": "TED publication reference: 435665-2026",
       "verification": "unverified"
@@ -3449,7 +3449,7 @@
       "region": "CZE",
       "category": "Public procurement",
       "estimated_value": 1363000.0,
-      "currency": "['CZK']",
+      "currency": "CZK",
       "deadline": null,
       "description": "TED publication reference: 435782-2026",
       "verification": "unverified"
@@ -3462,7 +3462,7 @@
       "region": "FRA",
       "category": "Public procurement",
       "estimated_value": 1600000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 436322-2026",
       "verification": "unverified"
@@ -3475,7 +3475,7 @@
       "region": "IRL",
       "category": "Public procurement",
       "estimated_value": 1200000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 436515-2026",
       "verification": "unverified"
@@ -3488,7 +3488,7 @@
       "region": "GBR",
       "category": "Public procurement",
       "estimated_value": 625000.0,
-      "currency": "['GBP']",
+      "currency": "GBP",
       "deadline": "2026-07-24T12:00:00+01:00",
       "description": "TED publication reference: 440827-2026",
       "verification": "unverified"
@@ -3514,7 +3514,7 @@
       "region": "IRL",
       "category": "Public procurement",
       "estimated_value": 100000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-08-18T12:00:00+01:00",
       "description": "TED publication reference: 530920-2026",
       "verification": "unverified"
@@ -3527,7 +3527,7 @@
       "region": "IRL",
       "category": "Public procurement",
       "estimated_value": 9800000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 566827-2026",
       "verification": "unverified"
@@ -3540,7 +3540,7 @@
       "region": "MLT",
       "category": "Public procurement",
       "estimated_value": 6000000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 573613-2026",
       "verification": "unverified"
@@ -3553,7 +3553,7 @@
       "region": "IRL",
       "category": "Public procurement",
       "estimated_value": 100000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-09-14T16:00:00+01:00",
       "description": "TED publication reference: 588211-2026",
       "verification": "unverified"
@@ -3566,7 +3566,7 @@
       "region": "NOR",
       "category": "Public procurement",
       "estimated_value": 18000000.0,
-      "currency": "['NOK']",
+      "currency": "NOK",
       "deadline": null,
       "description": "TED publication reference: 602655-2026",
       "verification": "unverified"
@@ -3592,7 +3592,7 @@
       "region": "ESP",
       "category": "Public procurement",
       "estimated_value": 1632871.57,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 643764-2026",
       "verification": "unverified"
@@ -3605,7 +3605,7 @@
       "region": "IRL",
       "category": "Public procurement",
       "estimated_value": 5000000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 678538-2026",
       "verification": "unverified"
@@ -3618,7 +3618,7 @@
       "region": "LUX",
       "category": "Public procurement",
       "estimated_value": 500000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 682068-2026",
       "verification": "unverified"
@@ -3644,7 +3644,7 @@
       "region": "IRL",
       "category": "Public procurement",
       "estimated_value": 86500.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 699091-2026",
       "verification": "unverified"
@@ -3657,7 +3657,7 @@
       "region": "DEU",
       "category": "Public procurement",
       "estimated_value": null,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 701697-2026",
       "verification": "unverified"
@@ -3670,7 +3670,7 @@
       "region": "GRC",
       "category": "Public procurement",
       "estimated_value": 2943548.37,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-12-11T12:00:00+01:00",
       "description": "TED publication reference: 705550-2026",
       "verification": "unverified"
@@ -3683,7 +3683,7 @@
       "region": "GRC",
       "category": "Public procurement",
       "estimated_value": 2943548.37,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-12-14T12:00:00+01:00",
       "description": "TED publication reference: 709247-2026",
       "verification": "unverified"
@@ -3696,7 +3696,7 @@
       "region": "DEU",
       "category": "Public procurement",
       "estimated_value": null,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 722157-2026",
       "verification": "unverified"
@@ -3709,7 +3709,7 @@
       "region": "IRL",
       "category": "Public procurement",
       "estimated_value": 1500000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 733366-2026",
       "verification": "unverified"
@@ -3722,7 +3722,7 @@
       "region": "DEU",
       "category": "Public procurement",
       "estimated_value": null,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 736919-2026",
       "verification": "unverified"
@@ -3735,7 +3735,7 @@
       "region": "IRL",
       "category": "Public procurement",
       "estimated_value": 354862.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 753474-2026",
       "verification": "unverified"
@@ -3748,7 +3748,7 @@
       "region": "IRL",
       "category": "Public procurement",
       "estimated_value": 10000000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2027-02-22T20:00:00Z",
       "description": "TED publication reference: 797540-2026",
       "verification": "unverified"
@@ -3761,7 +3761,7 @@
       "region": "IRL",
       "category": "Public procurement",
       "estimated_value": 60000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2026-12-18T14:00:00Z",
       "description": "TED publication reference: 835219-2026",
       "verification": "unverified"
@@ -3774,7 +3774,7 @@
       "region": "IRL",
       "category": "Public procurement",
       "estimated_value": 47500000.0,
-      "currency": "['EUR']",
+      "currency": "EUR",
       "deadline": "2027-01-15T17:00:00Z",
       "description": "TED publication reference: 843747-2026",
       "verification": "unverified"
