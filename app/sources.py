@@ -36,8 +36,12 @@ def normalize_ted(record: dict) -> dict:
     if isinstance(title, dict):
         title = _first(title, "eng", "en", "value") or next(iter(title.values()), None)
     buyer = _first(record, "buyer-name", "buyerName", "contracting-authority-name", "contractingAuthorityName")
+    if isinstance(buyer, dict):
+        buyer = _first(buyer, "eng", "en") or next(iter(buyer.values()), None)
+        if isinstance(buyer, list):
+            buyer = buyer[0] if buyer else None
     value = _first(record, "estimated-value", "estimatedValue", "total-value", "totalValue")
-    currency = _first(record, "estimated-value-currency", "currency", "estimatedValueCurrency") or "EUR"
+    currency = _first(record, "estimated-value-currency", "total-value-cur", "currency", "estimatedValueCurrency") or "EUR"
     if isinstance(value, dict):
         currency = _first(value, "currency") or currency
         value = _first(value, "amount", "value")
