@@ -19,6 +19,7 @@ Open http://127.0.0.1:8000. API docs: http://127.0.0.1:8000/docs. Health: /healt
 ## Current capabilities
 
 - Create, search, score, and track opportunities.
+- Search TED and SAM.gov together from the dashboard or `POST /api/discovery/search?query=...`; a failed source does not block results from the other source.
 - Track buyer/contact details against an opportunity.
 - Prepare email outreach drafts; this version does not send them.
 - Persist data in SQLite (set NEXUS_DB to change the database path).
@@ -41,7 +42,7 @@ No paid API key is required for the current MVP. Live procurement connectors and
 
 ## Live procurement source connectors
 
-The API now includes two source adapters:
+The API now includes two source adapters and a combined discovery endpoint:
 
 - **TED (EU):** public search of published procurement notices. Official documentation says the published-notice Search API is anonymous and uses `POST /v3/notices/search`.
 - **SAM.gov (U.S. federal):** current opportunity search. The official public API requires a SAM.gov public API key and mandatory posted-date range parameters.
@@ -49,6 +50,7 @@ The API now includes two source adapters:
 ### Endpoints
 
 - `GET /api/sources` — connector readiness and authentication requirements.
+- `POST /api/discovery/search?query=...` — search TED and SAM.gov in parallel, import available results, and report per-source errors without discarding successful results.
 - `POST /api/sources/ted/search?query=...` — search TED and import returned notices.
 - `POST /api/sources/sam/search?keyword=...` — search SAM.gov and import returned notices.
 
@@ -60,4 +62,9 @@ Official API references:
 
 ### Important current limitation
 
-GitHub Actions CI is passing on the current main branch (Python compile check plus 8 automated tests covering scoring, API workflows, duplicate protection, draft-only outreach, and TED/SAM normalization). Live API response compatibility and live ingestion have not yet been verified. Do not treat imported results as validated bid opportunities until the original notice, eligibility, deadlines, and buyer details are checked.
+GitHub Actions CI is passing on the current main branch (Python compile check plus 8 automated tests covering scoring, API workflows, duplicate protection, draft-only outreach, and TED/SAM normalization). Live API response compatibility and live ingestion have not yet been verified. The combined discovery workflow is covered by automated tests, including partial-source failure handling. Do not treat imported results as validated bid opportunities until the original notice, eligibility, deadlines, and buyer details are checked.
+
+
+## Deployment and launch readiness
+
+This repository is still a development MVP, not a publicly deployed production service. Do not expose it to the public internet yet: authentication, production database migrations/backups, rate limiting, audit logging, and live-source validation must be completed first. GitHub Actions currently validates code only; it does not keep the API running or retain its SQLite database. SAM.gov requires the free `SAM_API_KEY` to be configured as a server-side environment secret. Email outreach remains draft-only.
