@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - "scripts/**"
+      - "app/sources.py"
       - ".github/workflows/discovery.yml"
   schedule:
     - cron: "17 */6 * * *"
