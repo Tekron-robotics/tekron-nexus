@@ -107,11 +107,16 @@ async def search_ted(query: str, limit: int = 50) -> list[dict]:
     # TED requires an expert-search expression and a non-empty fields projection.
     # Treat ordinary dashboard terms as full-text search; preserve explicit DSL.
     expert_query = query if any(op in query for op in ("=", "~", " IN ", " AND ", " OR ", " NOT ")) else f'FT~"{query.replace(chr(34), "")}"'
+    # Keep the live deal feed focused on recent notices rather than historic awards.
+    recent_floor = (date.today() - timedelta(days=180)).strftime("%Y%m%d")
+    if "publication-date" not in expert_query:
+        expert_query = f"({expert_query}) AND publication-date >= {recent_floor}"
     body = {
         "query": expert_query,
         "fields": [
             "publication-number", "notice-title", "buyer-name", "buyer-country",
-            "publication-date", "notice-type"
+            "publication-date", "deadline-receipt-request", "notice-type",
+            "total-value", "total-value-cur"
         ],
         "limit": min(max(limit, 1), 100),
         "page": 1,
