@@ -1,4 +1,4 @@
-import os, sqlite3, json, uuid
+import os, sqlite3, json, uuid, asyncio
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
@@ -185,6 +185,39 @@ async def _import_source_records(records):
             except sqlite3.IntegrityError:
                 duplicates += 1
     return {'imported': imported, 'duplicates_skipped': duplicates, 'returned_by_source': len(records)}
+
+
+@app.post('/api/discovery/search')
+async def discover_opportunities(query: str, limit: int = 50):
+    """Search all configured public procurement sources; partial results are retained."""
+    query = query.strip()
+    if len(query) < 2:
+        raise HTTPException(422, 'Query must contain at least 2 characters.')
+    limit = min(max(limit, 1), 100)
+    source_calls = {
+        'TED': search_ted(query, limit),
+        'SAM.gov': search_sam(query, limit),
+    }
+    names = list(source_calls)
+    results = await asyncio.gather(*source_calls.values(), return_exceptions=True)
+    summary = {'query': query, 'sources': {}, 'totals': {'imported': 0, 'duplicates_skipped': 0}}
+    for name, result in zip(names, results):
+        if isinstance(result, Exception):
+            summary['sources'][name] = {
+                'status': 'unavailable',
+                'error': str(result)[:500],
+                'imported': 0,
+                'duplicates_skipped': 0,
+            }
+            continue
+        imported = await _import_source_records(result)
+        summary['sources'][name] = {'status': 'ok', **imported}
+        summary['totals']['imported'] += imported['imported']
+        summary['totals']['duplicates_skipped'] += imported['duplicates_skipped']
+    summary['status'] = 'ok' if any(s['status'] == 'ok' for s in summary['sources'].values()) else 'unavailable'
+    return summary
+
+
 
 
 @app.post('/api/sources/ted/search')
