@@ -41,11 +41,17 @@ def normalize_ted(record: dict) -> dict:
     if isinstance(value, dict):
         currency = _first(value, "currency") or currency
         value = _first(value, "amount", "value")
-    link = _first(record, "url", "notice-url", "noticeUrl")
+    links = record.get("links") if isinstance(record.get("links"), dict) else {}
+    html_links = links.get("html") if isinstance(links.get("html"), dict) else {}
+    link = _first(record, "url", "notice-url", "noticeUrl") or _first(html_links, "ENG", "eng")
     if not link and notice_id:
         link = f"https://ted.europa.eu/en/notice/-/detail/{notice_id}"
-    deadline = _first(record, "deadline-date", "deadlineDate", "submission-deadline", "submissionDeadline")
-    region = _first(record, "place-of-performance", "placeOfPerformance", "country")
+    deadline = _first(record, "deadline-date", "deadlineDate", "submission-deadline", "submissionDeadline", "deadline-receipt-request")
+    if isinstance(deadline, list):
+        deadline = deadline[0] if deadline else None
+    region = _first(record, "place-of-performance", "placeOfPerformance", "country", "buyer-country")
+    if isinstance(region, list):
+        region = region[0] if region else None
     if isinstance(region, dict):
         region = _first(region, "country-name", "countryName", "name", "description")
     description = _first(record, "description", "short-description", "shortDescription")
@@ -94,7 +100,20 @@ def normalize_sam(record: dict) -> dict:
 
 async def search_ted(query: str, limit: int = 50) -> list[dict]:
     """Search published TED notices. Search API is anonymous per official docs."""
-    body = {"query": query, "limit": min(max(limit, 1), 100), "page": 1}
+    # TED requires an expert-search expression and a non-empty fields projection.
+    # Treat ordinary dashboard terms as full-text search; preserve explicit DSL.
+    expert_query = query if any(op in query for op in ("=", "~", " IN ", " AND ", " OR ", " NOT ")) else f'FT~"{query.replace(chr(34), "")}"'
+    body = {
+        "query": expert_query,
+        "fields": [
+            "publication-number", "notice-title", "buyer-name", "buyer-country",
+            "publication-date", "deadline-receipt-request", "total-value",
+            "total-value-cur", "links"
+        ],
+        "limit": min(max(limit, 1), 100),
+        "page": 1,
+        "scope": "ALL",
+    }
     async with httpx.AsyncClient(timeout=35, follow_redirects=True) as client:
         response = await client.post(TED_SEARCH_URL, json=body, headers={"Accept": "application/json"})
         response.raise_for_status()
