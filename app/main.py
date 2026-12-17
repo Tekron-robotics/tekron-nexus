@@ -24,8 +24,46 @@ def init_db():
         CREATE UNIQUE INDEX IF NOT EXISTS idx_opp_url ON opportunities(source_url) WHERE source_url IS NOT NULL AND source_url <> '';
         ''')
 
+def seed_opportunity_snapshot():
+    """Import the latest committed discovery snapshot into the persistent app database."""
+    if os.getenv('NEXUS_IMPORT_SNAPSHOT', '0').lower() not in {'1', 'true', 'yes'}:
+        return {'enabled': False, 'imported': 0}
+    snapshot = Path(os.getenv('NEXUS_SNAPSHOT', 'data/opportunities.json'))
+    if not snapshot.exists():
+        return {'enabled': True, 'imported': 0, 'warning': 'snapshot file not found'}
+    try:
+        payload = json.loads(snapshot.read_text(encoding='utf-8'))
+        records = payload.get('opportunities', [])
+    except (OSError, json.JSONDecodeError, AttributeError):
+        return {'enabled': True, 'imported': 0, 'warning': 'snapshot could not be read'}
+    imported = 0
+    now = datetime.now(timezone.utc).isoformat()
+    with db() as c:
+        for item in records:
+            title = str(item.get('title') or '').strip()
+            if len(title) < 3:
+                continue
+            source_url = item.get('source_url')
+            try:
+                c.execute(
+                    'INSERT INTO opportunities VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                    (str(uuid.uuid4()), title[:300], item.get('buyer'), item.get('source'),
+                     source_url, item.get('region'), item.get('category'),
+                     item.get('estimated_value'), item.get('currency') or 'USD',
+                     item.get('deadline'), item.get('description'), 'discovered',
+                     'unverified', score_opportunity(item), now, now)
+                )
+                imported += 1
+            except sqlite3.IntegrityError:
+                pass
+    return {'enabled': True, 'imported': imported, 'snapshot_records': len(records),
+            'generated_at': payload.get('generated_at')}
+
+
 @app.on_event('startup')
-def startup(): init_db()
+def startup():
+    init_db()
+    seed_opportunity_snapshot()
 
 class OpportunityIn(BaseModel):
     title: str = Field(min_length=3, max_length=300)
@@ -134,6 +172,45 @@ def create_outreach(data: OutreachIn):
         if data.contact_id and not c.execute('SELECT 1 FROM contacts WHERE id=? AND opportunity_id=?',(data.contact_id,data.opportunity_id)).fetchone(): raise HTTPException(400,'Contact does not belong to this opportunity')
         c.execute('INSERT INTO outreach VALUES (?,?,?,?,?,?,?,?)',(rid,data.opportunity_id,data.contact_id,'email',data.subject,data.body,'draft',now))
     return {'id':rid,'status':'draft','subject':data.subject,'body':data.body,'created_at':now}
+
+@app.post('/api/outreach/{rid}/gmail-draft')
+async def create_gmail_draft(rid: str):
+    """Create a Gmail draft only; this endpoint never sends an email."""
+    endpoint = os.getenv('NEXUS_GMAIL_WEBAPP_URL')
+    token = os.getenv('NEXUS_GMAIL_WEBHOOK_TOKEN')
+    if not endpoint or not token:
+        raise HTTPException(503, 'Gmail draft bridge is not configured.')
+    with db() as c:
+        row = c.execute(
+            '''SELECT o.id, o.subject, o.body, o.contact_id, ct.email
+               FROM outreach o LEFT JOIN contacts ct ON ct.id=o.contact_id
+               WHERE o.id=?''', (rid,)
+        ).fetchone()
+    if not row:
+        raise HTTPException(404, 'Outreach draft not found.')
+    draft = dict(row)
+    if not draft.get('email'):
+        raise HTTPException(422, 'Add a verified recipient email to the linked contact first.')
+    if not draft.get('subject') or not draft.get('body'):
+        raise HTTPException(422, 'The outreach draft needs a subject and body.')
+    import httpx
+    try:
+        async with httpx.AsyncClient(timeout=20) as client:
+            response = await client.post(endpoint, json={
+                'token': token, 'action': 'create_draft',
+                'to': draft['email'], 'subject': draft['subject'], 'body': draft['body']
+            })
+            response.raise_for_status()
+            result = response.json()
+    except Exception as exc:
+        raise HTTPException(502, f'Gmail draft bridge failed: {type(exc).__name__}')
+    if not result.get('ok'):
+        raise HTTPException(502, result.get('error', 'Gmail did not confirm draft creation.'))
+    with db() as c:
+        c.execute("UPDATE outreach SET status='gmail_draft_created' WHERE id=?", (rid,))
+    return {'id': rid, 'status': 'gmail_draft_created',
+            'gmail_draft_id': result.get('draftId'), 'sent': False}
+
 
 @app.get('/api/outreach')
 def list_outreach(status: Optional[str]='draft'):
