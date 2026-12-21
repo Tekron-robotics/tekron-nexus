@@ -1,6 +1,6 @@
 {
   "product": "TEKRON NEXUS",
-  "generated_at": "2026-12-20T21:34:15.321308+00:00",
+  "generated_at": "2026-12-21T05:34:40.917437+00:00",
   "queries": [
     "robotics",
     "automation",
@@ -42,10 +42,10 @@
     },
     "TED:public safety": {
       "status": "ok",
-      "records": 26
+      "records": 27
     }
   },
-  "count": 288,
+  "count": 289,
   "verification_policy": "All imported opportunities remain unverified until checked against the original notice.",
   "opportunities": [
     {
@@ -3790,6 +3790,19 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 852633-2026",
+      "verification": "unverified"
+    },
+    {
+      "title": "Germany – Security cameras – RV Bodycam und DEIG",
+      "buyer": "Polizeiinspektion Zentrale Dienste Sachsen-Anhalt",
+      "source": "TED",
+      "source_url": "https://ted.europa.eu/en/notice/-/detail/885094-2026",
+      "region": "DEU",
+      "category": "Public procurement",
+      "estimated_value": null,
+      "currency": "EUR",
+      "deadline": null,
+      "description": "TED publication reference: 885094-2026",
       "verification": "unverified"
     }
   ]
