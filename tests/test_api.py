@@ -294,6 +294,16 @@ def test_customer_api_tokens_get_isolated_workspaces(client):
     owner_list = client.get("/api/opportunities")
     assert any(item["title"] == "Customer-only opportunity" for item in tenant_list.json())
     assert all(item["title"] != "Customer-only opportunity" for item in owner_list.json())
+
+    tenant_task = client.post("/api/tasks", headers=tenant_headers, json={
+        "title": "Tenant-only task",
+        "objective": "Verify task queues are isolated",
+    })
+    assert tenant_task.status_code == 200
+    tenant_tasks = client.get("/api/tasks", headers=tenant_headers).json()
+    owner_tasks = client.get("/api/tasks").json()
+    assert any(item["title"] == "Tenant-only task" for item in tenant_tasks)
+    assert all(item["title"] != "Tenant-only task" for item in owner_tasks)
     assert client.get("/api/admin/tenants", headers=tenant_headers).status_code == 403
     assert Path(tenant_db_path(main.DB_PATH, tenant["id"])).is_file()
 
