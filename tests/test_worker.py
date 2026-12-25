@@ -321,3 +321,25 @@ def test_worker_routes_deep_research_to_two_agent_pipeline(tmp_path, monkeypatch
     assert saved["status"] == "completed"
     assert saved["result"]["execution"]["mode"] == "deep_research"
     assert "Synthesized findings" in saved["result"]["output"]
+
+
+def test_worker_scans_owner_and_active_tenant_databases(tmp_path, monkeypatch):
+    from app.main import init_db
+    from app.tenants import create_tenant, revoke_tenant, tenant_db_path
+    from app.worker import worker_db_paths
+
+    owner_db = str(tmp_path / "owner.db")
+    init_db(owner_db)
+    active = create_tenant(owner_db, "Active workspace")
+    inactive = create_tenant(owner_db, "Revoked workspace")
+    active_path = tenant_db_path(owner_db, active["id"])
+    inactive_path = tenant_db_path(owner_db, inactive["id"])
+    init_db(active_path)
+    init_db(inactive_path)
+    assert revoke_tenant(owner_db, inactive["id"])
+
+    monkeypatch.setenv("NEXUS_TENANT_DB_DIR", str(tmp_path / "tenants"))
+    paths = worker_db_paths(owner_db)
+    assert owner_db in paths
+    assert active_path in paths
+    assert inactive_path not in paths

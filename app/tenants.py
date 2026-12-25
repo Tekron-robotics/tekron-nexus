@@ -1,0 +1,96 @@
+"""Owner-managed API-key tenants with separate SQLite workspaces."""
+import hashlib
+import os
+import secrets
+import sqlite3
+import uuid
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+
+def init_tenant_registry(owner_db_path: str) -> None:
+    Path(owner_db_path).parent.mkdir(parents=True, exist_ok=True)
+    with sqlite3.connect(owner_db_path) as con:
+        con.execute(
+            """CREATE TABLE IF NOT EXISTS nexus_tenants(
+                id TEXT PRIMARY KEY,
+                name TEXT NOT NULL,
+                token_hash TEXT NOT NULL UNIQUE,
+                created_at TEXT NOT NULL,
+                active INTEGER NOT NULL DEFAULT 1
+            )"""
+        )
+
+
+def tenant_db_path(owner_db_path: str, tenant_id: str) -> str:
+    # UUID validation prevents a tenant identifier from escaping the tenant directory.
+    safe_id = str(uuid.UUID(tenant_id))
+    configured = os.getenv("NEXUS_TENANT_DB_DIR")
+    root = Path(configured) if configured else Path(owner_db_path).resolve().parent / "tenants"
+    root.mkdir(parents=True, exist_ok=True)
+    return str(root / f"{safe_id}.db")
+
+
+def create_tenant(owner_db_path: str, name: str) -> dict[str, Any]:
+    clean_name = name.strip()
+    if not 2 <= len(clean_name) <= 120:
+        raise ValueError("Tenant name must be between 2 and 120 characters.")
+    init_tenant_registry(owner_db_path)
+    tenant_id = str(uuid.uuid4())
+    token = secrets.token_urlsafe(48)
+    token_hash = hashlib.sha256(token.encode("utf-8")).hexdigest()
+    created_at = datetime.now(timezone.utc).isoformat()
+    with sqlite3.connect(owner_db_path) as con:
+        con.execute(
+            "INSERT INTO nexus_tenants(id,name,token_hash,created_at,active) VALUES(?,?,?,?,1)",
+            (tenant_id, clean_name, token_hash, created_at),
+        )
+    return {
+        "id": tenant_id,
+        "name": clean_name,
+        "api_token": token,
+        "created_at": created_at,
+        "active": True,
+    }
+
+
+def get_tenant_for_token(owner_db_path: str, token: str) -> dict[str, Any] | None:
+    init_tenant_registry(owner_db_path)
+    token_hash = hashlib.sha256(token.encode("utf-8")).hexdigest()
+    with sqlite3.connect(owner_db_path) as con:
+        con.row_factory = sqlite3.Row
+        row = con.execute(
+            "SELECT id,name,created_at,active FROM nexus_tenants WHERE token_hash=? AND active=1",
+            (token_hash,),
+        ).fetchone()
+    return dict(row) if row else None
+
+
+def list_tenants(owner_db_path: str) -> list[dict[str, Any]]:
+    init_tenant_registry(owner_db_path)
+    with sqlite3.connect(owner_db_path) as con:
+        con.row_factory = sqlite3.Row
+        rows = con.execute(
+            "SELECT id,name,created_at,active FROM nexus_tenants ORDER BY created_at DESC"
+        ).fetchall()
+    return [{**dict(row), "active": bool(row["active"])} for row in rows]
+
+
+def revoke_tenant(owner_db_path: str, tenant_id: str) -> bool:
+    init_tenant_registry(owner_db_path)
+    with sqlite3.connect(owner_db_path) as con:
+        cur = con.execute(
+            "UPDATE nexus_tenants SET active=0 WHERE id=? AND active=1",
+            (str(uuid.UUID(tenant_id)),),
+        )
+    return cur.rowcount == 1
+
+
+def active_tenant_ids(owner_db_path: str) -> list[str]:
+    init_tenant_registry(owner_db_path)
+    with sqlite3.connect(owner_db_path) as con:
+        rows = con.execute(
+            "SELECT id FROM nexus_tenants WHERE active=1 ORDER BY created_at"
+        ).fetchall()
+    return [row[0] for row in rows]

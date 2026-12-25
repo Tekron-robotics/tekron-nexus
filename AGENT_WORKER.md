@@ -43,7 +43,7 @@ Start with `python -m app.worker` in a separate process/container from the API. 
 
 This is not yet a Manus replacement. Procurement research is limited to official TED and SAM.gov APIs. Web research can search public pages and read page text, but it cannot click controls, log into websites, fill forms, send email, make purchases, sign contracts, or change external accounts. The browser is read-only, JavaScript-disabled, and network-restricted. The text mode has no external tools. Model-generated content and procurement leads are not independently fact-checked; procurement records remain marked unverified until a human checks the official notice.
 
-The API requires a strong `NEXUS_API_TOKEN` for `/api/*`, but that is single-owner protection, not customer accounts or tenant isolation. Do not expose it as a commercial multi-user SaaS until per-user identity, tenant separation, roles, rate limits, billing, and production monitoring are implemented. A persistent cloud host is still required for operation while the owner's laptop is off. No paid hosting or billing service is enabled.
+The API requires a strong `NEXUS_API_TOKEN` for owner administration. The owner can issue separate customer API tokens; each customer token is isolated to its own SQLite workspace, and the worker scans active tenant databases. This is API-key-based isolation, not email/password identity, team roles, customer self-service, or subscription billing. Do not expose it as a public commercial SaaS until those pieces, rate limits, and production monitoring are implemented. A persistent cloud host is still required for operation while the owner's laptop is off. No paid hosting or billing service is enabled.
 
 ### Public-web task example
 
