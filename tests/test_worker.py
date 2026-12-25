@@ -1,4 +1,5 @@
 import asyncio
+from pathlib import Path
 import pytest
 
 from app.worker import build_messages, execute_task
@@ -87,8 +88,9 @@ def test_execute_task_rejects_empty_provider_result(monkeypatch):
 
 def test_run_once_claims_and_completes_approved_task(tmp_path, monkeypatch):
     import app.worker as worker
-    from app.task_engine import create_task, get_task, init_task_db
+    from app.task_engine import create_task, get_task, init_task_db, task_artifacts
 
+    monkeypatch.setenv("NEXUS_ARTIFACTS_DIR", str(tmp_path / "artifacts"))
     db_path = str(tmp_path / "worker.db")
     init_task_db(db_path)
     task = create_task(db_path, title="Summarize supplied notes",
@@ -105,6 +107,12 @@ def test_run_once_claims_and_completes_approved_task(tmp_path, monkeypatch):
     assert worked is True
     assert saved["status"] == "completed"
     assert saved["result"]["output"] == "Summary generated."
+    artifact = saved["result"]["artifact"]
+    assert artifact["verified"] is False
+    assert artifact["sha256"]
+    artifact_path = Path(tmp_path / "artifacts" / artifact["uri"])
+    assert artifact_path.read_text(encoding="utf-8") == "Summary generated.\\n"
+    assert task_artifacts(db_path, task["id"])[0]["sha256"] == artifact["sha256"]
 
 
 def test_run_once_does_not_execute_after_lease_is_lost(tmp_path, monkeypatch):
