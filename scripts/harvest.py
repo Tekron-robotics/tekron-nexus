@@ -52,7 +52,8 @@ async def collect():
     # Drop notices with an explicitly expired submission deadline. Keep records
     # with no deadline, but label them as needing manual eligibility verification.
     today = datetime.now(timezone.utc).date()
-    eligible_window = []
+    active_candidates = []
+    review_candidates = []
     expired_filtered = 0
     no_deadline = 0
     for item in gathered:
@@ -60,7 +61,7 @@ async def collect():
         if not raw_deadline:
             item["deadline_status"] = "not_provided_check_original_notice"
             no_deadline += 1
-            eligible_window.append(item)
+            review_candidates.append(item)
             continue
         try:
             parsed = datetime.fromisoformat(raw_deadline.replace("Z", "+00:00"))
@@ -70,39 +71,46 @@ async def collect():
                 deadline_date = date.fromisoformat(raw_deadline[:10])
             except ValueError:
                 item["deadline_status"] = "unparseable_check_original_notice"
-                eligible_window.append(item)
+                review_candidates.append(item)
                 continue
         if deadline_date < today:
             expired_filtered += 1
             continue
         item["deadline_status"] = "future_deadline_check_original_notice"
-        eligible_window.append(item)
+        active_candidates.append(item)
 
-    deduped = {}
-    for item in eligible_window:
-        url = item.get("source_url")
-        key = url or "|".join([
-            str(item.get("source", "")),
-            str(item.get("title", "")).strip().lower(),
-            str(item.get("buyer", "")).strip().lower(),
-        ])
-        if key not in deduped:
-            deduped[key] = item
+    def deduplicate(items):
+        deduped = {}
+        for item in items:
+            url = item.get("source_url")
+            key = url or "|".join([
+                str(item.get("source", "")),
+                str(item.get("title", "")).strip().lower(),
+                str(item.get("buyer", "")).strip().lower(),
+            ])
+            if key not in deduped:
+                deduped[key] = item
+        return list(deduped.values())
+
+    active = deduplicate(active_candidates)
+    review = deduplicate(review_candidates)
 
     payload = {
         "product": "TEKRON NEXUS",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "queries": QUERIES,
         "source_stats": source_stats,
-        "count": len(deduped),
+        "count": len(active),
+        "needs_review_count": len(review),
         "expired_deadlines_filtered": expired_filtered,
         "missing_deadline_records": no_deadline,
-        "verification_policy": "All imported opportunities remain unverified until checked against the original notice; missing deadlines require manual eligibility checks.",
-        "opportunities": list(deduped.values()),
+        "verification_policy": "Only notices with a future stated deadline appear as current opportunities. Notices with missing or unreadable deadlines are held in needs_review; all notices remain unverified until checked against the original notice.",
+        "opportunities": active,
+        "needs_review": review,
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Collected {len(gathered)} source rows; saved {len(deduped)} unique opportunities to {OUT}")
+    print(f"Collected {len(gathered)} source rows; saved {len(active)} current opportunities and {len(review)} review items to {OUT}")
     for name, stat in source_stats.items():
         print(f"{name}: {stat}")
 
