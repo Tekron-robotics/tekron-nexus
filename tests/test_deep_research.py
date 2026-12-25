@@ -27,10 +27,23 @@ class FakeSynthesisAgent:
         }
 
 
-def test_deep_research_coordinates_browser_and_synthesis_agents():
+class FakeReviewerAgent:
+    async def execute(self, task):
+        context = task["input"]["context"]
+        assert "SOURCE RECORD:" in context
+        assert "DRAFT REPORT:" in context
+        assert "Only URLs listed in the source record" in task["input"]["constraints"]
+        return {
+            "output": "### Supported\nThe draft's main statement appears in the source record.",
+            "execution": {"mode": "fake_review"},
+        }
+
+
+def test_deep_research_runs_three_agents_and_preserves_evidence():
     result = asyncio.run(DeepResearchAgent(
         synthesis_agent=FakeSynthesisAgent(),
         browser_agent=FakeBrowserResearch(),
+        reviewer_agent=FakeReviewerAgent(),
     ).execute({
         "title": "Research grant program",
         "objective": "Research public grant eligibility",
@@ -38,9 +51,20 @@ def test_deep_research_coordinates_browser_and_synthesis_agents():
     }))
     assert result["execution"]["mode"] == "deep_research"
     assert result["execution"]["agents"] == [
-        "read_only_browser_research", "text_synthesis"
+        "read_only_browser_research", "text_synthesis", "evidence_review"
     ]
     assert result["execution"]["source_urls"] == ["https://example.org/report"]
     assert "## Findings" in result["output"]
-    assert "## Browser research record" in result["output"]
-    assert result["execution"]["verification"] == "model_assisted_not_independently_verified"
+    assert "## Independent-agent evidence review" in result["output"]
+    assert "## Original browser research record" in result["output"]
+    assert result["execution"]["verification"] == (
+        "third_agent_text_review_not_independent_fact_verification"
+    )
+
+
+def test_reviewer_defaults_to_synthesis_agent_for_backward_compatibility():
+    agent = DeepResearchAgent(
+        synthesis_agent=FakeSynthesisAgent(),
+        browser_agent=FakeBrowserResearch(),
+    )
+    assert agent.reviewer_agent is agent.synthesis_agent
