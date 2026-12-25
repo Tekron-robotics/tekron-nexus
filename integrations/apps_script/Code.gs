@@ -137,7 +137,30 @@ function getDashboardData() {
 
 function searchTed(query) {
   query = String(query || "").trim();
-  if (query.length < 2 || query.length > 100) throw new Error("Enter a search phrase between 2 and 100 characters.");
+  // Legacy six-hour trigger calls searchTed with no argument. Hand that run to
+  // the checkpointed batch flow, and drain remaining slices inside this run if
+  // no one-minute worker trigger has been authorized yet. Never throw here.
+  if (query.length < 2) {
+    const started = batchSearch();
+    if (started && (started.status === "already_running" || started.status === "busy")) {
+      return {ok:true, status:started.status, note:"Batch already in progress."};
+    }
+    let hasWorker = false;
+    try {
+      hasWorker = ScriptApp.getProjectTriggers().some(t =>
+        t.getHandlerFunction() === "resumeBatchSearch" && t.getEventType() === ScriptApp.EventType.CLOCK);
+    } catch (error) {
+      hasWorker = false;
+    }
+    if (hasWorker) return {ok:true, status:"handed_to_worker", batch:started};
+    const deadline = Date.now() + 4 * 60 * 1000;
+    let step = started;
+    while (Date.now() < deadline && step && step.status === "running") {
+      step = resumeBatchSearch();
+    }
+    return {ok:true, status:"batch_finished", last_step:step, batch:getBatchStatus()};
+  }
+  if (query.length > 100) throw new Error("Enter a search phrase between 2 and 100 characters.");
   const since = new Date(Date.now() - 180*24*60*60*1000);
   const ymd = Utilities.formatDate(since, "UTC", "yyyyMMdd");
   const safe = query.replace(/"/g,"");
