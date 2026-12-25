@@ -32,7 +32,7 @@ class FakeReviewerAgent:
         context = task["input"]["context"]
         assert "SOURCE RECORD:" in context
         assert "DRAFT REPORT:" in context
-        assert "Only URLs listed in the source record" in task["input"]["constraints"]
+        assert "Only URLs listed in the source record are valid citations." in task["input"]["constraints"]
         return {
             "output": "### Supported\nThe draft's main statement appears in the source record.",
             "execution": {"mode": "fake_review"},
