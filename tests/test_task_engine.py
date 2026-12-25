@@ -1,8 +1,8 @@
 import pytest
 
 from app.task_engine import (
-    cancel_task, claim_task, complete_task, create_task, fail_task,
-    approve_task, get_task, heartbeat, init_task_db, list_tasks, task_events,
+    approve_task, cancel_task, claim_task, complete_task, create_task,
+    fail_task, get_task, heartbeat, init_task_db, list_tasks, task_events,
 )
 
 
@@ -47,11 +47,9 @@ def test_failure_requeues_only_within_retry_budget(db_path):
     task = create_task(db_path, title="Retry task", objective="Test bounded retry", max_attempts=2)
     claim_task(db_path, "worker-a")
     assert fail_task(db_path, task["id"], "worker-a", "temporary issue", retryable=True)
-    assert get_task(db_path, task["id"])["status"] == "waiting_for_approval"
-    assert approve_task(db_path, task["id"], "owner")
     assert get_task(db_path, task["id"])["status"] == "queued"
-    assert claim_task(db_path, "worker-a")["id"] == task["id"]
-    claim_task(db_path, "worker-b")
+    claimed = claim_task(db_path, "worker-b")
+    assert claimed["id"] == task["id"]
     assert fail_task(db_path, task["id"], "worker-b", "second issue", retryable=True)
     assert get_task(db_path, task["id"])["status"] == "failed"
 
@@ -63,8 +61,11 @@ def test_cancel_task_is_terminal(db_path):
     assert claim_task(db_path, "worker-a") is None
 
 
-def test_approval_required_tasks_are_not_claimed_automatically(db_path):
+def test_approval_required_tasks_are_not_claimed_until_approved(db_path):
     task = create_task(db_path, title="Send offer", objective="Prepare an offer",
                        requires_approval=True)
     assert claim_task(db_path, "worker-a") is None
+    assert get_task(db_path, task["id"])["status"] == "waiting_for_approval"
+    assert approve_task(db_path, task["id"], "owner")
     assert get_task(db_path, task["id"])["status"] == "queued"
+    assert claim_task(db_path, "worker-a")["id"] == task["id"]
