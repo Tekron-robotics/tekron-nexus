@@ -124,3 +124,33 @@ def test_combined_discovery_imports_available_sources(client, monkeypatch):
 def test_combined_discovery_rejects_short_query(client):
     response = client.post("/api/discovery/search", params={"query": " "})
     assert response.status_code == 422
+
+
+def test_task_api_persists_idempotent_work_and_approval_gate(client):
+    payload = {
+        "title": "Prepare buyer research",
+        "objective": "Find and document qualified buyers",
+        "requires_approval": True,
+        "idempotency_key": "api-request-001",
+    }
+    first = client.post("/api/tasks", json=payload)
+    second = client.post("/api/tasks", json=payload)
+    assert first.status_code == 200
+    assert second.json()["id"] == first.json()["id"]
+    task_id = first.json()["id"]
+    assert first.json()["status"] == "waiting_for_approval"
+    assert client.get("/api/tasks").json()[0]["id"] == task_id
+    assert client.post(f"/api/tasks/{task_id}/approve", json={"approved_by": "owner"}).status_code == 200
+    detail = client.get(f"/api/tasks/{task_id}")
+    assert detail.status_code == 200
+    assert detail.json()["status"] == "queued"
+    assert any(event["event_type"] == "approval_granted" for event in detail.json()["events"])
+
+
+def test_task_api_cancel_and_missing_task(client):
+    created = client.post("/api/tasks", json={
+        "title": "Research", "objective": "Research public sources"
+    }).json()
+    task_id = created["id"]
+    assert client.post(f"/api/tasks/{task_id}/cancel").json()["status"] == "cancelled"
+    assert client.get("/api/tasks/not-a-real-id").status_code == 404
