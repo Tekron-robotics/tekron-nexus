@@ -105,7 +105,7 @@ function searchTed(query) {
   const data = JSON.parse(response.getContentText());
   const records = data.results || data.notices || [];
   const existing = new Set(rows_("Opportunities").map(x => String(x.source_url || "")));
-  let added = 0, duplicates = 0;
+  let added = 0, duplicates = 0, expiredFiltered = 0;
   records.forEach(r => {
     let title = r["notice-title"] || r.title || "TED procurement notice";
     if (title && typeof title === "object") title = title.eng || title.en || Object.values(title)[0] || "TED procurement notice";
@@ -122,12 +122,23 @@ function searchTed(query) {
     if (typeof currency === "object") currency = currency.code || currency.value || "EUR";
     let deadline = r["deadline-receipt-request"] || r["deadline-date"] || "";
     if (Array.isArray(deadline)) deadline = deadline[0] || "";
+    const deadlineTime = deadline ? Date.parse(String(deadline)) : NaN;
+    if (Number.isFinite(deadlineTime) && deadlineTime < Date.now()) {
+      expiredFiltered++;
+      return;
+    }
+    const deadlineStatus = !deadline
+      ? "not_provided_check_original_notice"
+      : Number.isFinite(deadlineTime)
+        ? "future_deadline_check_original_notice"
+        : "unparseable_check_original_notice";
     let item = {
       id: Utilities.getUuid(), title: String(title).slice(0,300), buyer: String(buyer).slice(0,300),
       source: "TED", source_url: String(url), region: String(r["buyer-country"] || "See original notice"),
       category: "Public procurement", estimated_value: Number(value) || "",
       currency: String(currency).slice(0,8), deadline: String(deadline),
       description: "TED notice " + num + ". Check original notice for eligibility, deadline and full details.",
+      deadline_status: deadlineStatus,
       status: "discovered", verification: "unverified", score: 0,
       created_at: new Date().toISOString(), updated_at: new Date().toISOString()
     };
@@ -136,7 +147,7 @@ function searchTed(query) {
     if (url) existing.add(String(url));
     added++;
   });
-  return {returned: records.length, imported: added, duplicates: duplicates, source: "TED", note: "All notices remain unverified until the original notice is checked."};
+  return {returned: records.length, imported: added, duplicates: duplicates, expired_filtered: expiredFiltered, source: "TED", note: "All notices remain unverified until the original notice is checked; missing deadlines require manual checking."};
 }
 
 
