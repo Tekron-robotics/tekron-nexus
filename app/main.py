@@ -97,31 +97,73 @@ def seed_opportunity_snapshot(db_path=None):
         return {'enabled': True, 'imported': 0, 'warning': 'snapshot file not found'}
     try:
         payload = json.loads(snapshot.read_text(encoding='utf-8'))
-        records = payload.get('opportunities', [])
+        current_records = payload.get('opportunities', [])
+        review_records = payload.get('needs_review', [])
     except (OSError, json.JSONDecodeError, AttributeError):
         return {'enabled': True, 'imported': 0, 'warning': 'snapshot could not be read'}
+
+    # Keep notices with missing/unreadable deadlines visible in a separate
+    # review state instead of silently dropping them from the app database.
+    records = [(item, 'discovered') for item in current_records]
+    records.extend((item, 'needs_review') for item in review_records)
     imported = 0
+    imported_review = 0
     now = datetime.now(timezone.utc).isoformat()
+    seen_urls = set()
     with db(db_path) as c:
-        for item in records:
+        for item, status in records:
             title = str(item.get('title') or '').strip()
             if len(title) < 3:
                 continue
-            source_url = item.get('source_url')
+            source_url = str(item.get('source_url') or '').strip() or None
+            if source_url and source_url in seen_urls:
+                continue
+            if source_url:
+                seen_urls.add(source_url)
+                exists = c.execute(
+                    'SELECT 1 FROM opportunities WHERE source_url=? LIMIT 1',
+                    (source_url,)
+                ).fetchone()
+            else:
+                exists = c.execute(
+                    '''SELECT 1 FROM opportunities
+                       WHERE title=? AND COALESCE(buyer,'')=?
+                         AND COALESCE(source,'')=? AND COALESCE(deadline,'')=?
+                       LIMIT 1''',
+                    (title[:300], str(item.get('buyer') or ''),
+                     str(item.get('source') or ''), str(item.get('deadline') or ''))
+                ).fetchone()
+            if exists:
+                continue
+            stable_key = source_url or '|'.join([
+                str(item.get('source') or ''), title.lower(),
+                str(item.get('buyer') or '').lower(),
+                str(item.get('deadline') or ''),
+            ])
             try:
                 c.execute(
-                    'INSERT INTO opportunities VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
-                    (str(uuid.uuid4()), title[:300], item.get('buyer'), item.get('source'),
+                    'INSERT OR IGNORE INTO opportunities VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                    (uuid.uuid5(uuid.NAMESPACE_URL, 'tekron-nexus:' + stable_key).hex,
+                     title[:300], item.get('buyer'), item.get('source'),
                      source_url, item.get('region'), item.get('category'),
                      item.get('estimated_value'), item.get('currency') or 'USD',
-                     item.get('deadline'), item.get('description'), 'discovered',
+                     item.get('deadline'), item.get('description'), status,
                      'unverified', score_opportunity(item), now, now)
                 )
-                imported += 1
+                if c.execute('SELECT changes()').fetchone()[0]:
+                    imported += 1
+                    if status == 'needs_review':
+                        imported_review += 1
             except sqlite3.IntegrityError:
-                pass
-    return {'enabled': True, 'imported': imported, 'snapshot_records': len(records),
-            'generated_at': payload.get('generated_at')}
+                continue
+    return {
+        'enabled': True,
+        'imported': imported,
+        'imported_review': imported_review,
+        'snapshot_records': len(current_records),
+        'review_records': len(review_records),
+        'generated_at': payload.get('generated_at'),
+    }
 
 
 @app.on_event('startup')
