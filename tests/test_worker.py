@@ -232,6 +232,19 @@ def test_worker_config_selects_free_ai_when_its_key_is_configured(monkeypatch):
     assert api_key == "free-ai-test-key"
     assert model == "auto-coding"
 
+def test_worker_config_uses_free_ai_defaults_when_env_file_values_are_blank(monkeypatch):
+    import app.worker as worker
+
+    monkeypatch.setenv("FREE_AI_API_KEY", "free-ai-test-key")
+    monkeypatch.setenv("NEXUS_LLM_BASE_URL", "")
+    monkeypatch.setenv("NEXUS_LLM_MODEL", "")
+    monkeypatch.setenv("NEXUS_LLM_API_KEY", "")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "")
+    base_url, api_key, model, _ = worker._config()
+    assert base_url == "https://api.free.ai/v1"
+    assert api_key == "free-ai-test-key"
+    assert model == "auto-coding"
+
 
 def test_worker_explicit_provider_settings_override_free_ai_defaults(monkeypatch):
     import app.worker as worker
