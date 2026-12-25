@@ -21,10 +21,10 @@ jobs:
           docker compose config --quiet
           rm .env
       - name: Verify Free.ai API connection when a repository key exists
-        if: ${{ env.FREE_AI_API_KEY != '' }}
         env:
           FREE_AI_API_KEY: ${{ secrets.FREE_AI_API_KEY }}
         run: |
+          if [ -z "$FREE_AI_API_KEY" ]; then echo "FREE_AI_API_KEY is not configured; live provider test skipped."; exit 0; fi
           python - <<'PY'
           import json
           import os
