@@ -265,3 +265,9 @@ def test_dashboard_inline_javascript_parses_when_node_is_available():
         [node, "--check"], input=match.group(1), text=True, capture_output=True
     )
     assert result.returncode == 0, result.stderr
+
+
+def test_task_console_has_manual_and_automatic_refresh(client):
+    html = client.get("/").text
+    assert "Refresh tasks" in html
+    assert "setInterval(()=>loadTasks()" in html
