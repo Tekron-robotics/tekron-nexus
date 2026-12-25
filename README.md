@@ -68,3 +68,19 @@ GitHub Actions CI is passing on the current main branch (Python compile check pl
 ## Deployment and launch readiness
 
 This repository is still a development MVP, not a publicly deployed production service. Do not expose it to the public internet yet: authentication, production database migrations/backups, rate limiting, audit logging, and live-source validation must be completed first. GitHub Actions currently validates code only; it does not keep the API running or retain its SQLite database. SAM.gov requires the free `SAM_API_KEY` to be configured as a server-side environment secret. Email outreach remains draft-only.
+
+
+## Durable task engine (Phase 1 foundation)
+
+The first durable task lifecycle is now implemented:
+- `POST /api/tasks` — submit an idempotent task.
+- `GET /api/tasks` — list tasks (optional `status` and `limit`).
+- `GET /api/tasks/{task_id}` — task plus event history.
+- `POST /api/tasks/{task_id}/approve` — release an approval-held task.
+- `POST /api/tasks/{task_id}/cancel` — cancel a non-terminal task.
+
+The SQLite task store includes event history, worker leases, heartbeats, bounded retry state, and evidence-required completion primitives in `app/task_engine.py`. The worker/agent execution process is not yet deployed; these APIs currently accept and track tasks but do not by themselves execute general Manus-like assignments.
+
+**Security warning:** the existing MVP API, including these new task endpoints, does not yet enforce user authentication or authorization. Keep it private and do not expose it to the public internet. The `approved_by` field is an audit label, not proof of identity, until authentication and role-based authorization are implemented.
+
+CI now covers the task lifecycle and API approval flow in addition to the existing opportunity pipeline.
