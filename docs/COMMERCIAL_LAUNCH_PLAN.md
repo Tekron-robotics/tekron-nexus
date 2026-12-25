@@ -9,21 +9,21 @@ Tekron Nexus is intended to be a cloud-based work agent for businesses: users as
 
 ## Proposed customer plans (USD)
 
-These are launch hypotheses to test, not published prices or commitments.
+These match the current internal application catalog in `app/plans.py`; they remain draft prices, not published offers or active checkout products.
 
 | Plan | Proposed price | Intended customer | Initial limits |
 |---|---:|---|---|
-| Free Trial | $0 for 7 days | Evaluation | 5 tasks total; no unattended recurring jobs; no external sends or purchases |
-| Solo | $19/month | Individual operator | 100 task credits/month; 1 active task; research, drafts, file deliverables |
-| Pro | $49/month | Small business | 400 task credits/month; 5 concurrent tasks; approved browser workflows; scheduled jobs |
-| Business | $149/month | Small team | 1,500 task credits/month; 15 concurrent tasks; shared workspace, roles, audit history |
+| Pilot | $0/month | Evaluation and invited beta users | 25 tasks/month; no unattended recurring jobs; no external sends or purchases |
+| Starter | $29/month | Individual operator | 100 tasks/month; research, drafts, file deliverables |
+| Pro | $99/month | Small business | 500 tasks/month; research and synthesis workflows |
+| Business | $299/month | Small team | 2,000 tasks/month; separate workspace and audit history |
 | Enterprise | Quote | Larger organizations | Contracted capacity, SSO, retention controls, support and deployment options |
 
-A task credit must be defined by measured provider/runtime cost before launch. Do not promise unlimited AI or browser use. Show an estimate before expensive jobs, enforce hard monthly limits, and stop rather than incur unapproved overages. Unused credits and rollover rules must be explicit at checkout. Prices should be validated with customer interviews and operating-cost tests before publication.
+A task is currently counted as one submitted task; before charging customers, add weighted metering so long browser and model jobs cannot consume unbounded provider costs. Do not promise unlimited AI or browser use. Show an estimate before expensive jobs, enforce hard monthly limits, and stop rather than incur unapproved overages. Unused credits and rollover rules must be explicit at checkout. Prices should be validated with customer interviews and operating-cost tests before publication.
 
 ### Competitive reference
 
-Third-party reports of Manus pricing in late 2026 commonly describe an entry paid tier around $20/month, a higher individual tier around $40/month, and a team entry around $20/seat/month. These are reference points only; vendor prices change and should be rechecked before any public comparison. Nexus should compete on transparent limits, evidence-backed completion, business workflows, data control, and clear approval gates—not on unsupported claims of feature parity.
+Do not advertise a direct price comparison until current competitor pricing has been checked. Nexus should compete on transparent limits, evidence-backed completion, business workflows, data control, and clear approval gates—not on unsupported claims of feature parity.
 
 ## What is already in the repository
 
