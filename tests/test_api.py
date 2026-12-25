@@ -324,6 +324,7 @@ def test_dashboard_includes_owner_tenant_management_controls(client):
     assert "loadTenantAdmin()" in html
     assert "/api/admin/tenants" in html
     assert "Copy token" in html
+    assert "Rotate token" in html
 
 
 def test_owner_can_rotate_customer_token_from_api(client):
