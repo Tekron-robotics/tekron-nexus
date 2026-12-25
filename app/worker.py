@@ -212,16 +212,33 @@ async def serve() -> None:
     init_task_db(db_path)
     worker_id = f"{socket.gethostname()}-{os.getpid()}"
     poll_seconds = max(2, int(os.getenv("NEXUS_WORKER_POLL_SECONDS", "10")))
-    log.info("NEXUS worker started; model=%s endpoint=%s provider_key_configured=%s", model, base_url, bool(api_key))
+    try:
+        max_concurrency = min(max(int(os.getenv("NEXUS_WORKER_MAX_CONCURRENT_WORKSPACES", "3")), 1), 10)
+    except ValueError:
+        max_concurrency = 3
+    semaphore = asyncio.Semaphore(max_concurrency)
+    log.info(
+        "NEXUS worker started; model=%s endpoint=%s provider_key_configured=%s max_workspace_concurrency=%s",
+        model, base_url, bool(api_key), max_concurrency
+    )
+
+    async def process_workspace(workspace_db: str) -> bool:
+        async with semaphore:
+            try:
+                return await run_once(
+                    workspace_db, worker_id, base_url=base_url,
+                    api_key=api_key, model=model
+                )
+            except Exception:
+                log.exception("Workspace worker cycle failed for %s", workspace_db)
+                return False
+
     while True:
-        worked = False
-        for workspace_db in worker_db_paths(db_path):
-            if await run_once(
-                workspace_db, worker_id, base_url=base_url,
-                api_key=api_key, model=model
-            ):
-                worked = True
-        if not worked:
+        workspace_dbs = worker_db_paths(db_path)
+        results = await asyncio.gather(
+            *(process_workspace(path) for path in workspace_dbs)
+        )
+        if not any(results):
             await asyncio.sleep(poll_seconds)
 
 
