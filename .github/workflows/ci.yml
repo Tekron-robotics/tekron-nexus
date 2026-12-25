@@ -15,6 +15,10 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m compileall -q app tests
       - run: pytest -q
+      - name: Validate Google Apps Script source and manifest
+        run: |
+          node --check < integrations/apps_script/Code.gs
+          python -m json.tool integrations/apps_script/appsscript.json > /dev/null
       - name: Validate Docker Compose configuration
         run: |
           cp .env.example .env
