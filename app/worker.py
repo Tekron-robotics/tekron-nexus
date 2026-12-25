@@ -141,6 +141,17 @@ async def run_once(db_path: str, worker_id: str, *, base_url: str, api_key: str 
             elif agent_name == "web_research":
                 from app.agents.browser import BrowserResearchAgent
                 executor = BrowserResearchAgent()
+            elif agent_name == "deep_research":
+                if not api_key:
+                    raise RuntimeError(
+                        "deep_research requires NEXUS_LLM_API_KEY or OPENROUTER_API_KEY for synthesis."
+                    )
+                from app.agents.deep_research import DeepResearchAgent
+                executor = DeepResearchAgent(
+                    synthesis_agent=OpenAICompatibleTextAgent(
+                        base_url=base_url, api_key=api_key, model=model
+                    )
+                )
             elif agent_name in {"text", "general_text"}:
                 if not api_key:
                     raise RuntimeError(
