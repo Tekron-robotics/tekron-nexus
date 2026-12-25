@@ -62,3 +62,9 @@ Task execution uses the `TaskAgent` protocol in `app/agents/contracts.py`. The c
 ## Read-only procurement research agent
 
 The task console now offers a `procurement_research` agent mode. It queries the official TED Search API and SAM.gov opportunities API, then writes a source-linked Markdown report as a task artifact. TED search is anonymous; SAM.gov requires the optional `SAM_API_KEY`. This mode does not need an LLM provider key. It does not submit bids, contact buyers, or change external systems, and its leads remain unverified until checked against the official notice.
+
+## Read-only public-web research agent
+
+The task console includes a `web_research` mode backed by Playwright Chromium. The Docker image installs Chromium during build. The agent can search public pages and read text, but it is deliberately not a computer-use agent: JavaScript is disabled, only GET/HEAD requests are allowed, downloads are disabled, URLs with embedded credentials and non-standard ports are rejected, and every browser request is checked against DNS results to block private/internal IP ranges. These checks are defense-in-depth, not a substitute for a hardened egress firewall on a public cloud deployment.
+
+The browser agent does not log in, click controls, submit forms, send messages, purchase, or alter external systems. Pages and search results are unverified; review source pages before relying on them. It can run without a model-provider key, but it requires the Docker image's Chromium installation.
