@@ -1,0 +1,286 @@
+"""Durable, restart-safe task primitives for TEKRON NEXUS.
+
+This module intentionally has no model-provider dependency. A deterministic/mock
+worker can exercise the lifecycle before external agent adapters are enabled.
+"""
+import json
+import sqlite3
+import uuid
+from datetime import datetime, timedelta, timezone
+from typing import Any
+
+
+STATES = {
+    "queued", "planning", "running", "waiting_for_approval",
+    "verifying", "completed", "failed", "cancelled",
+}
+TERMINAL = {"completed", "failed", "cancelled"}
+
+
+def now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def connect(db_path: str) -> sqlite3.Connection:
+    con = sqlite3.connect(db_path, timeout=30)
+    con.row_factory = sqlite3.Row
+    con.execute("PRAGMA foreign_keys=ON")
+    con.execute("PRAGMA busy_timeout=30000")
+    return con
+
+
+def init_task_db(db_path: str) -> None:
+    with connect(db_path) as con:
+        con.executescript("""
+        CREATE TABLE IF NOT EXISTS nexus_tasks (
+            id TEXT PRIMARY KEY,
+            idempotency_key TEXT UNIQUE,
+            title TEXT NOT NULL,
+            objective TEXT NOT NULL,
+            status TEXT NOT NULL DEFAULT 'queued',
+            priority INTEGER NOT NULL DEFAULT 50,
+            input_json TEXT NOT NULL DEFAULT '{}',
+            result_json TEXT,
+            error TEXT,
+            worker_id TEXT,
+            lease_until TEXT,
+            heartbeat_at TEXT,
+            attempts INTEGER NOT NULL DEFAULT 0,
+            max_attempts INTEGER NOT NULL DEFAULT 3,
+            requires_approval INTEGER NOT NULL DEFAULT 0,
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL,
+            started_at TEXT,
+            completed_at TEXT
+        );
+        CREATE INDEX IF NOT EXISTS idx_nexus_tasks_claim
+            ON nexus_tasks(status, priority DESC, created_at);
+        CREATE TABLE IF NOT EXISTS nexus_task_events (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            task_id TEXT NOT NULL,
+            event_type TEXT NOT NULL,
+            detail_json TEXT NOT NULL DEFAULT '{}',
+            created_at TEXT NOT NULL,
+            FOREIGN KEY(task_id) REFERENCES nexus_tasks(id) ON DELETE CASCADE
+        );
+        CREATE INDEX IF NOT EXISTS idx_nexus_task_events_task
+            ON nexus_task_events(task_id, id);
+        CREATE TABLE IF NOT EXISTS nexus_task_artifacts (
+            id TEXT PRIMARY KEY,
+            task_id TEXT NOT NULL,
+            name TEXT NOT NULL,
+            media_type TEXT,
+            uri TEXT NOT NULL,
+            sha256 TEXT,
+            verified INTEGER NOT NULL DEFAULT 0,
+            created_at TEXT NOT NULL,
+            FOREIGN KEY(task_id) REFERENCES nexus_tasks(id) ON DELETE CASCADE
+        );
+        """)
+
+
+def _event(con: sqlite3.Connection, task_id: str, event_type: str,
+           detail: dict[str, Any] | None = None) -> None:
+    con.execute(
+        "INSERT INTO nexus_task_events(task_id,event_type,detail_json,created_at) VALUES(?,?,?,?)",
+        (task_id, event_type, json.dumps(detail or {}, sort_keys=True), now_iso()),
+    )
+
+
+def _task(row: sqlite3.Row | None) -> dict[str, Any] | None:
+    if row is None:
+        return None
+    item = dict(row)
+    item["input"] = json.loads(item.pop("input_json"))
+    if item.get("result_json") is not None:
+        item["result"] = json.loads(item.pop("result_json"))
+    else:
+        item.pop("result_json", None)
+        item["result"] = None
+    item["requires_approval"] = bool(item["requires_approval"])
+    return item
+
+
+def create_task(db_path: str, *, title: str, objective: str,
+                payload: dict[str, Any] | None = None, priority: int = 50,
+                max_attempts: int = 3, requires_approval: bool = False,
+                idempotency_key: str | None = None) -> dict[str, Any]:
+    title, objective = title.strip(), objective.strip()
+    if not title or not objective:
+        raise ValueError("title and objective are required")
+    if not 1 <= max_attempts <= 10:
+        raise ValueError("max_attempts must be between 1 and 10")
+    if not 0 <= priority <= 100:
+        raise ValueError("priority must be between 0 and 100")
+    task_id, now = str(uuid.uuid4()), now_iso()
+    with connect(db_path) as con:
+        if idempotency_key:
+            existing = con.execute(
+                "SELECT * FROM nexus_tasks WHERE idempotency_key=?",
+                (idempotency_key,),
+            ).fetchone()
+            if existing:
+                return _task(existing)
+        try:
+            con.execute(
+                """INSERT INTO nexus_tasks
+                (id,idempotency_key,title,objective,status,priority,input_json,
+                 max_attempts,requires_approval,created_at,updated_at)
+                VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
+                (task_id, idempotency_key, title[:200], objective[:10000],
+                 "queued", priority, json.dumps(payload or {}, sort_keys=True),
+                 max_attempts, int(requires_approval), now, now),
+            )
+        except sqlite3.IntegrityError:
+            if not idempotency_key:
+                raise
+            existing = con.execute(
+                "SELECT * FROM nexus_tasks WHERE idempotency_key=?",
+                (idempotency_key,),
+            ).fetchone()
+            return _task(existing)
+        _event(con, task_id, "task_created", {
+            "status": "queued", "priority": priority,
+            "requires_approval": requires_approval,
+        })
+        return _task(con.execute("SELECT * FROM nexus_tasks WHERE id=?", (task_id,)).fetchone())
+
+
+def get_task(db_path: str, task_id: str) -> dict[str, Any] | None:
+    with connect(db_path) as con:
+        return _task(con.execute("SELECT * FROM nexus_tasks WHERE id=?", (task_id,)).fetchone())
+
+
+def list_tasks(db_path: str, status: str | None = None, limit: int = 100) -> list[dict[str, Any]]:
+    with connect(db_path) as con:
+        if status:
+            rows = con.execute(
+                "SELECT * FROM nexus_tasks WHERE status=? ORDER BY priority DESC,created_at LIMIT ?",
+                (status, min(max(limit, 1), 500)),
+            ).fetchall()
+        else:
+            rows = con.execute(
+                "SELECT * FROM nexus_tasks ORDER BY created_at DESC LIMIT ?",
+                (min(max(limit, 1), 500),),
+            ).fetchall()
+        return [_task(row) for row in rows]
+
+
+def claim_task(db_path: str, worker_id: str, lease_seconds: int = 120) -> dict[str, Any] | None:
+    """Atomically claim one eligible task; recover expired worker leases first."""
+    if not worker_id.strip():
+        raise ValueError("worker_id is required")
+    lease_seconds = min(max(lease_seconds, 15), 900)
+    now = datetime.now(timezone.utc)
+    now_s = now.isoformat()
+    lease_s = (now + timedelta(seconds=lease_seconds)).isoformat()
+    with connect(db_path) as con:
+        expired = con.execute(
+            """SELECT id,attempts,max_attempts FROM nexus_tasks
+               WHERE status IN ('planning','running','verifying') AND lease_until < ?""",
+            (now_s,),
+        ).fetchall()
+        for row in expired:
+            next_status = "queued" if row["attempts"] < row["max_attempts"] else "failed"
+            con.execute(
+                """UPDATE nexus_tasks SET status=?,worker_id=NULL,lease_until=NULL,
+                   updated_at=?,error=? WHERE id=?""",
+                (next_status, now_s, "Worker lease expired; task recovered." if next_status == "queued"
+                 else "Worker lease expired; retry limit reached.", row["id"]),
+            )
+            _event(con, row["id"], "lease_expired", {"requeued": next_status == "queued"})
+        row = con.execute(
+            """SELECT * FROM nexus_tasks WHERE status='queued'
+               AND attempts < max_attempts
+               AND requires_approval=0
+               ORDER BY priority DESC,created_at LIMIT 1"""
+        ).fetchone()
+        if row is None:
+            return None
+        task_id = row["id"]
+        con.execute(
+            """UPDATE nexus_tasks SET status='running',worker_id=?,lease_until=?,
+               heartbeat_at=?,attempts=attempts+1,started_at=COALESCE(started_at,?),
+               updated_at=?,error=NULL WHERE id=? AND status='queued'""",
+            (worker_id, lease_s, now_s, now_s, now_s, task_id),
+        )
+        claimed = con.execute("SELECT * FROM nexus_tasks WHERE id=?", (task_id,)).fetchone()
+        _event(con, task_id, "task_claimed", {"worker_id": worker_id, "attempt": claimed["attempts"]})
+        return _task(claimed)
+
+
+def heartbeat(db_path: str, task_id: str, worker_id: str, lease_seconds: int = 120) -> bool:
+    lease_seconds = min(max(lease_seconds, 15), 900)
+    now = datetime.now(timezone.utc)
+    with connect(db_path) as con:
+        cur = con.execute(
+            """UPDATE nexus_tasks SET heartbeat_at=?,lease_until=?,updated_at=?
+               WHERE id=? AND worker_id=? AND status IN ('running','planning','verifying')""",
+            (now.isoformat(), (now + timedelta(seconds=lease_seconds)).isoformat(),
+             now.isoformat(), task_id, worker_id),
+        )
+        return cur.rowcount == 1
+
+
+def complete_task(db_path: str, task_id: str, worker_id: str,
+                  result: dict[str, Any], evidence: str) -> bool:
+    """Only a worker holding the lease can complete, and evidence is mandatory."""
+    if not evidence.strip():
+        raise ValueError("completion evidence is required")
+    now = now_iso()
+    with connect(db_path) as con:
+        cur = con.execute(
+            """UPDATE nexus_tasks SET status='completed',result_json=?,worker_id=NULL,
+               lease_until=NULL,completed_at=?,updated_at=?,error=NULL
+               WHERE id=? AND worker_id=? AND status IN ('running','planning','verifying')""",
+            (json.dumps(result, sort_keys=True), now, now, task_id, worker_id),
+        )
+        if cur.rowcount:
+            _event(con, task_id, "task_completed", {"evidence": evidence[:2000]})
+        return cur.rowcount == 1
+
+
+def fail_task(db_path: str, task_id: str, worker_id: str, error: str,
+              retryable: bool = True) -> bool:
+    now = now_iso()
+    with connect(db_path) as con:
+        row = con.execute(
+            "SELECT attempts,max_attempts FROM nexus_tasks WHERE id=? AND worker_id=?",
+            (task_id, worker_id),
+        ).fetchone()
+        if row is None:
+            return False
+        retry = retryable and row["attempts"] < row["max_attempts"]
+        status = "queued" if retry else "failed"
+        con.execute(
+            """UPDATE nexus_tasks SET status=?,error=?,worker_id=NULL,lease_until=NULL,
+               updated_at=? WHERE id=?""",
+            (status, error[:2000], now, task_id),
+        )
+        _event(con, task_id, "task_failed", {"retryable": retry, "error": error[:500]})
+        return True
+
+
+def cancel_task(db_path: str, task_id: str) -> bool:
+    now = now_iso()
+    with connect(db_path) as con:
+        row = con.execute("SELECT status FROM nexus_tasks WHERE id=?", (task_id,)).fetchone()
+        if row is None or row["status"] in TERMINAL:
+            return False
+        con.execute(
+            """UPDATE nexus_tasks SET status='cancelled',worker_id=NULL,lease_until=NULL,
+               updated_at=?,completed_at=? WHERE id=?""",
+            (now, now, task_id),
+        )
+        _event(con, task_id, "task_cancelled")
+        return True
+
+
+def task_events(db_path: str, task_id: str) -> list[dict[str, Any]]:
+    with connect(db_path) as con:
+        rows = con.execute(
+            "SELECT event_type,detail_json,created_at FROM nexus_task_events WHERE task_id=? ORDER BY id",
+            (task_id,),
+        ).fetchall()
+        return [{"event_type": r["event_type"], "detail": json.loads(r["detail_json"]),
+                 "created_at": r["created_at"]} for r in rows]
