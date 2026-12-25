@@ -3,52 +3,81 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 import hmac
+from contextvars import ContextVar
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from pydantic import BaseModel, Field
 from app.sources import search_ted, search_sam
+from app.tenants import (init_tenant_registry, create_tenant, get_tenant_for_token, list_tenants, revoke_tenant, tenant_db_path)
 from app.task_engine import (init_task_db, create_task, get_task, list_tasks, task_events, cancel_task, approve_task, task_artifacts, pause_task, resume_task)
 
 DB_PATH = os.getenv('NEXUS_DB', 'nexus.db')
+CURRENT_DB_PATH = ContextVar("nexus_current_db_path", default=None)
 app = FastAPI(title='TEKRON NEXUS', version='0.1.0', description='Global deal intelligence and autonomous commerce workspace')
+
+
+def current_db_path():
+    return CURRENT_DB_PATH.get() or DB_PATH
+
 
 @app.middleware("http")
 async def require_private_api_token(request: Request, call_next):
-    """Fail closed on API access unless a strong owner token is configured."""
-    if request.url.path.startswith("/api/"):
-        expected = os.getenv("NEXUS_API_TOKEN", "")
-        if len(expected) < 32:
-            return JSONResponse(
-                status_code=503,
-                content={"detail": "Private API is locked: configure a random NEXUS_API_TOKEN of at least 32 characters."},
-            )
-        supplied = request.headers.get("authorization", "")
-        prefix = "Bearer "
-        if not supplied.startswith(prefix) or not hmac.compare_digest(supplied[len(prefix):], expected):
+    """Authenticate owner or tenant API keys and bind each request to an isolated workspace."""
+    if not request.url.path.startswith("/api/"):
+        return await call_next(request)
+    expected = os.getenv("NEXUS_API_TOKEN", "")
+    if len(expected) < 32:
+        return JSONResponse(
+            status_code=503,
+            content={"detail": "Private API is locked: configure a random NEXUS_API_TOKEN of at least 32 characters."},
+        )
+    supplied = request.headers.get("authorization", "")
+    prefix = "Bearer "
+    if not supplied.startswith(prefix):
+        return JSONResponse(
+            status_code=401,
+            content={"detail": "A valid Bearer token is required."},
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+    bearer = supplied[len(prefix):]
+    if hmac.compare_digest(bearer, expected):
+        db_path = DB_PATH
+        request.state.is_owner = True
+        request.state.tenant_id = "owner"
+    else:
+        tenant = get_tenant_for_token(DB_PATH, bearer)
+        if not tenant:
             return JSONResponse(
                 status_code=401,
                 content={"detail": "A valid Bearer token is required."},
                 headers={"WWW-Authenticate": "Bearer"},
             )
-    return await call_next(request)
+        db_path = tenant_db_path(DB_PATH, tenant["id"])
+        request.state.is_owner = False
+        request.state.tenant_id = tenant["id"]
+    context_token = CURRENT_DB_PATH.set(db_path)
+    try:
+        return await call_next(request)
+    finally:
+        CURRENT_DB_PATH.reset(context_token)
 
 
-def db():
-    con = sqlite3.connect(DB_PATH)
+def db(db_path=None):
+    con = sqlite3.connect(db_path or current_db_path())
     con.row_factory = sqlite3.Row
     return con
 
-def init_db():
-    with db() as c:
+def init_db(db_path=None):
+    with db(db_path) as c:
         c.executescript('''
         CREATE TABLE IF NOT EXISTS opportunities(id TEXT PRIMARY KEY,title TEXT NOT NULL,buyer TEXT,source TEXT,source_url TEXT,region TEXT,category TEXT,estimated_value REAL,currency TEXT DEFAULT 'USD',deadline TEXT,description TEXT,status TEXT DEFAULT 'discovered',verification TEXT DEFAULT 'unverified',score INTEGER DEFAULT 0,created_at TEXT NOT NULL,updated_at TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS contacts(id TEXT PRIMARY KEY,opportunity_id TEXT,name TEXT,organization TEXT,title TEXT,email TEXT,source_url TEXT,verified INTEGER DEFAULT 0,notes TEXT,created_at TEXT NOT NULL,FOREIGN KEY(opportunity_id) REFERENCES opportunities(id));
         CREATE TABLE IF NOT EXISTS outreach(id TEXT PRIMARY KEY,opportunity_id TEXT,contact_id TEXT,channel TEXT DEFAULT 'email',subject TEXT,body TEXT,status TEXT DEFAULT 'draft',created_at TEXT NOT NULL,FOREIGN KEY(opportunity_id) REFERENCES opportunities(id),FOREIGN KEY(contact_id) REFERENCES contacts(id));
         CREATE UNIQUE INDEX IF NOT EXISTS idx_opp_url ON opportunities(source_url) WHERE source_url IS NOT NULL AND source_url <> '';
         ''')
-    init_task_db(DB_PATH)
+    init_task_db(db_path or current_db_path())
 
-def seed_opportunity_snapshot():
+def seed_opportunity_snapshot(db_path=None):
     """Import the latest committed discovery snapshot into the persistent app database."""
     if os.getenv('NEXUS_IMPORT_SNAPSHOT', '0').lower() not in {'1', 'true', 'yes'}:
         return {'enabled': False, 'imported': 0}
@@ -62,7 +91,7 @@ def seed_opportunity_snapshot():
         return {'enabled': True, 'imported': 0, 'warning': 'snapshot could not be read'}
     imported = 0
     now = datetime.now(timezone.utc).isoformat()
-    with db() as c:
+    with db(db_path) as c:
         for item in records:
             title = str(item.get('title') or '').strip()
             if len(title) < 3:
@@ -86,8 +115,12 @@ def seed_opportunity_snapshot():
 
 @app.on_event('startup')
 def startup():
-    init_db()
-    seed_opportunity_snapshot()
+    init_tenant_registry(DB_PATH)
+    init_db(DB_PATH)
+    seed_opportunity_snapshot(DB_PATH)
+
+class TenantIn(BaseModel):
+    name: str = Field(min_length=2, max_length=120)
 
 class OpportunityIn(BaseModel):
     title: str = Field(min_length=3, max_length=300)
@@ -136,6 +169,39 @@ def rowdict(row): return dict(row) if row else None
 
 @app.get('/health')
 def health(): return {'status':'ok','app':'TEKRON NEXUS','version':'0.1.0'}
+
+@app.post('/api/admin/tenants')
+def create_tenant_endpoint(data: TenantIn, request: Request):
+    if not getattr(request.state, 'is_owner', False):
+        raise HTTPException(403, 'Only the owner can create customer workspaces.')
+    try:
+        tenant = create_tenant(DB_PATH, data.name)
+        init_db(tenant_db_path(DB_PATH, tenant['id']))
+        return tenant
+    except ValueError as exc:
+        raise HTTPException(400, str(exc))
+
+
+@app.get('/api/admin/tenants')
+def list_tenants_endpoint(request: Request):
+    if not getattr(request.state, 'is_owner', False):
+        raise HTTPException(403, 'Only the owner can list customer workspaces.')
+    return list_tenants(DB_PATH)
+
+
+@app.delete('/api/admin/tenants/{tenant_id}')
+def revoke_tenant_endpoint(tenant_id: str, request: Request):
+    if not getattr(request.state, 'is_owner', False):
+        raise HTTPException(403, 'Only the owner can revoke customer workspaces.')
+    try:
+        revoked = revoke_tenant(DB_PATH, tenant_id)
+    except ValueError:
+        revoked = False
+    if not revoked:
+        raise HTTPException(404, 'Active tenant not found.')
+    return {'tenant_id': tenant_id, 'revoked': True}
+
+
 
 @app.post('/api/opportunities')
 def create_opportunity(data: OpportunityIn):
@@ -363,7 +429,7 @@ class ApprovalIn(BaseModel):
 def submit_task(data: TaskIn):
     try:
         return create_task(
-            DB_PATH, title=data.title, objective=data.objective,
+            current_db_path(), title=data.title, objective=data.objective,
             payload=data.payload, priority=data.priority,
             max_attempts=data.max_attempts,
             requires_approval=data.requires_approval,
@@ -375,22 +441,22 @@ def submit_task(data: TaskIn):
 
 @app.get('/api/tasks')
 def get_tasks(status: Optional[str] = None, limit: int = 100):
-    return list_tasks(DB_PATH, status=status, limit=limit)
+    return list_tasks(current_db_path(), status=status, limit=limit)
 
 
 @app.get('/api/tasks/{task_id}')
 def get_task_detail(task_id: str):
-    task = get_task(DB_PATH, task_id)
+    task = get_task(current_db_path(), task_id)
     if not task:
         raise HTTPException(404, 'Task not found')
-    task['events'] = task_events(DB_PATH, task_id)
-    task['artifacts'] = task_artifacts(DB_PATH, task_id)
+    task['events'] = task_events(current_db_path(), task_id)
+    task['artifacts'] = task_artifacts(current_db_path(), task_id)
     return task
 
 
 @app.get('/api/tasks/{task_id}/artifacts/{artifact_id}')
 def download_task_artifact(task_id: str, artifact_id: str):
-    if not get_task(DB_PATH, task_id):
+    if not get_task(current_db_path(), task_id):
         raise HTTPException(404, 'Task not found')
     artifact = next(
         (item for item in task_artifacts(DB_PATH, task_id) if item['id'] == artifact_id),
@@ -413,27 +479,27 @@ def download_task_artifact(task_id: str, artifact_id: str):
 
 @app.post('/api/tasks/{task_id}/approve')
 def approve_task_endpoint(task_id: str, data: ApprovalIn):
-    if not approve_task(DB_PATH, task_id, data.approved_by):
+    if not approve_task(current_db_path(), task_id, data.approved_by):
         raise HTTPException(409, 'Task is not awaiting approval')
     return get_task(DB_PATH, task_id)
 
 
 @app.post('/api/tasks/{task_id}/pause')
 def pause_task_endpoint(task_id: str):
-    if not pause_task(DB_PATH, task_id):
+    if not pause_task(current_db_path(), task_id):
         raise HTTPException(409, 'Task cannot be paused in its current state')
     return get_task(DB_PATH, task_id)
 
 
 @app.post('/api/tasks/{task_id}/resume')
 def resume_task_endpoint(task_id: str):
-    if not resume_task(DB_PATH, task_id):
+    if not resume_task(current_db_path(), task_id):
         raise HTTPException(409, 'Task is not paused')
     return get_task(DB_PATH, task_id)
 
 
 @app.post('/api/tasks/{task_id}/cancel')
 def cancel_task_endpoint(task_id: str):
-    if not cancel_task(DB_PATH, task_id):
+    if not cancel_task(current_db_path(), task_id):
         raise HTTPException(409, 'Task cannot be cancelled')
     return get_task(DB_PATH, task_id)
