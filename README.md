@@ -81,7 +81,7 @@ All `/api/*` routes require a Bearer token. The owner token is configured throug
 - Procurement records and browser sources are unverified leads. Verify eligibility, deadlines, buyer details, and values against the official source.
 - Text synthesis is model-assisted and not independently fact-checked.
 - Customer workspaces use API-key isolation, not email/password login, team roles, customer self-service signup, or password recovery.
-- Payment processing is intentionally not included. No Stripe dependency, checkout, webhook, or paid subscription is active. Customer workspaces are manually provisioned by the owner and remain pilot-only until a zero-upfront payment workflow is implemented and tested.
+- PayPal subscription checkout, signed webhook verification, subscription status handling, and customer workspace provisioning are implemented in the application. They remain inactive until Tekron configures PayPal Business REST credentials and deploys the app on a public HTTPS host, then completes sandbox and live-account verification. No monthly gateway subscription is required; PayPal transaction fees apply.
 - No cloud host, domain, paid service, or payment account is provisioned by this repository.
 
 ## Configuration and operations
