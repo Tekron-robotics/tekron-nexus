@@ -15,7 +15,8 @@ from typing import Any
 
 import httpx
 
-from app.agents.contracts import AgentResult, TaskAgent\nfrom app.task_engine import (claim_task, complete_task, fail_task, heartbeat, init_task_db, register_task_artifact)
+from app.agents.contracts import AgentResult, TaskAgent
+from app.task_engine import (claim_task, complete_task, fail_task, heartbeat, init_task_db, register_task_artifact)
 
 log = logging.getLogger("nexus.worker")
 
@@ -107,7 +108,8 @@ async def run_once(db_path: str, worker_id: str, *, base_url: str, api_key: str,
         # The provider request has a 90-second timeout, shorter than this 180-second lease.
         if not heartbeat(db_path, task_id, worker_id, lease_seconds=180):
             raise RuntimeError("Task lease was lost before provider execution.")
-        executor = agent or OpenAICompatibleTextAgent(base_url=base_url, api_key=api_key, model=model)\n        result = await executor.execute(task)
+        executor = agent or OpenAICompatibleTextAgent(base_url=base_url, api_key=api_key, model=model)
+        result = await executor.execute(task)
         if not heartbeat(db_path, task_id, worker_id, lease_seconds=180):
             raise RuntimeError("Task lease was lost during provider execution.")
         artifact_dir = Path(os.getenv("NEXUS_ARTIFACTS_DIR", "artifacts")).resolve()
