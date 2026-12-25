@@ -88,9 +88,9 @@ async def run_once(db_path: str, worker_id: str, *, base_url: str, api_key: str,
         return False
     task_id = task["id"]
     try:
-        # Refresh the lease before the provider request; the current request timeout
-        # is shorter than the lease. A later heartbeat loop is used for long calls.
-        heartbeat(db_path, task_id, worker_id, lease_seconds=180)
+        # The provider request has a 90-second timeout, shorter than this 180-second lease.
+        if not heartbeat(db_path, task_id, worker_id, lease_seconds=180):
+            raise RuntimeError("Task lease was lost before provider execution.")
         result = await execute_task(task, base_url=base_url, api_key=api_key, model=model)
         if not complete_task(
             db_path, task_id, worker_id, result,
