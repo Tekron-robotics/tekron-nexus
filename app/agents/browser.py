@@ -75,7 +75,7 @@ class BrowserResearchAgent:
     async def execute(self, task: dict[str, Any]) -> AgentResult:
         payload = task.get("input") or {}
         query = str(
-            payload.get("query") or payload.get("context") or task.get("objective") or ""
+            payload.get("query") or task.get("objective") or ""
         ).strip()
         raw_urls = payload.get("urls") or []
         if not isinstance(raw_urls, list):
