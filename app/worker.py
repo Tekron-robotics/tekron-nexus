@@ -148,10 +148,15 @@ async def run_once(db_path: str, worker_id: str, *, base_url: str, api_key: str 
                         "deep_research requires NEXUS_LLM_API_KEY or OPENROUTER_API_KEY for synthesis."
                     )
                 from app.agents.deep_research import DeepResearchAgent
+                synthesis_agent = OpenAICompatibleTextAgent(
+                    base_url=base_url, api_key=api_key, model=model
+                )
+                reviewer_agent = OpenAICompatibleTextAgent(
+                    base_url=base_url, api_key=api_key, model=model
+                )
                 executor = DeepResearchAgent(
-                    synthesis_agent=OpenAICompatibleTextAgent(
-                        base_url=base_url, api_key=api_key, model=model
-                    )
+                    synthesis_agent=synthesis_agent,
+                    reviewer_agent=reviewer_agent,
                 )
             elif agent_name in {"text", "general_text"}:
                 if not api_key:
