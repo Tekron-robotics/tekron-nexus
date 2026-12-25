@@ -72,3 +72,15 @@ The browser agent does not log in, click controls, submit forms, send messages, 
 ## Coordinated deep research mode
 
 The task console's `deep_research` mode runs the read-only browser researcher first, then passes its source report to the OpenAI-compatible text adapter for synthesis. It requires a model-provider key. The worker appends the original browser report and source URLs to the final Markdown artifact so the synthesis can be compared with its inputs. This is a two-agent workflow, not a fully autonomous computer-use system; synthesized claims remain unverified.
+
+## Customer workspaces (API-key tenant isolation)
+
+The owner can create isolated customer workspaces through the owner-token-protected `POST /api/admin/tenants` endpoint:
+
+```json
+{"name": "Customer name"}
+```
+
+The response includes a new random `api_token` exactly once. Give that token securely to the customer; it is not returned by the tenant-list endpoint and only its SHA-256 hash is stored in the owner registry. Customer API keys resolve to separate SQLite files under `NEXUS_TENANT_DB_DIR`. The worker scans the owner database and active tenant databases, so customer tasks run in their own workspace. The owner can list tenants and revoke a tenant token with `DELETE /api/admin/tenants/{tenant_id}`. Revocation blocks new API requests and stops the worker from claiming new tasks for that workspace; it does not delete stored customer data.
+
+This is API-key-based workspace isolation, not a finished identity system. It does not yet provide email/password login, team invitations, password recovery, customer self-service signup, subscription billing, plan enforcement, or a customer support console. Keep customer onboarding manual and do not sell public subscriptions until those pieces and production security controls are complete.
