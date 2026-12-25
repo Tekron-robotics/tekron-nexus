@@ -22,7 +22,7 @@ Submit tasks through the authenticated `POST /api/tasks` endpoint. Example paylo
 }
 ```
 
-Use `GET /api/tasks/{task_id}` to read status, events, and artifact metadata. Generated Markdown deliverables are stored in `NEXUS_ARTIFACTS_DIR`; download them through the authenticated task-artifact endpoint.
+Use `GET /api/tasks/{task_id}` to read status, events, and artifact metadata. Generated Markdown deliverables are stored in `NEXUS_ARTIFACTS_DIR`; download them through the authenticated task-artifact endpoint. For web research, provide `payload.query` or `payload.urls`; private task context is not sent to public search engines.
 
 ## Runtime configuration
 
@@ -42,3 +42,19 @@ Start with `python -m app.worker` in a separate process/container from the API. 
 This is not yet a Manus replacement. Procurement research is limited to official TED and SAM.gov APIs. Web research can search public pages and read page text, but it cannot click controls, log into websites, fill forms, send email, make purchases, sign contracts, or change external accounts. The browser is read-only, JavaScript-disabled, and network-restricted. The text mode has no external tools. Model-generated content and procurement leads are not independently fact-checked; procurement records remain marked unverified until a human checks the official notice.
 
 The API requires a strong `NEXUS_API_TOKEN` for `/api/*`, but that is single-owner protection, not customer accounts or tenant isolation. Do not expose it as a commercial multi-user SaaS until per-user identity, tenant separation, roles, rate limits, billing, and production monitoring are implemented. A persistent cloud host is still required for operation while the owner's laptop is off. No paid hosting or billing service is enabled.
+
+### Public-web task example
+
+```json
+{
+  "title": "Research public robotics inspection market",
+  "objective": "Find public sources about robotics inspection systems",
+  "payload": {
+    "agent": "web_research",
+    "query": "public robotics inspection systems market",
+    "max_pages": 5
+  }
+}
+```
+
+To read specific pages instead of searching, supply `"urls": ["https://example.org/page"]` in the payload. Only public HTTP/HTTPS pages on standard ports are allowed.
