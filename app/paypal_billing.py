@@ -65,6 +65,9 @@ def init_billing_db() -> None:
             subscription_id TEXT, received_at TEXT NOT NULL
         );
         """)
+        columns = {row[1] for row in con.execute("PRAGMA table_info(nexus_billing_signups)")}
+        if "activation_nonce_hash" not in columns:
+            con.execute("ALTER TABLE nexus_billing_signups ADD COLUMN activation_nonce_hash TEXT")
 
 
 def _paypal_base() -> str:
