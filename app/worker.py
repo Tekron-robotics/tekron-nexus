@@ -26,9 +26,10 @@ def _config() -> tuple[str, str | None, str, str]:
         else "https://openrouter.ai/api/v1"
     )
     model_default = "auto-coding" if free_ai_key and not openrouter_key else "openrouter/free"
-    base_url = os.getenv("NEXUS_LLM_BASE_URL", base_default).rstrip("/")
+    # Empty values in .env are common; treat them as unset so provider defaults apply.
+    base_url = (os.getenv("NEXUS_LLM_BASE_URL") or base_default).rstrip("/")
     api_key = os.getenv("NEXUS_LLM_API_KEY") or free_ai_key or openrouter_key
-    model = os.getenv("NEXUS_LLM_MODEL", model_default)
+    model = os.getenv("NEXUS_LLM_MODEL") or model_default
     db_path = os.getenv("NEXUS_DB", "nexus.db")
     if not model.strip():
         raise RuntimeError("NEXUS_LLM_MODEL cannot be empty.")
@@ -152,7 +153,7 @@ async def run_once(db_path: str, worker_id: str, *, base_url: str, api_key: str 
             elif agent_name == "deep_research":
                 if not api_key:
                     raise RuntimeError(
-                        "deep_research requires NEXUS_LLM_API_KEY or OPENROUTER_API_KEY for synthesis."
+                        "deep_research requires a configured model-provider key (FREE_AI_API_KEY, NEXUS_LLM_API_KEY, or OPENROUTER_API_KEY) for synthesis."
                     )
                 from app.agents.deep_research import DeepResearchAgent
                 synthesis_agent = OpenAICompatibleTextAgent(
@@ -168,7 +169,7 @@ async def run_once(db_path: str, worker_id: str, *, base_url: str, api_key: str 
             elif agent_name in {"text", "general_text"}:
                 if not api_key:
                     raise RuntimeError(
-                        "This text task requires NEXUS_LLM_API_KEY or OPENROUTER_API_KEY; "
+                        "This text task requires a configured model-provider key (FREE_AI_API_KEY, NEXUS_LLM_API_KEY, or OPENROUTER_API_KEY); "
                         "procurement_research and web_research tasks can run without a model key."
                     )
                 executor = OpenAICompatibleTextAgent(
