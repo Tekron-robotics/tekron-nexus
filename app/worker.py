@@ -1,0 +1,123 @@
+"""Provider-neutral NEXUS task worker (text execution only; no external actions).
+
+Requires an OpenAI-compatible endpoint and credentials in environment variables.
+This worker does not browse, send messages, purchase, sign, or modify external systems.
+"""
+import asyncio
+import json
+import logging
+import os
+import socket
+import time
+from typing import Any
+
+import httpx
+
+from app.task_engine import claim_task, complete_task, fail_task, heartbeat, init_task_db
+
+log = logging.getLogger("nexus.worker")
+
+
+def _config() -> tuple[str, str, str, str]:
+    base_url = os.getenv("NEXUS_LLM_BASE_URL", "https://openrouter.ai/api/v1").rstrip("/")
+    api_key = os.getenv("NEXUS_LLM_API_KEY") or os.getenv("OPENROUTER_API_KEY")
+    model = os.getenv("NEXUS_LLM_MODEL", "openrouter/free")
+    db_path = os.getenv("NEXUS_DB", "nexus.db")
+    if not api_key:
+        raise RuntimeError("Set NEXUS_LLM_API_KEY (or OPENROUTER_API_KEY) before starting the worker.")
+    if not model.strip():
+        raise RuntimeError("NEXUS_LLM_MODEL cannot be empty.")
+    return base_url, api_key, model, db_path
+
+
+def build_messages(task: dict[str, Any]) -> list[dict[str, str]]:
+    payload = task.get("input") or {}
+    context = payload.get("context", "")
+    constraints = payload.get("constraints", [])
+    system = (
+        "You are a task-execution agent inside TEKRON NEXUS. Complete the user's stated "
+        "text-based task as accurately as possible. Do not claim to have browsed websites, "
+        "contacted people, changed accounts, created files, sent messages, made purchases, "
+        "or performed any external action. You have no tools. If the task requires external "
+        "access, explain exactly what information or authorized integration is missing. "
+        "Separate verified facts from assumptions. Return a useful, self-contained deliverable."
+    )
+    user = {
+        "title": task["title"],
+        "objective": task["objective"],
+        "provided_context": context,
+        "constraints": constraints,
+    }
+    return [{"role": "system", "content": system},
+            {"role": "user", "content": json.dumps(user, ensure_ascii=False)}]
+
+
+async def execute_task(task: dict[str, Any], *, base_url: str, api_key: str,
+                       model: str, timeout: float = 90) -> dict[str, Any]:
+    headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
+    body = {
+        "model": model,
+        "messages": build_messages(task),
+        "temperature": 0.2,
+    }
+    async with httpx.AsyncClient(timeout=timeout) as client:
+        response = await client.post(f"{base_url}/chat/completions", headers=headers, json=body)
+        response.raise_for_status()
+        data = response.json()
+    choices = data.get("choices") or []
+    if not choices:
+        raise RuntimeError("Model provider returned no choices.")
+    answer = choices[0].get("message", {}).get("content")
+    if not isinstance(answer, str) or not answer.strip():
+        raise RuntimeError("Model provider returned an empty text result.")
+    return {
+        "output": answer.strip(),
+        "execution": {
+            "provider_endpoint": base_url,
+            "model": model,
+            "mode": "text_only_no_external_tools",
+            "provider_response_id": data.get("id"),
+        },
+    }
+
+
+async def run_once(db_path: str, worker_id: str, *, base_url: str, api_key: str,
+                   model: str) -> bool:
+    task = claim_task(db_path, worker_id, lease_seconds=180)
+    if task is None:
+        return False
+    task_id = task["id"]
+    try:
+        # Refresh the lease before the provider request; the current request timeout
+        # is shorter than the lease. A later heartbeat loop is used for long calls.
+        heartbeat(db_path, task_id, worker_id, lease_seconds=180)
+        result = await execute_task(task, base_url=base_url, api_key=api_key, model=model)
+        if not complete_task(
+            db_path, task_id, worker_id, result,
+            evidence="OpenAI-compatible provider returned a non-empty text response; "
+                     "this verifies generation only, not external actions or factual accuracy."
+        ):
+            raise RuntimeError("Task lease was lost before completion could be recorded.")
+        return True
+    except Exception as exc:
+        fail_task(db_path, task_id, worker_id, f"{type(exc).__name__}: {str(exc)[:1500]}", retryable=True)
+        log.exception("Task %s failed", task_id)
+        return True
+
+
+async def serve() -> None:
+    base_url, api_key, model, db_path = _config()
+    init_task_db(db_path)
+    worker_id = f"{socket.gethostname()}-{os.getpid()}"
+    poll_seconds = max(2, int(os.getenv("NEXUS_WORKER_POLL_SECONDS", "10")))
+    log.info("NEXUS text worker started; model=%s endpoint=%s", model, base_url)
+    while True:
+        worked = await run_once(db_path, worker_id, base_url=base_url,
+                                api_key=api_key, model=model)
+        if not worked:
+            await asyncio.sleep(poll_seconds)
+
+
+if __name__ == "__main__":
+    logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO"))
+    asyncio.run(serve())
