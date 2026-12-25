@@ -4,16 +4,18 @@ Requires an OpenAI-compatible endpoint and credentials in environment variables.
 This worker does not browse, send messages, purchase, sign, or modify external systems.
 """
 import asyncio
+import hashlib
 import json
 import logging
 import os
 import socket
 import time
+from pathlib import Path
 from typing import Any
 
 import httpx
 
-from app.task_engine import claim_task, complete_task, fail_task, heartbeat, init_task_db
+from app.task_engine import (claim_task, complete_task, fail_task, heartbeat, init_task_db, register_task_artifact)
 
 log = logging.getLogger("nexus.worker")
 
@@ -92,10 +94,27 @@ async def run_once(db_path: str, worker_id: str, *, base_url: str, api_key: str,
         if not heartbeat(db_path, task_id, worker_id, lease_seconds=180):
             raise RuntimeError("Task lease was lost before provider execution.")
         result = await execute_task(task, base_url=base_url, api_key=api_key, model=model)
+        artifact_dir = Path(os.getenv("NEXUS_ARTIFACTS_DIR", "artifacts")).resolve()
+        artifact_dir.mkdir(parents=True, exist_ok=True)
+        artifact_name = f"{task_id}.md"
+        artifact_path = artifact_dir / artifact_name
+        temporary_path = artifact_dir / f".{task_id}.tmp"
+        output = result.get("output")
+        if not isinstance(output, str) or not output.strip():
+            raise RuntimeError("Worker output was empty; refusing to create an artifact.")
+        temporary_path.write_text(output.rstrip() + "\\n", encoding="utf-8")
+        temporary_path.replace(artifact_path)
+        digest = hashlib.sha256(artifact_path.read_bytes()).hexdigest()
+        artifact = register_task_artifact(
+            db_path, task_id, name=(task["title"][:240] + ".md"),
+            media_type="text/markdown", uri=artifact_name,
+            sha256=digest, verified=False,
+        )
+        result["artifact"] = artifact
         if not complete_task(
             db_path, task_id, worker_id, result,
-            evidence="OpenAI-compatible provider returned a non-empty text response; "
-                     "this verifies generation only, not external actions or factual accuracy."
+            evidence="Generated text was saved as a Markdown artifact and its SHA-256 digest computed; "
+                     "this verifies artifact persistence only, not factual accuracy or external actions."
         ):
             raise RuntimeError("Task lease was lost before completion could be recorded.")
         return True
