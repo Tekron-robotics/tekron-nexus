@@ -2,6 +2,13 @@ services:
   api:
     build: .
     restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
+      - /home/nexus/.cache
+    shm_size: "1gb"
     env_file:
       - .env
     environment:
@@ -25,6 +32,13 @@ services:
     build: .
     command: ["python", "-m", "app.worker"]
     restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
+      - /home/nexus/.cache
+    shm_size: "1gb"
     env_file:
       - .env
     environment:
