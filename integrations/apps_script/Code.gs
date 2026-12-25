@@ -8,9 +8,21 @@ const HEADERS = {
 
 function doGet() {
   ensureDatabase_();
+  ensureNexusTrigger_();
   return HtmlService.createHtmlOutputFromFile("Index")
     .setTitle(APP_TITLE)
     .addMetaTag("viewport", "width=device-width, initial-scale=1");
+}
+
+/** Install the unattended six-hour collector once, on first owner visit. */
+function ensureNexusTrigger_() {
+  const exists = ScriptApp.getProjectTriggers().some(trigger =>
+    trigger.getHandlerFunction() === "batchSearch" &&
+    trigger.getEventType() === ScriptApp.EventType.CLOCK
+  );
+  if (!exists) {
+    ScriptApp.newTrigger("batchSearch").timeBased().everyHours(6).create();
+  }
 }
 
 function ensureDatabase_() {
