@@ -15,15 +15,43 @@ function doGet() {
     .addMetaTag("viewport", "width=device-width, initial-scale=1");
 }
 
-/** Install the unattended six-hour collector once, on first owner visit. */
+const NEXUS_BATCH_STATE = "NEXUS_BATCH_STATE";
+const NEXUS_BATCH_LAST_RESULT = "NEXUS_BATCH_LAST_RESULT";
+const NEXUS_SEARCH_QUERIES = [
+  "robotics", "automation", "construction", "energy",
+  "logistics", "healthcare", "utilities", "public safety"
+];
+
+/** Owner starter: a six-hour discovery cycle plus a one-minute worker. */
 function ensureNexusTrigger_() {
-  const exists = ScriptApp.getProjectTriggers().some(trigger =>
-    trigger.getHandlerFunction() === "batchSearch" &&
-    trigger.getEventType() === ScriptApp.EventType.CLOCK
-  );
-  if (!exists) {
+  const triggers = ScriptApp.getProjectTriggers();
+  if (!triggers.some(t => t.getHandlerFunction() === "batchSearch" && t.getEventType() === ScriptApp.EventType.CLOCK)) {
     ScriptApp.newTrigger("batchSearch").timeBased().everyHours(6).create();
   }
+  if (!triggers.some(t => t.getHandlerFunction() === "resumeBatchSearch" && t.getEventType() === ScriptApp.EventType.CLOCK)) {
+    ScriptApp.newTrigger("resumeBatchSearch").timeBased().everyMinutes(1).create();
+  }
+}
+
+/** Each authorized operator can add their own account-owned worker trigger. */
+function installNexusWorker() {
+  ensureDatabase_();
+  const exists = ScriptApp.getProjectTriggers().some(t =>
+    t.getHandlerFunction() === "resumeBatchSearch" && t.getEventType() === ScriptApp.EventType.CLOCK
+  );
+  if (!exists) ScriptApp.newTrigger("resumeBatchSearch").timeBased().everyMinutes(1).create();
+  return {ok:true, worker:"resumeBatchSearch", cadence:"every minute",
+    account:Session.getEffectiveUser().getEmail() || "authorized operator account",
+    note:"This account contributes execution capacity. Shared script locking and checkpoints prevent overlapping slices."};
+}
+
+/** Remove only this account's worker; shared progress and other workers remain intact. */
+function uninstallNexusWorker() {
+  let removed = 0;
+  ScriptApp.getProjectTriggers().forEach(t => {
+    if (t.getHandlerFunction() === "resumeBatchSearch") { ScriptApp.deleteTrigger(t); removed++; }
+  });
+  return {ok:true, removed:removed, sharedBatchPreserved:true};
 }
 
 function ensureDatabase_() {
@@ -179,24 +207,67 @@ function searchTed(query) {
  * and isolates failures so one bad query does not stop the remaining searches.
  */
 function batchSearch() {
-  const queries = [
-    "robotics", "automation", "construction", "energy",
-    "logistics", "healthcare", "utilities", "public safety"
-  ];
-  const results = [];
-  queries.forEach(query => {
-    try {
-      results.push({query: query, ok: true, result: searchTed(query)});
-    } catch (error) {
-      results.push({query: query, ok: false, error: String(error && error.message || error)});
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(1000)) return {ok:false,status:"busy"};
+  try {
+    const props = PropertiesService.getScriptProperties();
+    const current = JSON.parse(props.getProperty(NEXUS_BATCH_STATE) || "{}");
+    if (current.status === "running") return {ok:true,status:"already_running"};
+    props.setProperty(NEXUS_BATCH_STATE, JSON.stringify({
+      status:"running", index:0, started_at:new Date().toISOString(),
+      completed_at:"", results:[], worker_handoffs:0
+    }));
+  } finally { lock.releaseLock(); }
+  return resumeBatchSearch();
+}
+
+/**
+ * One search per execution: safely below the six-minute Apps Script ceiling.
+ * The next one-minute worker trigger—possibly owned by another operator—
+ * resumes from the shared script-property checkpoint.
+ */
+function resumeBatchSearch() {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(1000)) return {ok:false,status:"busy"};
+  try {
+    const props = PropertiesService.getScriptProperties();
+    const state = JSON.parse(props.getProperty(NEXUS_BATCH_STATE) || "{}");
+    if (state.status !== "running") return {ok:true,status:"idle"};
+    const index = Number(state.index || 0);
+    if (index >= NEXUS_SEARCH_QUERIES.length) {
+      state.status = "completed";
+      state.completed_at = new Date().toISOString();
+      props.setProperty(NEXUS_BATCH_STATE,JSON.stringify(state));
+      props.setProperty(NEXUS_BATCH_LAST_RESULT,JSON.stringify(state));
+      return {ok:true,status:"completed",results:state.results || []};
     }
-  });
-  return {
-    ok: results.some(x => x.ok),
-    queries: results,
-    imported: results.reduce((n, x) => n + (x.ok ? Number(x.result.imported || 0) : 0), 0),
-    failed: results.filter(x => !x.ok).length
-  };
+    const query = NEXUS_SEARCH_QUERIES[index];
+    let result;
+    try { result = {query:query,ok:true,result:searchTed(query)}; }
+    catch (error) { result = {query:query,ok:false,error:String(error && error.message || error)}; }
+    state.results = (state.results || []).concat([result]);
+    state.index = index + 1;
+    state.worker_handoffs = Number(state.worker_handoffs || 0) + 1;
+    if (state.index >= NEXUS_SEARCH_QUERIES.length) {
+      state.status = "completed";
+      state.completed_at = new Date().toISOString();
+      props.setProperty(NEXUS_BATCH_LAST_RESULT,JSON.stringify(state));
+    }
+    props.setProperty(NEXUS_BATCH_STATE,JSON.stringify(state));
+    return {ok:true,status:state.status,processed:query,completed:state.index,
+      total:NEXUS_SEARCH_QUERIES.length,next_query:NEXUS_SEARCH_QUERIES[state.index] || "",
+      worker_handoffs:state.worker_handoffs};
+  } finally { lock.releaseLock(); }
+}
+
+/** Safe status view for dashboard and delegated operators. */
+function getBatchStatus() {
+  const state = JSON.parse(PropertiesService.getScriptProperties().getProperty(NEXUS_BATCH_STATE) || "{}");
+  const index = Number(state.index || 0);
+  return {status:state.status || "idle",completed:index,total:NEXUS_SEARCH_QUERIES.length,
+    next_query:NEXUS_SEARCH_QUERIES[index] || "",started_at:state.started_at || "",
+    completed_at:state.completed_at || "",worker_handoffs:Number(state.worker_handoffs || 0),
+    results:state.results || []};
 }
 
 /**
