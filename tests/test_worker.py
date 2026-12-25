@@ -111,7 +111,7 @@ def test_run_once_claims_and_completes_approved_task(tmp_path, monkeypatch):
     assert artifact["verified"] is False
     assert artifact["sha256"]
     artifact_path = Path(tmp_path / "artifacts" / artifact["uri"])
-    assert artifact_path.read_text(encoding="utf-8") == "Summary generated.\\n"
+    assert artifact_path.read_text(encoding="utf-8") == "Summary generated.\n"
     assert task_artifacts(db_path, task["id"])[0]["sha256"] == artifact["sha256"]
 
 
