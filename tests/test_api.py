@@ -9,7 +9,7 @@ def client(tmp_path, monkeypatch):
     monkeypatch.setenv("NEXUS_API_TOKEN", "test-owner-token-with-at-least-32-characters")
     monkeypatch.setattr(main, "DB_PATH", str(tmp_path / "nexus-test.db"))
     main.init_db()
-    with TestClient(main.app) as test_client:
+    with TestClient(main.app, headers={"Authorization": "Bearer test-owner-token-with-at-least-32-characters"}) as test_client:
         yield test_client
 
 
