@@ -193,6 +193,7 @@ def claim_task(db_path: str, worker_id: str, lease_seconds: int = 120) -> dict[s
     now_s = now.isoformat()
     lease_s = (now + timedelta(seconds=lease_seconds)).isoformat()
     with connect(db_path) as con:
+        con.execute("BEGIN IMMEDIATE")
         expired = con.execute(
             """SELECT id,attempts,max_attempts FROM nexus_tasks
                WHERE status IN ('planning','running','verifying') AND lease_until < ?""",
