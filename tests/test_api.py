@@ -314,3 +314,13 @@ def test_customer_api_tokens_get_isolated_workspaces(client):
     revoked = client.delete(f"/api/admin/tenants/{tenant['id']}")
     assert revoked.status_code == 200
     assert client.get("/api/opportunities", headers=tenant_headers).status_code == 401
+
+
+def test_dashboard_includes_owner_tenant_management_controls(client):
+    html = client.get("/").text
+    assert 'id="tenant-admin"' in html
+    assert 'id="tenant-form"' in html
+    assert 'id="tenant-token"' in html
+    assert "loadTenantAdmin()" in html
+    assert "/api/admin/tenants" in html
+    assert "Copy token" in html
