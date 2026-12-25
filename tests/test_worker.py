@@ -2,7 +2,7 @@ import asyncio
 from pathlib import Path
 import pytest
 
-from app.worker import build_messages, execute_task
+from app.worker import build_messages, execute_task, run_once
 
 
 def sample_task():
@@ -158,7 +158,7 @@ def test_run_once_accepts_injected_mock_agent(tmp_path, monkeypatch):
     init_task_db(db_path)
     task = create_task(db_path, title="Offline mock run",
                        objective="Exercise the typed agent adapter without network access")
-    worked = asyncio.run(__import__("app.worker", fromlist=["run_once"]).run_once(
+    worked = asyncio.run(run_once(
         db_path, "mock-worker", base_url="https://unused.invalid",
         api_key="unused", model="unused", agent=DeterministicMockAgent()
     ))
