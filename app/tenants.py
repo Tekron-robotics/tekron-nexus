@@ -94,3 +94,17 @@ def active_tenant_ids(owner_db_path: str) -> list[str]:
             "SELECT id FROM nexus_tenants WHERE active=1 ORDER BY created_at"
         ).fetchall()
     return [row[0] for row in rows]
+
+
+def rotate_tenant_token(owner_db_path: str, tenant_id: str) -> str | None:
+    """Replace an active tenant API token and return the new secret once."""
+    safe_id = str(uuid.UUID(tenant_id))
+    new_token = secrets.token_urlsafe(48)
+    token_hash = hashlib.sha256(new_token.encode("utf-8")).hexdigest()
+    init_tenant_registry(owner_db_path)
+    with sqlite3.connect(owner_db_path) as con:
+        cur = con.execute(
+            "UPDATE nexus_tenants SET token_hash=? WHERE id=? AND active=1",
+            (token_hash, safe_id),
+        )
+    return new_token if cur.rowcount == 1 else None

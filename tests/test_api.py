@@ -324,3 +324,19 @@ def test_dashboard_includes_owner_tenant_management_controls(client):
     assert "loadTenantAdmin()" in html
     assert "/api/admin/tenants" in html
     assert "Copy token" in html
+    assert "Rotate token" in html
+
+
+def test_owner_can_rotate_customer_token_from_api(client):
+    tenant = client.post("/api/admin/tenants", json={"name": "Token Rotation Customer"}).json()
+    old_headers = {"Authorization": "Bearer " + tenant["api_token"]}
+    rotated = client.post(f"/api/admin/tenants/{tenant['id']}/rotate-token")
+    assert rotated.status_code == 200
+    new_token = rotated.json()["api_token"]
+    assert new_token and new_token != tenant["api_token"]
+    assert client.get("/api/opportunities", headers=old_headers).status_code == 401
+    new_headers = {"Authorization": "Bearer " + new_token}
+    assert client.get("/api/opportunities", headers=new_headers).status_code == 200
+    assert client.post(
+        f"/api/admin/tenants/{tenant['id']}/rotate-token", headers=new_headers
+    ).status_code == 403
