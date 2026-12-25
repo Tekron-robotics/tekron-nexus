@@ -20,7 +20,7 @@ docker compose up -d --build
 
 The API and worker share a persistent Docker volume containing the SQLite database, tenant databases, and task artifacts. The Docker image installs Chromium for the browser research agent.
 
-For public HTTPS deployment, set `NEXUS_DOMAIN`, point DNS to a persistent cloud host, open ports 80/443, and run:
+For a zero-upfront 24/7 deployment and trusted-operator handoff, see [ZERO_COST_OPERATOR_RUNBOOK.md](ZERO_COST_OPERATOR_RUNBOOK.md). It explains which modes work without a model key and why a free scheduler is not a permanent server.\n\nFor public HTTPS deployment, set `NEXUS_DOMAIN`, point DNS to a persistent cloud host, open ports 80/443, and run:
 
 ```bash
 docker compose --profile public up -d --build
