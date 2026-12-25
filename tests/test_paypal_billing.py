@@ -24,4 +24,6 @@ def test_billing_schema_is_idempotent(tmp_path, monkeypatch):
 def test_webhook_requires_registered_webhook(monkeypatch):
     import asyncio
     monkeypatch.delenv("NEXUS_PAYPAL_WEBHOOK_ID", raising=False)
+    monkeypatch.setenv("NEXUS_DB", str(monkeypatch.tmpdir) if hasattr(monkeypatch, "tmpdir") else "test-billing.db")
+    init_billing_db()
     assert asyncio.run(_verify_webhook({}, {})) is False
