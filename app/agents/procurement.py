@@ -32,9 +32,14 @@ class ProcurementResearchAgent:
         records_by_source: dict[str, list[dict[str, Any]]] = {}
         for name, result in zip(names, results):
             if isinstance(result, Exception):
+                message = (
+                    "SAM_API_KEY is not configured."
+                    if isinstance(result, RuntimeError) and "SAM_API_KEY is not configured" in str(result)
+                    else "Source request failed; inspect server logs for details."
+                )
                 source_status[name] = {
                     "status": "unavailable",
-                    "error": f"{type(result).__name__}: {str(result)[:400]}",
+                    "error": f"{type(result).__name__}: {message}",
                     "returned": 0,
                 }
                 records_by_source[name] = []
