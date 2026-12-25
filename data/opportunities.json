@@ -1,6 +1,6 @@
 {
   "product": "TEKRON NEXUS",
-  "generated_at": "2026-12-25T13:41:58.465372+00:00",
+  "generated_at": "2026-12-25T17:18:00.080402+00:00",
   "queries": [
     "robotics",
     "automation",
@@ -45,8 +45,10 @@
       "records": 28
     }
   },
-  "count": 285,
-  "verification_policy": "All imported opportunities remain unverified until checked against the original notice.",
+  "count": 163,
+  "expired_deadlines_filtered": 131,
+  "missing_deadline_records": 174,
+  "verification_policy": "All imported opportunities remain unverified until checked against the original notice; missing deadlines require manual eligibility checks.",
   "opportunities": [
     {
       "title": "Ireland – Training services – Modification Notice for the Provision of Contracted Training Services to LMETB - Robotic Welding",
@@ -59,7 +61,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 441944-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Germany – Industrial robots – Linearachse für zwei Industrieroboter - PR996219-2280-W",
@@ -72,46 +75,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 443071-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Greece – Cameras – Διακήρυξης Ηλεκτρονικού Διεθνούς Διαγωνισμού, με Ανοικτή Διαδικασία μέσω ΕΣΗΔΗΣ, προμήθειας εξοπλισμού, με κριτήριο ανάθεσης την πλέον συμφέρουσα από οικονομική άποψη προσφορά, βάσει τιμής ανά Τμήμα στο πλαίσιο υλοποίησης του έργου «Ερευνητική υποδομή Τμήματος Γεωγραφίας Πανεπιστη",
-      "buyer": "ΕΛΚΕ ΠΑΝΕΠΙΣΤΗΜΙΟΥ ΑΙΓΑΙΟΥ",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/445003-2026",
-      "region": "GRC",
-      "category": "Public procurement",
-      "estimated_value": 441916.16,
-      "currency": "EUR",
-      "deadline": "2026-07-27T15:00:00+03:00",
-      "description": "TED publication reference: 445003-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Ireland – Industrial robots – Provision of Robotics Equipment and Related Items to City of Dublin ETB Centres",
-      "buyer": "City of Dublin Education and Training Board",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/445913-2026",
-      "region": "IRL",
-      "category": "Public procurement",
-      "estimated_value": 2500000.0,
-      "currency": "EUR",
-      "deadline": "2026-08-04T18:00:00+01:00",
-      "description": "TED publication reference: 445913-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Croatia – Industrial robots – 3D printer",
-      "buyer": "Arhitektonski fakultet",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/446011-2026",
-      "region": "HRV",
-      "category": "Public procurement",
-      "estimated_value": 76700.0,
-      "currency": "EUR",
-      "deadline": "2026-07-07T12:00:00+02:00",
-      "description": "TED publication reference: 446011-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Ireland – Training services – Modification Notice for the Provision of Contracted Training to LMETB - Robotic Welding",
@@ -124,7 +89,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 446484-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Romania – Personal computers – ECHIPAMENTE/DOTARI SI ACTIVE NECORPORALE in cadrul proiectului cod SMIS 318393",
@@ -137,20 +103,8 @@
       "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 447456-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Poland – Industrial robots – Dostawa stanowiska edukacyjnego z robotem 6-osiowym (8 sztuk) przeznaczonym do nauki programowania i symulacji procesów przemysłowych w zestawie z komputerem stacjonarnym I kompletem akcesoriów.",
-      "buyer": "Zespół Szkół Technicznych w Rybniku",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/448417-2026",
-      "region": "POL",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-07-07T11:00:00+02:00",
-      "description": "TED publication reference: 448417-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Spain – Laboratory, optical and precision equipments (excl. glasses) – Multiple framework contracts in cascade for the development and supply of the ITER in-vessel viewing and metrology system (IVVS)",
@@ -163,33 +117,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 449552-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Hungary – Machines and apparatus for testing and measuring – Oktatási laboratóriumok - villamosmérnöki képzés",
-      "buyer": "Neumann János Egyetem",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/453348-2026",
-      "region": "HUN",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-08-03T12:00:00+02:00",
-      "description": "TED publication reference: 453348-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Germany – Repair and maintenance services of pumps, valves, taps and metal containers – Entstörung FTS Fahrzeuge",
-      "buyer": "Klinik Facility-Management Eppendorf GmbH",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/454090-2026",
-      "region": "DEU",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-08-03T12:00:00+02:00",
-      "description": "TED publication reference: 454090-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Portugal – Educational software package – Procedimento de CONCURSO PÚBLICO n.º 3/2026 - Para a aquisição de manuais escolares digitais 2026/2027 bens e serviços conexos.",
@@ -202,7 +131,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 454211-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Norway – Horticultural services – 2026/1799 Contract for the care of green areas in Ørsta and Volda.",
@@ -215,7 +145,8 @@
       "currency": "NOK",
       "deadline": null,
       "description": "TED publication reference: 454321-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Ireland – Computer equipment and supplies – 26/10 Quick Quote for the supply of VEX Equipment to Atlantic Technological University",
@@ -228,46 +159,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 458546-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Germany – Servers – Lieferung eines GPU-Servers",
-      "buyer": "Hochschule Offenburg",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/460425-2026",
-      "region": "DEU",
-      "category": "Public procurement",
-      "estimated_value": 350000.0,
-      "currency": "EUR",
-      "deadline": "2026-08-04T12:00:00+02:00",
-      "description": "TED publication reference: 460425-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Finland – Surveillance and security systems and devices – Remotely Operated Ground (UGV) and Aerial (UAV) Platforms with Ionizing Radiation Measurement Equipment",
-      "buyer": "Huoltovarmuuskeskus",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/461587-2026",
-      "region": "FIN",
-      "category": "Public procurement",
-      "estimated_value": 11000000.0,
-      "currency": "EUR",
-      "deadline": "2026-09-04T09:00:00Z",
-      "description": "TED publication reference: 461587-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Italy – Industrial robots – Gara a procedura aperta, ai sensi dell’art. 71 del D.Lgs 36/2023, in lotti, per la conclusione di accordi quadro, ai sensi dell’art. 59, co. 3 e 4 del D.Lgs. 36/2023, per la fornitura di particolari meccanici a disegno finalizzati alla costruzione di prototipi robotici de",
-      "buyer": "Fondazione Istituto Italiano di Tecnologia",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/461986-2026",
-      "region": "ITA",
-      "category": "Public procurement",
-      "estimated_value": 2450000.0,
-      "currency": "EUR",
-      "deadline": "2026-09-04T13:00:00+01:00",
-      "description": "TED publication reference: 461986-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Bulgaria – Repair and maintenance services of medical and precision equipment – „Извънгаранционна поддръжка на медицинска апаратура”",
@@ -280,20 +173,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 462376-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Romania – Research consultancy services – SERVICII DE CONSULTANTA PENTRU ACTIVITATI DE CERCETARE INDUSTRIALA SI DEZVOLTARE EXPERIMENTALA, RESPECTIV ASISTENTA TEHNICA PENTRU DEZVOLTAREA DE TEHNOLOGII DE SUDURA CU LASER",
-      "buyer": "INNO ROBOTICS",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/463206-2026",
-      "region": "ROU",
-      "category": "Public procurement",
-      "estimated_value": 497740.0,
-      "currency": "RON",
-      "deadline": "2026-07-29T15:00:00+03:00",
-      "description": "TED publication reference: 463206-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Malta – Medical equipments – CT3041/2025 - TENDER FOR THE PROVISION OF ROBOTIC EQUIPMENT FOR KAREN GRECH REHABILITATION HOSPITAL",
@@ -306,7 +187,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 463529-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Denmark – Laboratory, optical and precision equipments (excl. glasses) – Public Hearing regard acquisition of Automated Cell Culture and Integrated Imaging Platforms",
@@ -319,7 +201,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 465707-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Norway – Cleaning products – Market dialogue: Cleaning products with an option for robotic cleaning.",
@@ -332,7 +215,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 465786-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Poland – Computer equipment and supplies – Dostawa sprzętu komputerowego w związku z realizacją projektu „Japan Europe Master on Advanced Robotics” dla Wydziału Mechanicznego Energetyki i Lotnictwa Politechniki Warszawskiej",
@@ -345,7 +229,8 @@
       "currency": "PLN",
       "deadline": null,
       "description": "TED publication reference: 467306-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Italy – Environmental engineering consultancy services – CIS TERRA DEI FUOCHI: Progettazione e realizzazione di un sistema avanzato di monitoraggio ambientale per l&#8217;identificazione ed il controllo di sversamenti ed interramenti illeciti di rifiuti ordinari o pericolosi mediante l&#8217;uso di ",
@@ -358,33 +243,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 470812-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Estonia – Industrial robots – Narva kolledžile teaduslabori robotite ostmine",
-      "buyer": "Tartu Ülikool",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/470818-2026",
-      "region": "EST",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-08-10T14:00:00+03:00",
-      "description": "TED publication reference: 470818-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Lithuania – Industrial robots – Mobilių autonominių robotų laboratorijos įranga (Atviras konkursas)",
-      "buyer": "Kauno technologijos universitetas (PV)",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/471688-2026",
-      "region": "LTU",
-      "category": "Public procurement",
-      "estimated_value": 80000.0,
-      "currency": "EUR",
-      "deadline": "2026-08-12T09:30:00+03:00",
-      "description": "TED publication reference: 471688-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Portugal – Medical equipments – 148006825 para Aquisição de 1 angiógrafo biplanar para o Serviço de Neurorradiologia do Hospital Egas Moniz da Unidade Local de Saúde de Lisboa Ocidental E.P.E. no âmbito do PRR, Aviso de Concurso N.º 03/C01-i10/2025 -Aquisição de equipamento médico pesado de tecnolog",
@@ -397,33 +257,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 472224-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Portugal – Medical equipments – AQUISIÇÃO E INSTALAÇÃO DE SISTEMA ROBÓTICO CIRURGIA",
-      "buyer": "Unidade Local de Saúde de Entre Douro e Vouga, EPE",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/472423-2026",
-      "region": "PRT",
-      "category": "Public procurement",
-      "estimated_value": 2126460.0,
-      "currency": "EUR",
-      "deadline": "2026-08-10T17:00:59Z",
-      "description": "TED publication reference: 472423-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Poland – Teaching equipment – Doposażenie Centrum Kształcenia Zawodowego Nr1 w Dębicy. Część 1",
-      "buyer": "Centrum Kształcenia Zawodowego Nr 1 w Dębicy",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/472521-2026",
-      "region": "POL",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-07-17T10:00:00+02:00",
-      "description": "TED publication reference: 472521-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Romania – Automation system – Echipamente laborator automatizări",
@@ -436,7 +271,8 @@
       "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 473176-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Finland – Laboratory, optical and precision equipments (excl. glasses) – Contract award notice: Zebrafish/small fresh water multirack systems",
@@ -449,7 +285,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 473866-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Germany – Medical equipments, pharmaceuticals and personal care products – mobile robotische Bildgebung",
@@ -462,7 +299,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 474301-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Norway – Sludge transport services – Framework agreement for transport of liquid nitrogen fertiliser",
@@ -475,46 +313,8 @@
       "currency": "NOK",
       "deadline": null,
       "description": "TED publication reference: 474820-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Romania – Industrial robots – Achiziție Sistem automatizat de asamblare pile de combustibil tip PEM în cadrul proiectului “Hub-ul Român de Hidrogen și Noi Tehnologii Energetice – Ro-HydroHub” Cod SMIS 351358",
-      "buyer": "INSTITUTUL NATIONAL DE CERCETARE-DEZVOLTARE PENTRU TEHNOLOGII CRIOGENICE SI IZOTOPICE - ICSI RM. VALCEA",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/475884-2026",
-      "region": "ROU",
-      "category": "Public procurement",
-      "estimated_value": 5074500.0,
-      "currency": "RON",
-      "deadline": "2026-08-07T15:00:00+03:00",
-      "description": "TED publication reference: 475884-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Poland – Electrical machinery, apparatus, equipment and consumables; lighting – Dostawa wyposażenia pracowni wraz z pomocami dydaktycznymi i aranżacja przestrzeni zielonych w ramach projektu \"AkTYwne Miasto. Razem dla rozwoju Starachowic\"",
-      "buyer": "POWIAT STARACHOWICKI NIP 664-19-34-337; REGON 291009395",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/477541-2026",
-      "region": "POL",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-08-21T09:00:00+01:00",
-      "description": "TED publication reference: 477541-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Ireland – Laboratory, optical and precision equipments (excl. glasses) – ATU 26/337 - Request for tender for the supply of an Advanced Automated Biofabrication Platform to Atlantic Technological University",
-      "buyer": "Atlantic Technological University",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/477844-2026",
-      "region": "IRL",
-      "category": "Public procurement",
-      "estimated_value": 290000.0,
-      "currency": "EUR",
-      "deadline": "2026-08-10T12:00:00+01:00",
-      "description": "TED publication reference: 477844-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Finland – Unmanned aerial vehicles – Finavia Oyj - Request For Information (RFI) - Drone Solutions for Airport Operations",
@@ -527,20 +327,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 479222-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Romania – Research consultancy services – SERVICII DE CONSULTANTA PENTRU ACTIVITATI DE CERCETARE INDUSTRIALA SI DEZVOLTARE EXPERIMENTALA, RESPECTIV ASISTENTA TEHNICA PENTRU DEZVOLTAREA DE TEHNOLOGII DE SUDURA CU LASER",
-      "buyer": "INNO ROBOTICS",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/479310-2026",
-      "region": "ROU",
-      "category": "Public procurement",
-      "estimated_value": 497740.0,
-      "currency": "RON",
-      "deadline": "2026-07-29T15:00:00+03:00",
-      "description": "TED publication reference: 479310-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Portugal – Electronic equipment – AQUISIÇÃO, POR LOTES, DE EQUIPAMENTOS E FERRAMENTAS TÉCNICAS PARA FORMAÇÃO NOS DOMÍNIOS DA MEDIÇÃO, FIBRA ÓTICA, SOLDADURA E ROBÓTICA PARA EQUIPAR O CENTRO TECNOLÓGICO ESPECIALIZADO NA ÁREA DE INFORMÁTICA",
@@ -553,7 +341,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 480273-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Portugal – Tools – Aquisição, por lotes, de equipamentos e ferramentas técnicas para formação nos domínios da medição, fibra ótima, soldadura e robótica para equipar o Centro Tecnológico Especializado na área de informática",
@@ -566,33 +355,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 480794-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Switzerland – Construction work – N09.52 MP-130003 - APB Assainis.bruit Chexbres-Corseaux - Travaux de construction des parois anti-bruit \"Chexbres Ouest\" et \"Chexbres Est\" (ID 11725)",
-      "buyer": "Office fédéral des routes OFROU, Division Infrastructure routière Ouest, filiale Estavayer-le-Lac",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/442006-2026",
-      "region": "CHE",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-09-11T23:59:00+02:00",
-      "description": "TED publication reference: 442006-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Poland – Construction work for gas pipelines – Wykonanie robót budowlanych w zakresie przebudowy gazociągów DN700 i DN400 Jarosław-Sędziszów w m. Świlcza",
-      "buyer": "Operator Gazociągów Przesyłowych GAZ-SYSTEM S.A.",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/442183-2026",
-      "region": "POL",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-07-13T11:00:00+02:00",
-      "description": "TED publication reference: 442183-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Norway – Automation system – Automation, system for control and monitoring of processES BRA.",
@@ -605,7 +369,8 @@
       "currency": "NOK",
       "deadline": null,
       "description": "TED publication reference: 442200-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Finland – Milling machines – RFI: Micro milling machine",
@@ -618,20 +383,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 442372-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Belgium – Automatic cash dispensers – Aankoop, onderhoud en herstelling van cashautomaten",
-      "buyer": "Vlaamse Vervoermaatschappij De Lijn",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/442414-2026",
-      "region": "BEL",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-07-29T09:00:00+02:00",
-      "description": "TED publication reference: 442414-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Ireland – Education and training services – CA18131 - RFQ 2026/18 NMANDD PEACEPLUS Local Action Plan Thriving Together Accredited First Aid Course with CPR and AED Trainer Programme for The Mournes, Downpatrick and Rowallane DEAs",
@@ -644,20 +397,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 442445-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Switzerland – Electrical wiring and fitting work – N01.14 MP-210054 - BSA TC Frasses-Sévaz - Lot 101 - BSA Installations Solaires Photovoltaïques (ID 11915)",
-      "buyer": "Office fédéral des routes OFROU, Division Infrastructure routière Ouest, filiale Estavayer-le-Lac",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/442472-2026",
-      "region": "CHE",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-08-17T23:59:00+02:00",
-      "description": "TED publication reference: 442472-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Switzerland – Office and computing machinery, equipment and supplies except furniture and software packages – Refit RABe 515: Los 1 Innenbildschirme, Los 2 Front-Seitenanzeigen, Los 3 Lokführerbediengerät",
@@ -670,7 +411,8 @@
       "currency": "CHF",
       "deadline": null,
       "description": "TED publication reference: 442747-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Norway – Automation system – Automation, system for control and monitoring of processES BRA.",
@@ -683,7 +425,8 @@
       "currency": "NOK",
       "deadline": null,
       "description": "TED publication reference: 442843-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Netherlands – Beverage-serving services – Warme drankenvoorziening",
@@ -696,46 +439,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 442862-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Netherlands – Coffee, tea and related products – Warme en koude drankenvoorzieningen",
-      "buyer": "Samenwerkingsorganisatie De Wolden Hoogeveen",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/443057-2026",
-      "region": "NLD",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-09-01T10:00:00+02:00",
-      "description": "TED publication reference: 443057-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Romania – Scada or equivalent system – „IF-CF-02 Procurare, furnizare si instalare SCADA Central“",
-      "buyer": "S.C. APA-CANAL ILFOV S.A.",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/443157-2026",
-      "region": "ROU",
-      "category": "Public procurement",
-      "estimated_value": 3719616.39,
-      "currency": "RON",
-      "deadline": "2026-07-27T15:00:00+03:00",
-      "description": "TED publication reference: 443157-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Germany – Miscellaneous general and special-purpose machinery – FIB & SEM system (HHI-01) - PR1216644-3220-P",
-      "buyer": "Fraunhofer-Gesellschaft - Einkauf B12",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/443173-2026",
-      "region": "DEU",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-07-24T09:00:00+02:00",
-      "description": "TED publication reference: 443173-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Poland – Software package and information systems – Karta miejska w telefonie w ramach zadania „Rozwój infrastruktury mobilności miejskiej na terenie Obszaru Funkcjonalnego Radomia – Etap I”",
@@ -748,20 +453,8 @@
       "currency": "PLN",
       "deadline": null,
       "description": "TED publication reference: 443251-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Germany – Information technology services – Informationssicherheit Dienstleistung für das Goethe-Institut weltweit",
-      "buyer": "Goethe-Institut e.V. - Zentrale",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/444011-2026",
-      "region": "DEU",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-07-20T12:00:00+02:00",
-      "description": "TED publication reference: 444011-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Greece – Electrical materials – ΠΡΟΜΗΘΕΙΑ ΥΛΙΚΩΝ ΚΑΙ ΕΞΟΠΛΙΣΜΟΥ ΜΕ ΣΥΝΟΔΕΥΤΙΚΕΣ ΥΠΗΡΕΣΙΕΣ ΤΟΠΟΘΕΤΗΣΗΣ/ΔΙΑΜΟΡΦΩΣΗΣ/ΕΓΚΑΤΑΣΤΑΣΗΣ, ΣΤΟ ΠΛΑΙΣΙΟ ΥΛΟΠΟΙΗΣΗΣ ΤΟΥ ΥΠΟΕΡΓΟΥ «ΊΔΡΥΣΗ, ΟΡΓΑΝΩΣΗ, ΛΕΙΤΟΥΡΓΙΑ ΚΑΙ ΠΙΣΤΟΠΟΙΗΣΗ ΕΡΓΑΣΤΗΡΙΟΥ ΒΙΟΑΣΦΑΛΕΙΑΣ ΕΠΙΠΕΔΟΥ ΙΙΙ ΣΤΟ ΚΕΔΥ» (ΥΠ 14/ΤΑΑ)",
@@ -774,46 +467,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 444215-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "France – Beverage-serving services – Tisanerie-National",
-      "buyer": "SNCF Voyageurs SA",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/444331-2026",
-      "region": "FRA",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-06-30T15:00:00+02:00",
-      "description": "TED publication reference: 444331-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Hungary – Medical equipments – Orvostechnikai eszközök beszerzése",
-      "buyer": "Dél-budai Egészségügyi Szolgálat",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/444516-2026",
-      "region": "HUN",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-07-30T12:00:00+02:00",
-      "description": "TED publication reference: 444516-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Germany – Software package and information systems – Verlängerung Red Hat Ansible Automation Platform Subskriptionen",
-      "buyer": "Freistaat Bayern vertreten durch das Bayerische Landesamt für Steuern - Zentrale Vergabestelle -",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/444536-2026",
-      "region": "DEU",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-07-27T11:00:00+02:00",
-      "description": "TED publication reference: 444536-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Spain – Repair and maintenance services of rolling stock – Revisión P3 del Equipo de Tracción de las Unidades de Tren Serie 600; Lote 1: 36x Cofre convertidor de tracción. Lote 2: 72x Cofre resistencias freno. 18x Cofre seccionador puesta a tierra. 36x Disyuntor extrarrápido. 72x Inductancia de filt",
@@ -826,33 +481,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 444672-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Germany – Command and control system – Neuerrichtung eines klimaneutralen Verwaltungsgebäudes; Gebäudeautomation",
-      "buyer": "Kreis Stormarn",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/444949-2026",
-      "region": "DEU",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-07-29T08:00:00+02:00",
-      "description": "TED publication reference: 444949-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Switzerland – Architectural, construction, engineering and inspection services – N20.72 MP-190091 - NEB Galerie Vue des Alpes-Mont Sagne - APR -DLT pour les phases DP à 53 (ID 11953)",
-      "buyer": "Office fédéral des routes OFROU, Division Infrastructure routière Ouest, filiale Estavayer-le-Lac",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/445702-2026",
-      "region": "CHE",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-08-17T23:59:00+02:00",
-      "description": "TED publication reference: 445702-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "France – Maintenance and repair of ticket-issuing machinery – Maintenance, Entretien et Collecte des Horodateurs",
@@ -865,7 +495,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 445880-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Finland – Miscellaneous software package and computer systems – RFI / Yle Story Centric Production Solutions for News",
@@ -878,7 +509,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 445906-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Poland – Laboratory reagents – Dostawa testów paskowych do oznaczania profili alergicznych , przeciwciał anty Borrelia testu potwierdzenia Western blot wraz z dzierżawą automatu do tych testów.",
@@ -891,7 +523,8 @@
       "currency": "PLN",
       "deadline": null,
       "description": "TED publication reference: 445972-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Germany – Clinical chemistry system – Fortführung d. bestehenden vollintegrierten Laborautomationslösung mit Prä- und Postanalytik, Klin. Chemie, Immunoassaydiagnostik, bidirektionaler -80°C-Biobank sowie Erweiterung um Massenspektrometer",
@@ -904,20 +537,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 446308-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Norway – IT services: consulting, software development, Internet and support – Framework agreement for PLS installations with a Maintenance Agreement and a New Operations Control System.",
-      "buyer": "Øvre Romerike Innkjøpssamarbeid",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/446328-2026",
-      "region": "NOR",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-08-07T10:00:58Z",
-      "description": "TED publication reference: 446328-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Sweden – Locksmith services – Låssmedstjänster",
@@ -930,20 +551,8 @@
       "currency": "SEK",
       "deadline": null,
       "description": "TED publication reference: 446530-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Germany – Engineering services – Ministerium für Wirtschaft, Tourismus, Landwirtschaft und Forsten des Landes S.-A. | Modernisierung der Überbetrieblichen Ausbildungsstätte der LLG Iden – Fachplanungsleistungen ELT",
-      "buyer": "Ministerium für Wirtschaft, Tourismus, Landwirtschaft und Forsten des Landes Sachsen-Anhalt",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/446613-2026",
-      "region": "DEU",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-07-27T12:00:00+02:00",
-      "description": "TED publication reference: 446613-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Germany – Electrical fitting work – Ernst-Bergeest-Weg 54 - Gebäudeautomation",
@@ -956,20 +565,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 446689-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Norway – Laboratory, optical and precision equipments (excl. glasses) – 1105601 UiO Life Sciences user equipment. K936.04.01 Automated pipetting and sorting system for zebrafish embryos, eggs and larvae",
-      "buyer": "STATSBYGG",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/446991-2026",
-      "region": "NOR",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-09-04T10:00:00Z",
-      "description": "TED publication reference: 446991-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Poland – IT software development services – Realizacja sprzedaży biletów w pojazdach KMK za pomocą Biletomatów EMV - powtórzenie zamówienia na Biletomaty EMV",
@@ -982,59 +579,8 @@
       "currency": "PLN",
       "deadline": null,
       "description": "TED publication reference: 447272-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Sweden, Italy – Data management services – SPR/265839 - Data management, analysis and visualisation support, and information management",
-      "buyer": "European Centre for Disease Prevention and Control",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/447446-2026",
-      "region": "SWE",
-      "category": "Public procurement",
-      "estimated_value": 13660240.0,
-      "currency": "EUR",
-      "deadline": "2026-08-07T16:00:59+02:00",
-      "description": "TED publication reference: 447446-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Switzerland – Electrical wiring and fitting work – N09.62 MP-080292 - EP Sion Est - Sierre Est - Lot 2001 - Eclairage y compris systèmes de gestions (ID 11788)",
-      "buyer": "Office fédéral des routes (OFROU), Division Infrastructure routière Ouest, Filiale Thoune",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/447501-2026",
-      "region": "CHE",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-08-21T23:59:00+02:00",
-      "description": "TED publication reference: 447501-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Switzerland – Electrical wiring and fitting work – N09.62 MP-080292 - EP Sion Est - Sierre Est - Lot 1002 - Energie et câblage (ID 11787)",
-      "buyer": "Office fédéral des routes (OFROU), Division Infrastructure routière Ouest, Filiale Thoune",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/447845-2026",
-      "region": "CHE",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-08-21T23:59:00+02:00",
-      "description": "TED publication reference: 447845-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Denmark – Partially underground railway works – Copenhagen - New Metroline, M5 Transportation System",
-      "buyer": "Metroselskabet I/S",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/447896-2026",
-      "region": "DNK",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-08-25T13:59:59+02:00",
-      "description": "TED publication reference: 447896-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Hungary – Passenger cars – Gépjárművek tartós bérlete - 2026",
@@ -1047,20 +593,8 @@
       "currency": "HUF",
       "deadline": null,
       "description": "TED publication reference: 448013-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Denmark – Construction work – Copenhagen - New Metroline, M5 Civil Works South",
-      "buyer": "Metroselskabet I/S",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/448082-2026",
-      "region": "DNK",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-08-25T13:59:59+02:00",
-      "description": "TED publication reference: 448082-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Sweden – IT services: consulting, software development, Internet and support – CRM and Marketing Automation System",
@@ -1073,20 +607,8 @@
       "currency": "SEK",
       "deadline": null,
       "description": "TED publication reference: 448184-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Norway – Construction work for pipelines, communication and power lines – Øygarden 132kV Totalentreprise",
-      "buyer": "BKK AS",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/448421-2026",
-      "region": "NOR",
-      "category": "Public procurement",
-      "estimated_value": 70000000.0,
-      "currency": "NOK",
-      "deadline": "2026-08-21T10:00:00Z",
-      "description": "TED publication reference: 448421-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Sweden – Architectural, construction, engineering and inspection services – Kontraktsuppföljning entreprenadskedet Rälbearbetning Mellersta regionen",
@@ -1099,20 +621,8 @@
       "currency": "SEK",
       "deadline": null,
       "description": "TED publication reference: 441948-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Finland – Construction work – Imatran paloaseman rakennusautomaatiourakka, sivu-urakka (RAU)",
-      "buyer": "Etelä-Karjalan hyvinvointialue",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/441959-2026",
-      "region": "FIN",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-08-13T09:00:00Z",
-      "description": "TED publication reference: 441959-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Czechia – Motorway construction works – ZBV 66 ZL 4 D35 Džbánov – Litomyšl",
@@ -1125,46 +635,8 @@
       "currency": "CZK",
       "deadline": null,
       "description": "TED publication reference: 441967-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Croatia – Construction work for highways, roads – Izgradnja sektora Metković – Dubrovnik, poddionica Rudine – Slano (L=9,0 km), autocesta A1 Zagreb-Split-Dubrovnik",
-      "buyer": "Hrvatske autoceste d.o.o.",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/441994-2026",
-      "region": "HRV",
-      "category": "Public procurement",
-      "estimated_value": 248000000.0,
-      "currency": "EUR",
-      "deadline": "2026-07-29T11:00:00+02:00",
-      "description": "TED publication reference: 441994-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Czechia – Construction work – Domov pro seniory – nový pavilon D – Ústí nad Orlicí (opakované zadání)",
-      "buyer": "Město Ústí nad Orlicí",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/441998-2026",
-      "region": "CZE",
-      "category": "Public procurement",
-      "estimated_value": 143357998.81,
-      "currency": "CZK",
-      "deadline": "2026-07-31T10:00:00+02:00",
-      "description": "TED publication reference: 441998-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Poland – Solar photovoltaic modules – Innowacyjne rozwiązania w zakresie OZE w Szpitalu Ogólnym w Wysokiem Mazowieckiem",
-      "buyer": "SZPITAL OGÓLNY W WYSOKIEM MAZOWIECKIEM",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/442001-2026",
-      "region": "POL",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-08-03T11:00:00+02:00",
-      "description": "TED publication reference: 442001-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Sweden – Construction work for houses – Invändiga byggåtgärder över 100 000 kr",
@@ -1177,59 +649,8 @@
       "currency": "SEK",
       "deadline": null,
       "description": "TED publication reference: 442005-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Romania – Railway construction works – ”Reabilitarea liniei de cale ferată Roman - Iași - Frontieră” - Faza 1. Electrificarea liniei Iași - Frontieră (proiectare și execuție)",
-      "buyer": "C.N.C.F. \"C.F.R.\" S.A.-SUCURSALA REGIONALA C.F. IASI-UNITATE OPERATIONALA",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/442009-2026",
-      "region": "ROU",
-      "category": "Public procurement",
-      "estimated_value": 289553824.25,
-      "currency": "RON",
-      "deadline": "2026-08-05T15:00:00+03:00",
-      "description": "TED publication reference: 442009-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Poland – Construction work – Budowa budynku biurowego poprzez wyeksponowanie zespolenia dawnych i współczesnych elementów architektury w ramach rewitalizacji przestrzeni Dolnego Miasta Gdańska wraz z wyposażeniem oraz wykonaniem dokumentacji projektowej",
-      "buyer": "Województwo Pomorskie",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/442017-2026",
-      "region": "POL",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-07-29T10:00:00+02:00",
-      "description": "TED publication reference: 442017-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Germany – Construction work – Fertignasszellen für den Neubau Herzzentrum und Informatics for Life am Universitätsklinikum Heidelberg - VE 389.01",
-      "buyer": "Universitätsklinikum Heidelberg",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/442021-2026",
-      "region": "DEU",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-07-03T10:00:00+02:00",
-      "description": "TED publication reference: 442021-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Switzerland – Architectural, construction, engineering and inspection services – Rahmenvertrag Cluster 1 | Portfolio des Finanzvermögens | Leistungsofferte Generalplanung",
-      "buyer": "Kanton Zürich, Baudirektion, Hochbauamt, Baubereich D",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/442026-2026",
-      "region": "CHE",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-07-23T16:00:00+02:00",
-      "description": "TED publication reference: 442026-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Czechia – Construction work – DNS – Opravy mostů, propustků, opěrných zdí a souvisejících objektů na silnicích II. a III. třídy Středočeského kraje",
@@ -1242,20 +663,8 @@
       "currency": "CZK",
       "deadline": null,
       "description": "TED publication reference: 442035-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Hungary – Construction work – Péczeli József Ált Iskola és AMI infrastr. fejl.",
-      "buyer": "Kazincbarcikai Tankerületi Központ",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/442044-2026",
-      "region": "HUN",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-07-29T11:00:00+02:00",
-      "description": "TED publication reference: 442044-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Romania – Sewer construction work – CL 23: Executie reţele de apă şi canalizare Jebel, Liebling, Ciacova, Voiteg",
@@ -1268,20 +677,8 @@
       "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 442045-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Germany – Building construction work – Bürgerhaus Burg Stargard - Los22 Außenanlagen neu",
-      "buyer": "Amt Stargarder Land",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/442052-2026",
-      "region": "DEU",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-07-31T09:00:00+02:00",
-      "description": "TED publication reference: 442052-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Switzerland – Primary school construction work – Transformation et agrandissement du Collège de la Gracieuse à Morges Travaux de CFC273 Agencement intérieur en menuiserie CFC282.5 Revêtements de paroi en bois",
@@ -1294,20 +691,8 @@
       "currency": "CHF",
       "deadline": null,
       "description": "TED publication reference: 442053-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Germany – Construction work for school buildings – 075 Schlosserarbeiten 5.BA",
-      "buyer": "Schulverband Margetshöchheim",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/442065-2026",
-      "region": "DEU",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-07-29T09:00:00+02:00",
-      "description": "TED publication reference: 442065-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Romania – Road construction works – Dezvoltarea infrastructurii de transport județean prin modernizarea DJ 712 (Pucioasa – Brănești – Vulcana Pandele – Șotânga - Târgoviște), DJ 720 C ( Gura Ocniței – Ocnița) și DJ 720 A( Gura Ocniței – Adânca – Bucșani – Mărcești – Finta – Postârnacu – DN 1A )",
@@ -1320,20 +705,8 @@
       "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 442066-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Poland – Construction, foundation and surface works for highways, roads – Budowa drogi Nr 801 w m. Dęblin wraz z budową mostu na rzece Wieprz.",
-      "buyer": "Zarząd Dróg Wojewódzkich w Lublinie",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/442071-2026",
-      "region": "POL",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-07-29T09:00:00+02:00",
-      "description": "TED publication reference: 442071-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Czechia – Solar photovoltaic modules – Komunální FVE – Obec Červená Voda",
@@ -1346,33 +719,8 @@
       "currency": "CZK",
       "deadline": null,
       "description": "TED publication reference: 442073-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Poland – Construction work – Rozbudowa drogi powiatowej Nr 1405L – ul. Swatowska w Rykach od km 0+000 do km 3+000",
-      "buyer": "POWIAT RYCKI",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/442085-2026",
-      "region": "POL",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-07-07T11:00:00+02:00",
-      "description": "TED publication reference: 442085-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Germany – Construction project management services – Projektsteuerungsleistungen Sanierung und Erweiterung Schulzentrum Stutensee, gem. AHO Heft 9 Projektmanagement in der Bau- und Immobilienwirtschaft, Stand Mai 2025, Stufen 1-5",
-      "buyer": "Stadt Stutensee",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/442092-2026",
-      "region": "DEU",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-07-27T11:00:00+02:00",
-      "description": "TED publication reference: 442092-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Finland – Architectural, construction, engineering and inspection services – Kutsu markkinavuoropuheluun: Itäradan maastomalli",
@@ -1385,20 +733,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 442095-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Sweden – Construction work – Ombyggnation Hus 10 Hudiksvalls sjukhus",
-      "buyer": "Region Gävleborg",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/442096-2026",
-      "region": "SWE",
-      "category": "Public procurement",
-      "estimated_value": 200000000.0,
-      "currency": "SEK",
-      "deadline": "2026-09-28T21:59:59Z",
-      "description": "TED publication reference: 442096-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Latvia – Supervision of building work – Būvuzraudzības nodrošināšana objektam “Lielā Stropu ezera infrastruktūras atjaunošana un pielāgošana klimata pārmaiņu ietekmes mazināšanai Daugavpils valstspilsētas pašvaldībā",
@@ -1411,20 +747,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 442097-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Greece – Construction work for sewage pipes – ΚΑΤΑΣΚΕΥΗ ΔΙΚΤΥΟΥ ΑΠΟΧΕΤΕΥΣΗΣ ΑΚΑΘΑΡΤΩΝ ΥΔΑΤΩΝ ΚΑΙ ΑΓΩΓΩΝ ΜΕΤΑΦΟΡΑΣ ΣΤΙΣ ΠΕΡΙΟΧΕΣ ΑΓΙΟΥ ΣΤΕΦΑΝΟΥ, ΠΕΥΚΟΦΥΤΟΥ ΚΑΙ ΡΑΠΕΝΤΩΣΑΣ ΤΟΥ ΔΗΜΟΥ ΔΙΟΝΥΣΟΥ, ΕΡΓΟΛΑΒΙΑ Α–469",
-      "buyer": "Ε.ΥΔ.Α.Π. Α.Ε.",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/442098-2026",
-      "region": "GRC",
-      "category": "Public procurement",
-      "estimated_value": 34900000.0,
-      "currency": "EUR",
-      "deadline": "2026-08-05T10:00:00+03:00",
-      "description": "TED publication reference: 442098-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "France – Architectural, construction, engineering and inspection services – Construction d’un laboratoire de métrologie et de chimie océanographique sur le site du Shom à Brest",
@@ -1437,20 +761,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 442113-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Switzerland – Architectural, construction, engineering and inspection services – Zürcher Hochschule der Künste Gessnerallee 9, 11 und 13, Zürich | Instandsetzung Gebäudehülle",
-      "buyer": "Kanton Zürich, Baudirektion, Hochbauamt, Baubereich C",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/442123-2026",
-      "region": "CHE",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-07-31T16:00:00+02:00",
-      "description": "TED publication reference: 442123-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "France – Thermal insulation work – TRAVAUX DE RENOVATION ENERGETIQUE ET TRAVAUX CONNEXES DU BATIMENT PAUL BERT - RELANCE DU LOT N°2 DEMOLITION, GROS-OEUVRE, FAIENCE",
@@ -1463,7 +775,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 442128-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Czechia – Motorway construction works – ZBV 72 ZL 3 D35 Džbánov – Litomyšl",
@@ -1476,7 +789,8 @@
       "currency": "CZK",
       "deadline": null,
       "description": "TED publication reference: 442129-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Norway – Construction work – Intention to procure sheltered accommodations",
@@ -1489,59 +803,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 442134-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Italy – Building construction work – Servizio di progettazione esecutiva e successiva realizzazione dei lavori di cui al progetto AdSP MAO n. 1951 “Estensione delle infrastrutture comuni per lo sviluppo del Punto Franco Nuovo del porto di Trieste” – Fascicolo A",
-      "buyer": "Autorità di Sistema Portuale del Mare Adriatico Orientale",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/442152-2026",
-      "region": "ITA",
-      "category": "Public procurement",
-      "estimated_value": 169943989.72,
-      "currency": "EUR",
-      "deadline": "2026-07-30T12:00:00+02:00",
-      "description": "TED publication reference: 442152-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Norway – Repair and maintenance services – (2026/725) Maintenance of municipal bridges",
-      "buyer": "Viken Vest Innkjøpssamarbeid (VVI)",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/442160-2026",
-      "region": "NOR",
-      "category": "Public procurement",
-      "estimated_value": 100000000.0,
-      "currency": "NOK",
-      "deadline": "2026-08-24T10:00:58Z",
-      "description": "TED publication reference: 442160-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Czechia – Construction work for electricity power lines – Optimalizace a elektrizace trati České Velenice (mimo) – Veselí nad Lužnicí (mimo) – Energetika",
-      "buyer": "Správa železnic, státní organizace",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/442164-2026",
-      "region": "CZE",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-08-03T11:00:00+02:00",
-      "description": "TED publication reference: 442164-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Poland – Construction work – Przebudowa stacji 110/15 kV Miłosław [MAW], S-2025-12626",
-      "buyer": "ENEA Operator sp. z o.o.",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/442168-2026",
-      "region": "POL",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-07-07T10:00:00+02:00",
-      "description": "TED publication reference: 442168-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Austria – Construction work for steel bridges – ST5, B33a.02, DB Stein-Mautern, Stahlbauarbeiten",
@@ -1554,7 +817,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 442173-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Latvia – Building construction work – Būvdarbi mājokļu pielāgošanai personām ar invaliditāti Valmieras novadā",
@@ -1567,7 +831,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 442174-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Germany – Structures construction work – Auftragsänderung 1: Bürgercampus Stadt Ahlen, Neugestaltung Außenanlagen Stadthaus und Bürgerforum",
@@ -1580,59 +845,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 442186-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Croatia – School furniture – Nabava opreme i namještaja za opremanje OŠ Mokošica",
-      "buyer": "GRAD DUBROVNIK",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/442089-2026",
-      "region": "HRV",
-      "category": "Public procurement",
-      "estimated_value": 650000.0,
-      "currency": "EUR",
-      "deadline": "2026-07-29T10:00:00+02:00",
-      "description": "TED publication reference: 442089-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Ireland – Construction work for power plant – Schools Energy Pathfinder 2025 - Biomass Programme - Heating Upgrade and Building Enabling Works Package - Bundle 5 (LWETB)",
-      "buyer": "Longford and Westmeath Education and Training Board",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/442212-2026",
-      "region": "IRL",
-      "category": "Public procurement",
-      "estimated_value": 2260100.78,
-      "currency": "EUR",
-      "deadline": "2026-06-26T12:00:00+01:00",
-      "description": "TED publication reference: 442212-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Spain – Electricity, heating, solar and nuclear energy – La construcción, puesta en condiciones de funcionamiento, legalización de las instalaciones necesarias para la producción y suministro de energía solar en el término municipal de Cox. Los servicios de suministro de energía solar generada por l",
-      "buyer": "Junta de Gobierno del Ayuntamiento de Cox",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/442271-2026",
-      "region": "ESP",
-      "category": "Public procurement",
-      "estimated_value": 6081802.75,
-      "currency": "EUR",
-      "deadline": "2026-07-06T14:00:00+02:00",
-      "description": "TED publication reference: 442271-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "France – Energy-management services – REALISATION D’AUDITS ENERGETIQUES ET DE DIAGNOSTICS DE PERFORMANCES ENERGETIQUES (2 LOTS)",
-      "buyer": "SICTIAM (06)",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/442294-2026",
-      "region": "FRA",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-08-24T12:00:00+02:00",
-      "description": "TED publication reference: 442294-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Poland – Repair and maintenance services of machinery – USŁUGI SERWISOWE DWÓCH AGREGATÓW KOGENERACYJNYCH JENBACHER JMS620 ORAZ JEDNEGO JMS612 ZLOKALIZOWANYCH W ELEKTROCIEPŁOWNI EC ZACHÓD W PILE",
@@ -1645,20 +859,8 @@
       "currency": "PLN",
       "deadline": null,
       "description": "TED publication reference: 442350-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Luxembourg – Super computer – Acquisition, Delivery, Installation and Hardware and Software Maintenance of Discoverer++ AI Supercomputer",
-      "buyer": "European High-Performance Computing Joint Undertaking",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/442396-2026",
-      "region": "LUX",
-      "category": "Public procurement",
-      "estimated_value": 54228600.0,
-      "currency": "EUR",
-      "deadline": "2026-07-10T16:00:59+02:00",
-      "description": "TED publication reference: 442396-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Ireland – Building installation work – Laois County Council Tender for Energy Retrofit works to Council Houses for 2026 (Lot 2)",
@@ -1671,20 +873,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 442469-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Poland – Electricity, heating, solar and nuclear energy – Dostawa energii elektrycznej z usługą dystrybucji dla potrzeb EOŚ, gmin i ich jednostek organizacyjnych oraz innych podmiotów należących do Grupy Zakupowej",
-      "buyer": "EOŚ sp. z o.o.",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/442497-2026",
-      "region": "POL",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-07-28T10:00:00+02:00",
-      "description": "TED publication reference: 442497-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Netherlands – Pipeline, piping, pipes, casing, tubing and related items – Request for Information - Mechanical Couplings and Gas Shut-Off Valves for Low-Pressure Gas Networks (≤63 mm)",
@@ -1697,72 +887,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 442508-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Austria – Event services – Rahmenvereinbarung \"klimaaktiv mobil Programm Veranstaltungsmanagement\"",
-      "buyer": "Republik Österreich (Bund), vertreten durch den Bundesminister für Innovation, Mobilität und Infrastruktur",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/442530-2026",
-      "region": "AUT",
-      "category": "Public procurement",
-      "estimated_value": 1371666.67,
-      "currency": "EUR",
-      "deadline": "2026-08-04T12:00:00+02:00",
-      "description": "TED publication reference: 442530-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Poland – Electricity, heating, solar and nuclear energy – Dostawa energii elektrycznej wraz z odkupem energii elektrycznej wytworzonej w OZE",
-      "buyer": "Instytut Meteorologii i Gospodarki Wodnej - Państwowy Instytut Badawczy",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/442582-2026",
-      "region": "POL",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-07-13T10:00:00+02:00",
-      "description": "TED publication reference: 442582-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Denmark – IT services: consulting, software development, Internet and support – Tender of Contract regarding managed detection and response service to DSB",
-      "buyer": "DSB",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/442738-2026",
-      "region": "DNK",
-      "category": "Public procurement",
-      "estimated_value": 20000000.0,
-      "currency": "DKK",
-      "deadline": "2026-07-31T21:30:00Z",
-      "description": "TED publication reference: 442738-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Netherlands – District-heating mains construction work – Warmtekoudesysteem Merwehaven",
-      "buyer": "Gemeente Rotterdam",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/442805-2026",
-      "region": "NLD",
-      "category": "Public procurement",
-      "estimated_value": 204400000.0,
-      "currency": "EUR",
-      "deadline": "2026-09-25T08:00:15Z",
-      "description": "TED publication reference: 442805-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Romania – Software development services – Achiziție Servicii dezvoltare a sistemelor REPES2 și TEJ2, Licențe Software, Echipamente Hardware, Servicii de instalare, configurare și testare hardware și software, Servicii de instruire, necesare în cadrul proiectului de investiții intitulat „SISTEM INFOR",
-      "buyer": "UNIUNEA NAȚIONALĂ A EXECUTORILOR JUDECĂTOREȘTI",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/442889-2026",
-      "region": "ROU",
-      "category": "Public procurement",
-      "estimated_value": 21965478.3,
-      "currency": "RON",
-      "deadline": "2026-07-10T15:00:00+03:00",
-      "description": "TED publication reference: 442889-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Spain – Energy-efficiency consultancy services – Servicios de asistencia técnica al área de energía de Cogersa.",
@@ -1775,7 +901,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 443045-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Italy – Energy and related services – Repower Eu M7. I17 PPP - GARA EUROPEA A PROCEDURA APERTA PER L’AFFIDAMENTO DI SERVIZI DI EFFICIENTAMENTO ENERGETICO DI EDIFICI ERP GESTITI DA ACER PIACENZA",
@@ -1788,33 +915,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 443162-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Ireland – Facilities management services – Request for Tender for the Provision of a Service Contract for the Building Energy Management System (BEMS) for Shannon Airport Authority DAC.",
-      "buyer": "Shannon Airport Authority DAC",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/443215-2026",
-      "region": "IRL",
-      "category": "Public procurement",
-      "estimated_value": 0.0,
-      "currency": "EUR",
-      "deadline": "2026-07-26T15:00:00+01:00",
-      "description": "TED publication reference: 443215-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Croatia – Construction work – IZVOĐENJE RADOVA NA IZGRADNJI UMJETNIČKE PLESNE ŠKOLE SILVIJE HERCIGONJE",
-      "buyer": "GRAD ZAGREB",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/443235-2026",
-      "region": "HRV",
-      "category": "Public procurement",
-      "estimated_value": 9700000.0,
-      "currency": "EUR",
-      "deadline": "2026-07-07T11:30:00+02:00",
-      "description": "TED publication reference: 443235-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Malta – Waste-treatment plant construction work – RAM/001/2025 Pre-Qualification Questionnaire (PQQ) for the Award of a Concession for the Design, Build, Finance, Operate and Transfer Back of a National Farm Waste Treatment Facility",
@@ -1827,7 +929,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 443534-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Romania – Electricity – Furnizare energie electrică pentru Municipiul Sibiu și stațiunea Păltiniș pentru 12 luni, perioada 20.04.2026 – 19.04.2027",
@@ -1840,7 +943,8 @@
       "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 443633-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Belgium – Energy and related services – RWT 2021/25 - Lot 12 - Contrat de performance énergétique de type long pour 21 bâtiments de la Ville de La Louvière",
@@ -1853,46 +957,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 443680-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Finland – Switchgear – CTES: Low Voltage Switchgears and UPS",
-      "buyer": "Vantaan Energia Oy",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/443700-2026",
-      "region": "FIN",
-      "category": "Public procurement",
-      "estimated_value": 1930000.0,
-      "currency": "EUR",
-      "deadline": "2026-08-14T10:00:00Z",
-      "description": "TED publication reference: 443700-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Poland – Electricity, heating, solar and nuclear energy – Kompleksowa dostawa energii elektrycznej w latach 2027-2028",
-      "buyer": "Miejski Zakład Komunikacji w Toruniu spółka z ograniczoną odpowiedzialnością",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/443702-2026",
-      "region": "POL",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-07-27T11:00:00+02:00",
-      "description": "TED publication reference: 443702-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Croatia – Construction work for school buildings – Dogradnja školskog prostora, izgradnja školske dvorane s uređenjem vanjskog prostora - OŠ Đuro Deželić",
-      "buyer": "ZAGREBAČKA ŽUPANIJA",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/443706-2026",
-      "region": "HRV",
-      "category": "Public procurement",
-      "estimated_value": 6089767.98,
-      "currency": "EUR",
-      "deadline": "2026-07-07T10:00:00+02:00",
-      "description": "TED publication reference: 443706-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Estonia – Architectural, engineering and planning services – Kindluse Kooli laienduse projekteerimine – II etapp",
@@ -1905,20 +971,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 443766-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Croatia – Restoration work – IZVOĐENJE RADOVA REKONSTRUKCIJE I DOGRADNJE OŠ BREZOVICA - PŠ DONJI DRAGONOŽEC",
-      "buyer": "GRAD ZAGREB",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/443802-2026",
-      "region": "HRV",
-      "category": "Public procurement",
-      "estimated_value": 14200000.0,
-      "currency": "EUR",
-      "deadline": "2026-07-09T11:00:00+02:00",
-      "description": "TED publication reference: 443802-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Sweden – Construction work – 4581, L8 Ygne-Hemse (rev 2)",
@@ -1931,20 +985,8 @@
       "currency": "SEK",
       "deadline": null,
       "description": "TED publication reference: 443820-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Estonia – Construction work for school buildings – \"Iisaku Gümnaasiumi ümberkujundamine põhikooliks ehitushange\"",
-      "buyer": "Alutaguse Vallavalitsus",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/443840-2026",
-      "region": "EST",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-07-27T10:00:00+03:00",
-      "description": "TED publication reference: 443840-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Czechia – Architectural, construction, engineering and inspection services – PD: „Zámek Čechy pod Kosířem – rekonstrukce a využití objektů, VI. etapa“",
@@ -1957,46 +999,8 @@
       "currency": "CZK",
       "deadline": null,
       "description": "TED publication reference: 443852-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Slovenia – Public utilities – KONCESIJA ZA OPRAVLJANJE IZBIRNE LOKALNE GOSPODARSKE JAVNE SLUŽBE DISTRIBUCIJE TOPLOTE NA OBMOČJU OBČINE ŽELEZNIKI (ZA NASELJA ŽELEZNIKI, STUDENO IN SELCA)",
-      "buyer": "OBČINA ŽELEZNIKI",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/443900-2026",
-      "region": "SVN",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-07-27T12:00:00+02:00",
-      "description": "TED publication reference: 443900-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Germany – Electricity, heating, solar and nuclear energy – Stromlieferung 2027 - GSI",
-      "buyer": "GSI Helmholtzzentrum für Schwerionenforschung GmbH",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/443970-2026",
-      "region": "DEU",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-07-09T09:00:00+02:00",
-      "description": "TED publication reference: 443970-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Sweden – Batteries – Ramavtal 2026-03 C&I BESS",
-      "buyer": "Sala-Heby Energi AB",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/443981-2026",
-      "region": "SWE",
-      "category": "Public procurement",
-      "estimated_value": 50000000.0,
-      "currency": "SEK",
-      "deadline": "2026-08-23T21:59:58Z",
-      "description": "TED publication reference: 443981-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Ireland – Construction work for multi-dwelling buildings and individual houses – Laois County Council Tender for Energy Retrofit works to Council Houses for 2026 (Lot 1)",
@@ -2009,46 +1013,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 444031-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "France – Agency fuel cards – Acquisition de cartes accréditives multi-enseignes pour la fourniture de carburants, d'électricité et de prestations associées pour les véhicules du département et de la Maison Départementale des Personnes Handicapées de Maine-et-Loire",
-      "buyer": "DEPARTEMENT DU MAINE ET LOIRE",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/444112-2026",
-      "region": "FRA",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-07-27T12:00:00+02:00",
-      "description": "TED publication reference: 444112-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Portugal – Energy and related services – Contrato de Concessão (conceção, construção, manutenção e gestão) do Sistema Intermunicipal de Autoconsumo Coletivo de Energia do Médio Tejo (SIAC-MT), com constituição de 12 Comunidades de Energia Renovável",
-      "buyer": "Comunidade Intermunicipal do Médio Tejo",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/444130-2026",
-      "region": "PRT",
-      "category": "Public procurement",
-      "estimated_value": 24977658.97,
-      "currency": "EUR",
-      "deadline": "2026-07-25T23:59:59Z",
-      "description": "TED publication reference: 444130-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Latvia – Petroleum products, fuel, electricity and other sources of energy – Kokskaidu granulu piegāde Aizkraukles novada pašvaldības iestādēm un kapitālasabiedrībām",
-      "buyer": "Aizkraukles novada pašvaldība",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/444158-2026",
-      "region": "LVA",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-07-27T10:00:00+02:00",
-      "description": "TED publication reference: 444158-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Netherlands – Electrical services – Toekomstbestendige Flextenders",
@@ -2061,7 +1027,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 444384-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Denmark – Construction work – Heat accumulation plant in Lisbjerg Energy Park - Design and build contract 1, New VAK (Accumulation tanks incl. stair towers, walkway, handrails, pipes, valves, electricity and SRO, nitrogen and compressed air systems, instrumentation and safety equipment)",
@@ -2074,7 +1041,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 444509-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Romania – Parts and accessories for vehicles and their engines – Acord-cadru de furnizare piese de schimb de origine pentru autovehicule - 2025",
@@ -2087,7 +1055,8 @@
       "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 442127-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Norway – Subscription services – Handling subscriptions of printed newspapers and periodicals to Trondheim public library.",
@@ -2100,20 +1069,8 @@
       "currency": "NOK",
       "deadline": null,
       "description": "TED publication reference: 442139-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "France – Central-heating installation work – Le présent marché porte sur la rénovation des installations de production thermique collective du patrimoine de LOGIREP",
-      "buyer": "LOGISTIC",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/442394-2026",
-      "region": "FRA",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-07-16T12:00:00+02:00",
-      "description": "TED publication reference: 442394-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Belgium – Event services – Dynamic Purchasing System (DPS) for Services Related to Citizen Participation and Deliberation Processes –Category 1 – Pan-European or Multinational Participatory and Deliberative Processes",
@@ -2126,7 +1083,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 442410-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Romania – Various medicinal products – Achiziționare medicamente diverse (116 loturi)",
@@ -2139,20 +1097,8 @@
       "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 442412-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Germany, Belgium – Water transport services – On-/offshore Cable Jointing Services & Offshore Cable Repair Logistic Services",
-      "buyer": "50Hertz Transmission GmbH: Vertragsschließende Einheit / Auftraggeber (Contracting Entity) für Lots 1–5",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/442473-2026",
-      "region": "DEU",
-      "category": "Public procurement",
-      "estimated_value": 752000000.0,
-      "currency": "EUR",
-      "deadline": "2026-07-20T10:00:00+02:00",
-      "description": "TED publication reference: 442473-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Romania – Various medicinal products – Achizitionare medicamente diverse (186 loturi)",
@@ -2165,7 +1111,8 @@
       "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 442531-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Romania – Various medicinal products – Achiziționare medicamente diverse (117 loturi)",
@@ -2178,7 +1125,8 @@
       "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 442698-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Belgium – Parts for aircraft – Request to participate in the purchase of five (5) radiological sensors suitable for PUMA LE including the related accessories, support services and the integration on PUMA LE",
@@ -2191,7 +1139,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 442748-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Romania – Antivirals for systemic use – Acord - cadru furnizare medicamente",
@@ -2204,46 +1153,8 @@
       "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 442761-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Portugal – Engineering studies – AQUISIÇÃO DE SERVIÇOS PARA ELABORAÇÃO DE ESTUDO PRÉVIO - IP2 - (A23 /IP2) - PORTALEGRE / ESTREMOZ (A6/IP7)",
-      "buyer": "Infraestruturas de Portugal, SA",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/442811-2026",
-      "region": "PRT",
-      "category": "Public procurement",
-      "estimated_value": 2500000.0,
-      "currency": "EUR",
-      "deadline": "2026-08-03T17:00:59Z",
-      "description": "TED publication reference: 442811-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Poland – Motor vehicles – Multi – category vehicle acquisition for Frontex operational activities",
-      "buyer": "European Border and Coast Guard Agency (FRONTEX)",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/442992-2026",
-      "region": "POL",
-      "category": "Public procurement",
-      "estimated_value": 17000000.0,
-      "currency": "EUR",
-      "deadline": "2026-07-31T16:00:59+02:00",
-      "description": "TED publication reference: 442992-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Portugal – Spray booths – DEP 5026007175 - AQUISIÇÃO DE EQUIPAMENTOS DE PINTURA DE COMPONENTES AERONÁUTICOS PARA A BA11",
-      "buyer": "Estado Maior da Força Aérea",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/443250-2026",
-      "region": "PRT",
-      "category": "Public procurement",
-      "estimated_value": 177500.0,
-      "currency": "EUR",
-      "deadline": "2026-07-09T23:00:59Z",
-      "description": "TED publication reference: 443250-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Portugal – Video-surveillance system – ISI.PR.25.007 – Aquisição e instalação de sistema de vídeo vigilância",
@@ -2256,7 +1167,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 443409-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Romania – Angiography supplies – MATERIALE ENDOVASCULARE PENTRU RADIOLOGIA INTERVENTIONALA PERIFERICA 3",
@@ -2269,7 +1181,8 @@
       "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 443433-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Romania – Various medicinal products – Achiziționare medicamente diverse (260 loturi)",
@@ -2282,7 +1195,8 @@
       "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 443451-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Romania – Various medicinal products – Achiziționare medicamente diverse (127 loturi)",
@@ -2295,7 +1209,8 @@
       "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 443546-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Romania – Various medicinal products – Furnizare Diverse Medicamente",
@@ -2308,7 +1223,8 @@
       "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 443558-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Portugal – Motor vehicles – ALUGUER PONTUAL DE VIATURAS EM REGIME DE RENT-A-CAR PARA A ADVT E PARA A EPAL, POR LOTES - LOTE 3 - LIGEIROS DE PASSAGEIROS PARA A ADVT",
@@ -2321,7 +1237,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 443797-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Denmark – IT services: consulting, software development, Internet and support – Interactive Electronic Technical Document Handling System (IETDS) - Acquisition and implementation of a technical documentation system",
@@ -2334,20 +1251,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 443807-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Denmark – Transport equipment and auxiliary products to transportation – Mobile tankanlæg",
-      "buyer": "Danish Ministry of Defence Acquisition and Logistics Organisation",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/443959-2026",
-      "region": "DNK",
-      "category": "Public procurement",
-      "estimated_value": 850000000.0,
-      "currency": "DKK",
-      "deadline": "2026-08-21T10:00:00Z",
-      "description": "TED publication reference: 443959-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Romania – Various medicinal products – Achizitionare medicamente diverse (160 loturi)",
@@ -2360,7 +1265,8 @@
       "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 444373-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Romania – Various medicinal products – Achizitionare medicamente diverse (125 loturi)",
@@ -2373,7 +1279,8 @@
       "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 444490-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Romania – General anti-infectives for systemic use and vaccines – Medicamente – program HIV/SIDA, Oncologie, TBC,Diabet si Dializa",
@@ -2386,33 +1293,8 @@
       "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 444528-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Portugal – Measuring instruments – Aquisição de Equipamentos e Sondas de Apoio aos Processos de Tratamento",
-      "buyer": "Águas do Tejo Atlântico, SA",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/444666-2026",
-      "region": "PRT",
-      "category": "Public procurement",
-      "estimated_value": 191805.65,
-      "currency": "EUR",
-      "deadline": "2026-07-27T23:59:59Z",
-      "description": "TED publication reference: 444666-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Germany – Personal computers – Rahmenvertrag IT-Produkte (PCs, Notebooks, Monitore)",
-      "buyer": "Justus-Liebig-Universität Gießen",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/444743-2026",
-      "region": "DEU",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-08-31T12:00:00+02:00",
-      "description": "TED publication reference: 444743-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Germany – Training services – Executive Education Services",
@@ -2425,7 +1307,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 444804-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Portugal – Motor vehicles – ALUGUER PONTUAL DE VIATURAS EM REGIME DE RENT-A-CAR PARA A ADVT E PARA A EPAL, POR LOTES - LOTE 4 - COMERCIAL LIGEIRO – [FURGÕES] PARA A EPAL",
@@ -2438,20 +1321,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 444977-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Portugal – Telecommunications services – Aquisição de Serviços de Telecomunicações Móveis - Triénio 2027/2029",
-      "buyer": "Infraestruturas de Portugal, SA",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/445283-2026",
-      "region": "PRT",
-      "category": "Public procurement",
-      "estimated_value": 318000.0,
-      "currency": "EUR",
-      "deadline": "2026-07-08T17:00:59Z",
-      "description": "TED publication reference: 445283-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Portugal – Motor vehicles – ALUGUER PONTUAL DE VIATURAS EM REGIME DE RENT-A-CAR PARA A ADVT E PARA A EPAL, POR LOTES - LOTE 2 - COMERCIAL LIGEIRO – [FURGÕES] PARA A ADVT”",
@@ -2464,7 +1335,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 445635-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Romania – Pharmaceutical products – MEDICAMENTE V",
@@ -2477,7 +1349,8 @@
       "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 445638-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Belgium – Urban railway track construction works – Kwalificatiesysteem - Spoorwerken",
@@ -2490,7 +1363,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 445828-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Romania – Pharmaceutical products – Achizitie de Medicamente",
@@ -2503,7 +1377,8 @@
       "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 445930-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Romania – Cardiac therapy medicinal products – “Furnizare medicamente pentru Cardiologie,Sistemul nervos,Sistemul digestiv, etc.....”",
@@ -2516,20 +1391,8 @@
       "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 446097-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Poland – Miscellaneous medical devices and products – Delivery of medical equipment for air medical evacuation for a total of 6 intensive care units and/or 16 non-intensive care bed unit units in 5 different configurations, including the preparation of certification documentation and obtaining a Sup",
-      "buyer": "Government Agency for Strategic Reserves",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/446197-2026",
-      "region": "POL",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-07-07T12:00:00+02:00",
-      "description": "TED publication reference: 446197-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Romania – Antineoplastic agents – MEDICAMENTE ONCOLOGICE",
@@ -2542,7 +1405,8 @@
       "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 446461-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Portugal – Traffic lights – DESENVOLVIMENTO COMANDO E MONITORIZAÇÃO SISTEMAS SEMAFÓRICOS - 2025-2026",
@@ -2555,20 +1419,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 446465-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Portugal – Other services – 4026015250 - CM_CP 40.030.04.26 - Serviço de apoio informático e gestão de conteúdos para o período de 1 de setembro de 2026 a 31 agosto de 2028",
-      "buyer": "Estado-Maior do Exército",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/446924-2026",
-      "region": "PRT",
-      "category": "Public procurement",
-      "estimated_value": 142090.0,
-      "currency": "EUR",
-      "deadline": "2026-07-26T23:59:59Z",
-      "description": "TED publication reference: 446924-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Germany – Business services: law, marketing, consulting, recruitment, printing and security – 81322153-Leadership for Health system strengthening",
@@ -2581,7 +1433,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 446928-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Luxembourg, France – Hire of passenger transport vehicles with driver – Transport des Membres du Parlement européen et du Médiateur européen à Strasbourg et alentours",
@@ -2594,20 +1447,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 446993-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Spain – Information technology services – Servicio de mantenimiento de sistemas RIS/PACS de General Electric Healthcare (GEH) de varios centros del Servicio Canario de laSalud",
-      "buyer": "Consejería de Sanidad del Gobierno de Canarias",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/442102-2026",
-      "region": "ESP",
-      "category": "Public procurement",
-      "estimated_value": 4340256.74,
-      "currency": "EUR",
-      "deadline": "2026-07-27T23:59:00+02:00",
-      "description": "TED publication reference: 442102-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Spain – Antivirals for systemic use – Adquisición y suministro de forma centralizada de medicamentos de uso humano respetuoso con el medio ambiente que contiene los principios activos siguientes: bulevirtida, cabotegravir, dolutegravir y diferentes combinaciones con este principio activo, rilpivirin",
@@ -2620,7 +1461,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 442206-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Hungary – Imaging equipment for medical, dental and veterinary use – CT készülékek beszerzése eü. intézmények részére 1",
@@ -2633,7 +1475,8 @@
       "currency": "HUF",
       "deadline": null,
       "description": "TED publication reference: 442488-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Spain – Medical consumables – Suministro de equipos de ventilación, mascarillas, sistema humidificación",
@@ -2646,20 +1489,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 442653-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Poland – Tomography devices – Dostawa tomografu komputerowego wraz z wykonaniem czynności niezbędnych do jego prawidłowego montażu, instalacji i uruchomienia na potrzeby Zakładu Diagnostyki Obrazowej Beskidzkiego Centrum Onkologii - Szpitala Miejskiego im. Jana Pawła II w Bielsku-Białej, mieszcząceg",
-      "buyer": "Beskidzkie Centrum Onkologii- Szpital Miejski im. Jana Pawła II w Bielsku-Białej.",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/444127-2026",
-      "region": "POL",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-07-03T08:00:00+02:00",
-      "description": "TED publication reference: 444127-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Germany – Building-cleaning services – Technisches Rathaus Mannheim",
@@ -2672,7 +1503,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 444212-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Sweden – Medical equipments – Ultraljudssystem POCUS ramavtal",
@@ -2685,7 +1517,8 @@
       "currency": "SEK",
       "deadline": null,
       "description": "TED publication reference: 444273-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Belgium – Pharmaceutical products – Farmaceutische specialiteiten op basis van fluconazol, voriconazol, anidulafungine, posaconazol en caspofungine",
@@ -2698,7 +1531,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 444459-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Romania – Various medicinal products – Furnizare Diverse Medicamente - Program National Imunoglobuline Umane (Acute si Cronice)",
@@ -2711,7 +1545,8 @@
       "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 444555-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Spain – Pharmaceutical products – Acuerdo Marco de suministro (CONTR 2023 0000714922)",
@@ -2724,7 +1559,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 444741-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Netherlands – Surgical implants – Vrijwillige transparantie Neurostimulatoren pijnbestrijding (SCS)",
@@ -2737,7 +1573,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 445053-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Romania – Antineoplastic agents – Medicamente – program HIV/SIDA, Oncologie, TBC,UPU,Neonatologie si Dializa",
@@ -2750,7 +1587,8 @@
       "currency": "RON",
       "deadline": null,
       "description": "TED publication reference: 445245-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Belgium – Magnetic resonance imaging equipment – Fourniture, installation et maintenance d'une IRM 3T pour le service d'imagerie médicale des cliniques universitaires saint-Luc",
@@ -2763,7 +1601,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 445248-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Czechia – Pharmaceutical products – Dynamický nákupní systém na dodávky léčivých přípravků",
@@ -2776,7 +1615,8 @@
       "currency": "CZK",
       "deadline": null,
       "description": "TED publication reference: 445788-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Portugal – Pharmaceutical products – 2024/0900 - DOLUTEGRAVIR + RILPIVIRINA [50 MG + 25 MG CÁP/ COMP]",
@@ -2789,7 +1629,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 445958-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Sweden – Health services – OHD/260934 Support to a point prevalence survey of healthcare-associated infections and antimicrobial use in long-term care facilities, including data validation and analysis",
@@ -2802,7 +1643,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 446119-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Spain – Medical equipments – Suministro de Equipamiento Médico para el Ambulatorio de Llodio",
@@ -2815,7 +1657,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 446316-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Portugal – Pharmaceutical products – 2024/0900 - DOLUTEGRAVIR + RILPIVIRINA [50 MG + 25 MG CÁP/ COMP]",
@@ -2828,7 +1671,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 446849-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Spain – Medical gases – Suministro de Gases medicinales en botella con destino a la OSI Bidasoa",
@@ -2841,7 +1685,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 446987-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Czechia – Medical preparations excluding dental consumables – Léčiva pro Jihnem (022026)",
@@ -2854,7 +1699,8 @@
       "currency": "CZK",
       "deadline": null,
       "description": "TED publication reference: 447557-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Italy – Endoscopy, endosurgery devices – GARA N. 932/2024 ENDOSCOPIA DIGESTIVA",
@@ -2867,7 +1713,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 447564-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Portugal – Pharmaceutical products – 2024/0900 - DOLUTEGRAVIR [50 MG CÁP/COMP]",
@@ -2880,7 +1727,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 448155-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Poland – Medical equipments – Przetarg nieograniczony PN/69SM/12/2025 na dostawy wyrobów medycznych sterylnych do Warszawskiego Szpitala Południowego sp. z o.o. Zadania 121-135",
@@ -2893,7 +1741,8 @@
       "currency": "PLN",
       "deadline": null,
       "description": "TED publication reference: 448314-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Denmark – Software package and information systems – Standardsoftware",
@@ -2906,7 +1755,8 @@
       "currency": "DKK",
       "deadline": null,
       "description": "TED publication reference: 448474-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Spain – Miscellaneous furniture and equipment – SCS-2026-2: Framework agreement for the supply of hangers for CAPs and other healthcare centers",
@@ -2919,7 +1769,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 448766-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Sweden – Medical consumables – Förbrukningsartiklar för Gynekologi och Obstetrik",
@@ -2932,7 +1783,8 @@
       "currency": "SEK",
       "deadline": null,
       "description": "TED publication reference: 448796-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Greece – Miscellaneous medical devices and products – Υλοποίηση του Υποέργου 4 με τίτλο \"ΠΡΟΜΗΘΕΙΑ ΒΙΟΪΑΤΡΙΚΟΥ ΕΞΟΠΛΙΣΜΟΥ ΓΕΝΙΚΟΥ ΝΟΣΟΚΟΜΕΙΟΥ ΗΛΕΙΑΣ- ΕΞΟΠΛΙΣΜΟΣ ΚΛΙΝΙΚΩΝ\" της Πράξης «ΠΡΟΜΗΘΕΙΑ ΒΙΟΪΑΤΡΙΚΟΥ ΕΞΟΠΛΙΣΜΟΥ ΓΕΝΙΚΟΥ ΝΟΣΟΚΟΜΕΙΟΥ ΗΛΕΙΑΣ», με Κωδικό ΟΠΣ 6005102 που είναι ενταγμένη στο Ε.Π. \"Δυτ",
@@ -2945,33 +1797,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 448927-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "France – Software package utilities – REMPLACEMENT SAUVEGARDE",
-      "buyer": "Centre Hospitalier Louis Constant Fleming (978)",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/442124-2026",
-      "region": "FRA",
-      "category": "Public procurement",
-      "estimated_value": 250000.0,
-      "currency": "EUR",
-      "deadline": "2026-08-03T12:00:00-04:00",
-      "description": "TED publication reference: 442124-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Germany – Utility vehicles – Beschaffung multifunktionaler Geräteträger mit Streuer | Lieferleistung",
-      "buyer": "Stadtwerke Wittlich",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/442131-2026",
-      "region": "DEU",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-07-29T12:00:00+02:00",
-      "description": "TED publication reference: 442131-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Germany – Panel vans – E-Utilities groß",
@@ -2984,33 +1811,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 442141-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Poland – Electric buses – Czyste niebo nad Zagłębiem – Zakup autobusów elektrycznych wraz z infrastrukturą do ładowania – Etap IV , obejmującym swym zakresem dostawę 8 sztuk autobusów elektrycznych oraz dostawę 4 sztuk ładowarek Plug-in .",
-      "buyer": "PRZEDSIĘBIORSTWO KOMUNIKACJI MIEJSKIEJ SP. Z O. O.",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/442529-2026",
-      "region": "POL",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-08-12T11:00:00+02:00",
-      "description": "TED publication reference: 442529-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Germany – Utility vehicles – Lieferung eines LKWs",
-      "buyer": "Landratsamt Zollernalbkreis Amt für Straßen- und Radwegebau",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/442691-2026",
-      "region": "DEU",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-08-14T11:00:00+02:00",
-      "description": "TED publication reference: 442691-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Ireland – Software-related services – ISW029F - PROJ000010882 - Multi Supplier Framework Agreement for the provision of Microsoft Solution Renewals and Associated Services",
@@ -3023,20 +1825,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 442824-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Ireland – All-terrain vehicles – The Supply and Delivery of 6 x 4 Small All Terrain Utility Vehicles to the Defence Forces",
-      "buyer": "Irish Defence Forces_1144",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/443102-2026",
-      "region": "IRL",
-      "category": "Public procurement",
-      "estimated_value": 299000.0,
-      "currency": "EUR",
-      "deadline": "2026-08-07T12:00:00+01:00",
-      "description": "TED publication reference: 443102-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Croatia – Utility vehicles – Nabava specijalnog komunalnog vozila za skupljanje otpada s polipnom grabilicom putem financijskog leasinga",
@@ -3049,7 +1839,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 443148-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Slovakia – Utility vehicles – NÁKLADNÉ VOZIDLO NA MANIPULÁCIU A PREPRAVU BIOODPADU S PRÍSLUŠENSTVOM",
@@ -3062,33 +1853,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 443670-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Norway – IT services: consulting, software development, Internet and support – Travel expense system for government entities",
-      "buyer": "Direktoratet for forvaltning og økonomistyring (DFØ)",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/444147-2026",
-      "region": "NOR",
-      "category": "Public procurement",
-      "estimated_value": 130000000.0,
-      "currency": "NOK",
-      "deadline": "2026-08-10T10:00:00Z",
-      "description": "TED publication reference: 444147-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Spain – Public utilities – desarrollo del programa deportivo municipal",
-      "buyer": "Consejo de Administración de Logroño Deporte S.A.",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/444416-2026",
-      "region": "ESP",
-      "category": "Public procurement",
-      "estimated_value": 5156815.08,
-      "currency": "EUR",
-      "deadline": "2026-07-10T14:00:00+02:00",
-      "description": "TED publication reference: 444416-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Germany – Flatbed and Tipper trucks – EU-weite Ausschreibung der Lieferung von zwei Elektro-Abfallsammelfahrzeugen mit Pritsche-/Kipperaufbau und Werkzeugschrank für die Entsorgung Herne AöR",
@@ -3101,46 +1867,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 444664-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Sweden – Public utilities – TI 2025-1147 Driftavtal kraft och kyla stadsnät",
-      "buyer": "Telge Inköp AB",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/444795-2026",
-      "region": "SWE",
-      "category": "Public procurement",
-      "estimated_value": 15000000.0,
-      "currency": "SEK",
-      "deadline": "2026-08-28T23:59:59+02:00",
-      "description": "TED publication reference: 444795-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Norway – Harbour cranes – 26/3556 - New harbour crane - Larvik Harbour - Phase 1",
-      "buyer": "Larvik kommune",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/444924-2026",
-      "region": "NOR",
-      "category": "Public procurement",
-      "estimated_value": 65000000.0,
-      "currency": "NOK",
-      "deadline": "2026-07-31T10:00:00Z",
-      "description": "TED publication reference: 444924-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Norway – Construction work – Prequalification: Ground work and construction of a transformer building as well as the establishment of cable trenches - Haugaland Næringspark",
-      "buyer": "FAGNE AS",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/444952-2026",
-      "region": "NOR",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-08-20T21:59:00Z",
-      "description": "TED publication reference: 444952-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Switzerland – Motor vehicles – 3 x 2-Achs-LKW 10to (UB 9 / UB 10 / UB 12)",
@@ -3153,7 +1881,8 @@
       "currency": "CHF",
       "deadline": null,
       "description": "TED publication reference: 445354-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Netherlands – Fleet management, repair and maintenance services – Full Operational Lease",
@@ -3166,7 +1895,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 445366-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Germany – Utility vehicles – Speisetransport-LKWs 26 t mit Trockenfrachtkoffer OBERSCHWABENKLINIK gGmbH",
@@ -3179,33 +1909,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 445984-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Denmark – IT services: consulting, software development, Internet and support – Reissued tender of Contract regarding managed detection and response service to DSB",
-      "buyer": "DSB",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/446030-2026",
-      "region": "DNK",
-      "category": "Public procurement",
-      "estimated_value": 20000000.0,
-      "currency": "DKK",
-      "deadline": "2026-08-14T06:00:00Z",
-      "description": "TED publication reference: 446030-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Ireland – Business analysis consultancy services – 9895 CIE Strategic Delivery Partner",
-      "buyer": "Coras Iompair Eireann (CIE Utility)",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/446102-2026",
-      "region": "IRL",
-      "category": "Public procurement",
-      "estimated_value": 1800000.0,
-      "currency": "EUR",
-      "deadline": "2026-07-29T12:00:00+01:00",
-      "description": "TED publication reference: 446102-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Germany – Electricity distribution – Einbau intelligente Messsysteme u Steuerboxen",
@@ -3218,7 +1923,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 446344-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Austria – IT services: consulting, software development, Internet and support – SAP IS-U Stammdatenmanagement und Abrechnung",
@@ -3231,33 +1937,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 446453-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Poland – Software package utilities – Zakup subskrypcji oprogramowania oraz wsparcia dla posiadanego przez PGL LP systemu EMM/UEM",
-      "buyer": "Zakład Informatyki Lasów Państwowych im. Stanisława Kostki Wisińskiego",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/446569-2026",
-      "region": "POL",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-07-10T09:00:00+02:00",
-      "description": "TED publication reference: 446569-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Lithuania – Software package utilities – Microsoft licencijų nuoma ir konsultavimo paslaugos",
-      "buyer": "Valstybinė ligonių kasa prie Sveikatos apsaugos ministerijos",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/446734-2026",
-      "region": "LTU",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-07-03T10:00:00+03:00",
-      "description": "TED publication reference: 446734-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Czechia – Utility vehicles – Dodávka 4 ks užitkových vozidel kategorie N1",
@@ -3270,20 +1951,8 @@
       "currency": "CZK",
       "deadline": null,
       "description": "TED publication reference: 446885-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Finland – Certification services – Inspection Services",
-      "buyer": "Veikkaus Oy",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/447080-2026",
-      "region": "FIN",
-      "category": "Public procurement",
-      "estimated_value": 590000.0,
-      "currency": "EUR",
-      "deadline": "2026-07-29T09:00:00Z",
-      "description": "TED publication reference: 447080-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "France – Repair and maintenance services of trucks – ENTRETIEN ET REPARATION DE VEHICULES INDUSTRIELS (Y COMPRIS REMORQUES) AVEC LEURS EQUIPEMENTS (LEVAGE ET PRESSION) POUR LA GESTION DE L'EAU ET DE L'ASSAINISSEMENT",
@@ -3296,46 +1965,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 447349-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Czechia – Utility vehicles – Dodávka užitkových vozidel B2 a užitkových automobilů B2 s elektrickým pohonem",
-      "buyer": "Správa silnic Moravskoslezského kraje, příspěvková organizace",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/447497-2026",
-      "region": "CZE",
-      "category": "Public procurement",
-      "estimated_value": 5619835.0,
-      "currency": "CZK",
-      "deadline": "2026-08-04T08:00:00+02:00",
-      "description": "TED publication reference: 447497-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Norway – Purification plant equipment – KKSRA - ERA01, Machinery and process - Prequalification",
-      "buyer": "Sweco Norge AS (Hovedenhet)",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/447809-2026",
-      "region": "NOR",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-08-12T10:00:00Z",
-      "description": "TED publication reference: 447809-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "United Kingdom – Mass spectrometer – LAB1040 AP - Mass Spectrometry & Chromatography Equipment (APUC)",
-      "buyer": "APUC Limited",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/447817-2026",
-      "region": "GBR",
-      "category": "Public procurement",
-      "estimated_value": 160000000.0,
-      "currency": "GBP",
-      "deadline": "2026-07-24T14:00:00+01:00",
-      "description": "TED publication reference: 447817-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Denmark – Construction work – 9095.100 (Høring) - The Third Limfjord Link - Fjord Crossing (Hearing)",
@@ -3348,7 +1979,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 448638-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Denmark – Radio, television, communication, telecommunication and related equipment – 02.07 Kommunikationsprodukter og -løsninger",
@@ -3361,20 +1993,8 @@
       "currency": "DKK",
       "deadline": null,
       "description": "TED publication reference: 448692-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "France – Motor vehicles – Fourniture de véhicules électriques pour le parc automobile de l'OPAC de l'Oise - 3 lots",
-      "buyer": "OPAC de L'OISE",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/448791-2026",
-      "region": "FRA",
-      "category": "Public procurement",
-      "estimated_value": null,
-      "currency": "EUR",
-      "deadline": "2026-07-27T16:00:00+02:00",
-      "description": "TED publication reference: 448791-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Denmark – Electrical services – Framework Agreement on Electrotechnical Consultancy Services",
@@ -3387,7 +2007,8 @@
       "currency": "DKK",
       "deadline": null,
       "description": "TED publication reference: 448900-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Spain – Miscellaneous weapons – Suministro de unidades mínimas de 800 pistolas de efectos eléctricos incapacitantes y sus complementos, para dotar a personal de diversas Unidades de la Guardia Civil.",
@@ -3400,20 +2021,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 476569-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Ireland – Christmas tree lights – Dunleer Town Festive Illuminations Project",
-      "buyer": "Dunleer Community Development Board - The Market House",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/530920-2026",
-      "region": "IRL",
-      "category": "Public procurement",
-      "estimated_value": 100000.0,
-      "currency": "EUR",
-      "deadline": "2026-08-18T12:00:00+01:00",
-      "description": "TED publication reference: 530920-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Ireland – Data services – 14-094 Provision of Datacentre and colocation services",
@@ -3426,7 +2035,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 566827-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Malta – Construction work – Emergency Stabilisation works including essential marine Infrastructure works required to render Pinto 4/5 Quays and Lascaris Wharf safe and operation.",
@@ -3439,20 +2049,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 573613-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Ireland – Historical monument or memorial construction work – Monaghan County Council wishes to tender for: Remedial Conservation Works to the Rossmore Memorial Fountain.",
-      "buyer": "Monaghan County Council",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/588211-2026",
-      "region": "IRL",
-      "category": "Public procurement",
-      "estimated_value": 100000.0,
-      "currency": "EUR",
-      "deadline": "2026-09-14T16:00:00+01:00",
-      "description": "TED publication reference: 588211-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Norway – Telephone and data transmission services – Sentralbordløsning for lands- og regionsentraler",
@@ -3465,7 +2063,8 @@
       "currency": "NOK",
       "deadline": null,
       "description": "TED publication reference: 602655-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Germany – Police equipment – Rahmenvertrag über die Lieferung von Bodycam und DEIG inkl. Zubehör und Lizenzen",
@@ -3478,7 +2077,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 615282-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Spain – Security, fire-fighting, police and defence equipment – Suministro de dispositivo electrónico de dispositivos electrónicos (TASER) y camaras personales para la Direccion General de Policia municipal de Madrid.",
@@ -3491,7 +2091,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 643764-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Ireland – Other community, social and personal services – Dublin City Council proposes to establish a Single Party Framework Agreement for the Provision of Services for staffing, project management, and operational support for the Dublin Nights Help Zone.",
@@ -3504,7 +2105,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 678538-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Luxembourg – Radio, television, communication, telecommunication and related equipment – Tender Specification for RENITA Mobile Stations and Accessories (2026)",
@@ -3517,7 +2119,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 682068-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Finland – IT services: consulting, software development, Internet and support – RFI of FRMCS for Virve2",
@@ -3530,7 +2133,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 686017-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Ireland – Primary education services – Request for Tender: Development and Deployment of an eLearning Portal with Tailored Content for Two Initial Courses",
@@ -3543,7 +2147,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 699091-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Germany – Police equipment – DEIGS 2026",
@@ -3556,33 +2161,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 701697-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Greece, Lithuania, Poland, Cyprus – Research and experimental development services – Pre-CommerciAl ProCuremenT of Innovative Personal ProtectiVe Equipment for First REsponders (ACTIVE PCP)",
-      "buyer": "KENTRO MELETON ASFALEIAS",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/705550-2026",
-      "region": "GRC",
-      "category": "Public procurement",
-      "estimated_value": 2943548.37,
-      "currency": "EUR",
-      "deadline": "2026-12-11T12:00:00+01:00",
-      "description": "TED publication reference: 705550-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Greece, Lithuania, Poland, Cyprus – Research and experimental development services – Pre-CommerciAl ProCuremenT of Innovative Personal ProtectiVe Equipment for First REsponders (ACTIVE PCP)",
-      "buyer": "KENTRO MELETON ASFALEIAS",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/709247-2026",
-      "region": "GRC",
-      "category": "Public procurement",
-      "estimated_value": 2943548.37,
-      "currency": "EUR",
-      "deadline": "2026-12-14T12:00:00+01:00",
-      "description": "TED publication reference: 709247-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Germany – Security, fire-fighting, police and defence equipment – MESA-Radar und Abfangdrohne",
@@ -3595,7 +2175,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 722157-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Ireland – Technical testing services – ET2607 - Provision of an Interactive and Connected Breathalyser Terminal Service",
@@ -3608,7 +2189,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 733366-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Germany – Miscellaneous weapons – DistanzElektroImpulsGeräte (DEIG) inkl. Zubehör",
@@ -3621,7 +2203,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 736919-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Ireland – Engineering services – Bray to Greystones Cliff Walk Project: Engineering Consultancy Services (Critical Path Tasks)",
@@ -3634,7 +2217,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 753474-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Ireland – Tree-maintenance services – DCC Multi-Party Framework Agreement for the Provision of Tree Care Services",
@@ -3647,20 +2231,8 @@
       "currency": "EUR",
       "deadline": "2027-02-22T20:00:00Z",
       "description": "TED publication reference: 797540-2026",
-      "verification": "unverified"
-    },
-    {
-      "title": "Ireland – Closed-circuit television cameras – Provision of Supply and Installation of an IP CCTV System and associated Wireless Transmission System at Carrick-on-Suir, Co. Tipperary.",
-      "buyer": "Tipperary County Council",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/835219-2026",
-      "region": "IRL",
-      "category": "Public procurement",
-      "estimated_value": 60000.0,
-      "currency": "EUR",
-      "deadline": "2026-12-18T14:00:00Z",
-      "description": "TED publication reference: 835219-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "future_deadline_check_original_notice"
     },
     {
       "title": "Ireland – Structural engineering consultancy services – M161 - MetroLink – Structural and Settlement Monitoring Services",
@@ -3673,7 +2245,8 @@
       "currency": "EUR",
       "deadline": "2027-01-15T17:00:00Z",
       "description": "TED publication reference: 843747-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "future_deadline_check_original_notice"
     },
     {
       "title": "Ireland – Driving-test services – Service Provider for the Driver Theory Testing (\"DTT\") Service",
@@ -3686,7 +2259,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 852065-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Ireland – Printing and related services – Service Provider for the Plastic Card Delivery Unit and Related Services (\"PCDU\")",
@@ -3699,7 +2273,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 852475-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Ireland – System and support services – Service Provider for the Central Licensing Processing Unit and Related Services (\"CLPU\")",
@@ -3712,7 +2287,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 852633-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Germany – Security cameras – RV Bodycam und DEIG",
@@ -3725,7 +2301,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 885094-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     },
     {
       "title": "Ireland – Structural engineering consultancy services – M161 - MetroLink – Structural and Settlement Monitoring Services",
@@ -3738,7 +2315,8 @@
       "currency": "EUR",
       "deadline": "2027-01-22T17:00:00Z",
       "description": "TED publication reference: 896072-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "future_deadline_check_original_notice"
     },
     {
       "title": "Ireland – Telecommunications services – Operator of the National Emergency Call Answering Service",
@@ -3751,7 +2329,8 @@
       "currency": "EUR",
       "deadline": null,
       "description": "TED publication reference: 899796-2026",
-      "verification": "unverified"
+      "verification": "unverified",
+      "deadline_status": "not_provided_check_original_notice"
     }
   ]
 }
