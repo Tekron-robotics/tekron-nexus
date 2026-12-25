@@ -175,7 +175,8 @@ async def setup_paypal_billing(request: Request):
             "event_types": [{"name": name} for name in [
                 "BILLING.SUBSCRIPTION.ACTIVATED", "BILLING.SUBSCRIPTION.SUSPENDED",
                 "BILLING.SUBSCRIPTION.CANCELLED", "BILLING.SUBSCRIPTION.EXPIRED",
-                "BILLING.SUBSCRIPTION.PAYMENT.FAILED", "PAYMENT.SALE.REFUNDED",
+                "BILLING.SUBSCRIPTION.PAYMENT.FAILED", "PAYMENT.SALE.COMPLETED",
+                "PAYMENT.SALE.REFUNDED",
                 "PAYMENT.SALE.REVERSED"
             ]]
         }, str(uuid.uuid4()))
@@ -245,6 +246,17 @@ async def _verify_webhook(event: dict, headers) -> bool:
     return result.get("verification_status") == "SUCCESS"
 
 
+def _apply_tenant_subscription_status(con, tenant_id: str, status: str) -> None:
+    """Apply a verified PayPal subscription state to the customer workspace."""
+    if status in {"suspended", "cancelled", "expired", "refunded", "reversed"}:
+        con.execute("UPDATE nexus_tenants SET active=0,subscription_status=? WHERE id=?", (status, tenant_id))
+    elif status == "active":
+        # A verified resume/renewal must restore a workspace previously suspended for non-payment.
+        con.execute("UPDATE nexus_tenants SET active=1,subscription_status='active' WHERE id=?", (tenant_id,))
+    elif status == "past_due":
+        con.execute("UPDATE nexus_tenants SET subscription_status='past_due' WHERE id=?", (tenant_id,))
+
+
 @router.post("/billing/webhook")
 async def paypal_webhook(request: Request):
     event = await request.json()
@@ -271,16 +283,15 @@ async def paypal_webhook(request: Request):
                 "BILLING.SUBSCRIPTION.CANCELLED": "cancelled",
                 "BILLING.SUBSCRIPTION.EXPIRED": "expired",
                 "BILLING.SUBSCRIPTION.PAYMENT.FAILED": "past_due",
+                "PAYMENT.SALE.COMPLETED": "active",
                 "PAYMENT.SALE.REFUNDED": "refunded",
                 "PAYMENT.SALE.REVERSED": "reversed",
             }
             new_status = status_map.get(event_type)
             if new_status:
                 con.execute("UPDATE nexus_billing_signups SET status=? WHERE id=?", (new_status, signup["id"]))
-                if tenant_id and new_status in {"suspended","cancelled","expired","refunded","reversed"}:
-                    con.execute("UPDATE nexus_tenants SET active=0,subscription_status=? WHERE id=?", (new_status, tenant_id))
-                elif tenant_id and new_status in {"active","past_due"}:
-                    con.execute("UPDATE nexus_tenants SET subscription_status=? WHERE id=?", (new_status, tenant_id))
+                if tenant_id:
+                    _apply_tenant_subscription_status(con, tenant_id, new_status)
     return {"received": True}
 
 
