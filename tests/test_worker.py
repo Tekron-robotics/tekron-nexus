@@ -209,3 +209,12 @@ def test_worker_routes_procurement_research_without_model_key(tmp_path, monkeypa
     assert saved["status"] == "completed"
     assert saved["result"]["execution"]["mode"] == "procurement_research"
     assert "worker-test" in saved["result"]["output"]
+
+
+def test_worker_config_allows_procurement_only_mode_without_model_key(monkeypatch):
+    import app.worker as worker
+
+    monkeypatch.delenv("NEXUS_LLM_API_KEY", raising=False)
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    config = worker._config()
+    assert config[1] is None
