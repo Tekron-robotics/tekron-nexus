@@ -43,6 +43,13 @@ function ensureDatabase_() {
     if (sh.getLastRow() === 0) {
       sh.getRange(1,1,1,HEADERS[name].length).setValues([HEADERS[name]]);
       sh.setFrozenRows(1);
+    } else {
+      // Add newly introduced columns without overwriting any existing sheet data.
+      const current = sh.getRange(1,1,1,sh.getLastColumn()).getValues()[0].map(String);
+      const missing = HEADERS[name].filter(header => !current.includes(header));
+      if (missing.length) {
+        sh.getRange(1,current.length+1,1,missing.length).setValues([missing]);
+      }
     }
   });
   const first = ss.getSheetByName("Sheet1");
