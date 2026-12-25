@@ -181,10 +181,14 @@ def create_tenant_endpoint(data: TenantIn, request: Request):
         raise HTTPException(403, 'Only the owner can create customer workspaces.')
     try:
         tenant = create_tenant(DB_PATH, data.name)
-        init_db(tenant_db_path(DB_PATH, tenant['id']))
-        return tenant
     except ValueError as exc:
         raise HTTPException(400, str(exc))
+    try:
+        init_db(tenant_db_path(DB_PATH, tenant['id']))
+    except Exception:
+        revoke_tenant(DB_PATH, tenant['id'])
+        raise HTTPException(500, 'Customer workspace could not be initialized; no active token was issued.')
+    return tenant
 
 
 @app.get('/api/admin/tenants')
