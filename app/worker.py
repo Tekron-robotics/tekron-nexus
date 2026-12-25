@@ -12,6 +12,7 @@ from typing import Any
 import httpx
 
 from app.agents.contracts import AgentResult, TaskAgent
+from app.tenants import active_tenant_ids, init_tenant_registry, tenant_db_path
 from app.task_engine import (claim_task, complete_task, fail_task, heartbeat, init_task_db, register_task_artifact)
 
 log = logging.getLogger("nexus.worker")
@@ -195,6 +196,17 @@ async def run_once(db_path: str, worker_id: str, *, base_url: str, api_key: str 
         return True
 
 
+def worker_db_paths(owner_db_path: str) -> list[str]:
+    """Return the owner workspace and every active tenant workspace."""
+    init_tenant_registry(owner_db_path)
+    paths = [owner_db_path]
+    for tenant_id in active_tenant_ids(owner_db_path):
+        path = tenant_db_path(owner_db_path, tenant_id)
+        if Path(path).is_file():
+            paths.append(path)
+    return paths
+
+
 async def serve() -> None:
     base_url, api_key, model, db_path = _config()
     init_task_db(db_path)
@@ -202,8 +214,13 @@ async def serve() -> None:
     poll_seconds = max(2, int(os.getenv("NEXUS_WORKER_POLL_SECONDS", "10")))
     log.info("NEXUS worker started; model=%s endpoint=%s provider_key_configured=%s", model, base_url, bool(api_key))
     while True:
-        worked = await run_once(db_path, worker_id, base_url=base_url,
-                                api_key=api_key, model=model)
+        worked = False
+        for workspace_db in worker_db_paths(db_path):
+            if await run_once(
+                workspace_db, worker_id, base_url=base_url,
+                api_key=api_key, model=model
+            ):
+                worked = True
         if not worked:
             await asyncio.sleep(poll_seconds)
 
