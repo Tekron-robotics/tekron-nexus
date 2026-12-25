@@ -13,7 +13,7 @@ from typing import Any
 import httpx
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, Field
 
 from app.tenants import create_tenant, rotate_tenant_token, tenant_db_path
 
@@ -148,8 +148,36 @@ async def _ensure_paypal_catalog() -> dict[str, str]:
 
 class CheckoutIn(BaseModel):
     business_name: str = Field(min_length=2, max_length=120)
-    email: EmailStr
+    email: str = Field(min_length=5, max_length=254)
     plan: str
+
+
+
+
+@router.post("/api/admin/billing/paypal/setup")
+async def setup_paypal_billing(request: Request):
+    if not getattr(request.state, "is_owner", False):
+        raise HTTPException(403, "Only the owner can configure PayPal billing.")
+    base = os.getenv("NEXUS_PUBLIC_URL", "").rstrip("/")
+    if not base.startswith("https://"):
+        raise HTTPException(400, "Set NEXUS_PUBLIC_URL to the public HTTPS domain first.")
+    plans = await _ensure_paypal_catalog()
+    webhook_id = os.getenv("NEXUS_PAYPAL_WEBHOOK_ID") or _config("webhook_id")
+    if not webhook_id:
+        created = await _paypal_request("POST", "/v1/notifications/webhooks", {
+            "url": base + "/billing/webhook",
+            "event_types": [{"name": name} for name in [
+                "BILLING.SUBSCRIPTION.ACTIVATED", "BILLING.SUBSCRIPTION.SUSPENDED",
+                "BILLING.SUBSCRIPTION.CANCELLED", "BILLING.SUBSCRIPTION.EXPIRED",
+                "BILLING.SUBSCRIPTION.PAYMENT.FAILED", "PAYMENT.SALE.REFUNDED",
+                "PAYMENT.SALE.REVERSED"
+            ]]
+        }, str(uuid.uuid4()))
+        webhook_id = created["id"]
+        _set_config("webhook_id", webhook_id)
+    return {"provider": "paypal", "mode": os.getenv("NEXUS_PAYPAL_MODE", "sandbox"),
+            "product_created": True, "plan_ids": plans, "webhook_id": webhook_id,
+            "webhook_url": base + "/billing/webhook"}
 
 
 @router.get("/billing", response_class=HTMLResponse)
@@ -159,6 +187,8 @@ def billing_page():
 
 @router.post("/billing/checkout")
 async def checkout(data: CheckoutIn, request: Request):
+    if "@" not in data.email or "." not in data.email.rsplit("@", 1)[-1]:
+        raise HTTPException(400, "Enter a valid billing email address.")
     code = data.plan.lower().strip()
     if code not in PLAN_CATALOG:
         raise HTTPException(400, "Choose a valid subscription plan.")
