@@ -102,7 +102,7 @@ async def run_once(db_path: str, worker_id: str, *, base_url: str, api_key: str,
         output = result.get("output")
         if not isinstance(output, str) or not output.strip():
             raise RuntimeError("Worker output was empty; refusing to create an artifact.")
-        temporary_path.write_text(output.rstrip() + "\\n", encoding="utf-8")
+        temporary_path.write_text(output.rstrip() + "\n", encoding="utf-8")
         temporary_path.replace(artifact_path)
         digest = hashlib.sha256(artifact_path.read_bytes()).hexdigest()
         artifact = register_task_artifact(
