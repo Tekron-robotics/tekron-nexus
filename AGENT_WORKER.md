@@ -64,3 +64,15 @@ To read specific pages instead of searching, supply `"urls": ["https://example.o
 ### Deep research mode
 
 Choose `deep_research` when a task needs both public source gathering and a synthesized report. The browser agent reads up to five public pages, the synthesis agent analyzes only the retrieved source report, and a third agent reviews the draft against the same source record for unsupported claims, invalid citations, contradictions, and missing caveats. The artifact contains the synthesis, review, and original source record. This adds a second model call and may consume additional provider quota. Retrieved page text is treated as untrusted data. The review is a model-assisted quality check, not independent fact-checking.
+
+
+## Google Gemini provider (free-tier option)
+
+Set `GEMINI_API_KEY` from Google AI Studio. With that key and no explicit
+`NEXUS_LLM_BASE_URL` or `NEXUS_LLM_MODEL`, the worker uses Google's
+OpenAI-compatible endpoint `https://generativelanguage.googleapis.com/v1beta/openai`
+and model `gemini-3.8-flash`. The provider can be overridden with the
+existing `NEXUS_LLM_BASE_URL`, `NEXUS_LLM_MODEL`, and
+`NEXUS_LLM_API_KEY` settings. Never commit the key to Git. Gemini free-tier
+availability and request limits are controlled by Google and may vary by model
+and project; do not enable Cloud Billing for this zero-cost deployment.
