@@ -44,7 +44,17 @@ jobs:
             echo "No snapshot changes to commit."
           else
             git commit -m "Refresh automated opportunity discovery snapshot"
-            git fetch origin main
-            git rebase origin/main
-            git push
+            # Rebase and retry if a concurrent repository update moves main between
+            # fetch and push. Discovery runs are serialized, but CI/code commits
+            # may still land while this job is collecting public notices.
+            for attempt in 1 2 3 4 5; do
+              git fetch origin main
+              git rebase origin/main
+              if git push; then
+                exit 0
+              fi
+              sleep $((attempt * 2))
+            done
+            echo "Could not publish the refreshed snapshot after five push attempts."
+            exit 1
           fi
