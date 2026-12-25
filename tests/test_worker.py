@@ -219,6 +219,31 @@ def test_worker_config_allows_procurement_only_mode_without_model_key(monkeypatc
     config = worker._config()
     assert config[1] is None
 
+def test_worker_config_selects_free_ai_when_its_key_is_configured(monkeypatch):
+    import app.worker as worker
+
+    monkeypatch.delenv("NEXUS_LLM_API_KEY", raising=False)
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    monkeypatch.setenv("FREE_AI_API_KEY", "free-ai-test-key")
+    monkeypatch.delenv("NEXUS_LLM_BASE_URL", raising=False)
+    monkeypatch.delenv("NEXUS_LLM_MODEL", raising=False)
+    base_url, api_key, model, _ = worker._config()
+    assert base_url == "https://api.free.ai/v1"
+    assert api_key == "free-ai-test-key"
+    assert model == "auto-coding"
+
+
+def test_worker_explicit_provider_settings_override_free_ai_defaults(monkeypatch):
+    import app.worker as worker
+
+    monkeypatch.setenv("FREE_AI_API_KEY", "free-ai-test-key")
+    monkeypatch.setenv("NEXUS_LLM_BASE_URL", "https://provider.example/v1")
+    monkeypatch.setenv("NEXUS_LLM_MODEL", "custom-model")
+    base_url, api_key, model, _ = worker._config()
+    assert base_url == "https://provider.example/v1"
+    assert api_key == "free-ai-test-key"
+    assert model == "custom-model"
+
 
 def test_worker_routes_web_research_without_model_key(tmp_path, monkeypatch):
     import app.agents.browser as browser_agent
