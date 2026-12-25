@@ -7,6 +7,7 @@ The worker supports two task modes behind the shared `TaskAgent` contract.
 - `text`: OpenAI-compatible text generation. Requires `NEXUS_LLM_API_KEY` or `OPENROUTER_API_KEY`.
 - `procurement_research`: read-only search of the official TED Search API and SAM.gov opportunities API. TED works without a key; SAM.gov requires `SAM_API_KEY`.
 - `web_research`: read-only public-web search and page extraction using an isolated Playwright Chromium browser. It can run without a model-provider key.
+- `deep_research`: coordinates the browser researcher and a text synthesis agent. It requires a model-provider key and appends the original source report to the synthesized result.
 
 Submit tasks through the authenticated `POST /api/tasks` endpoint. Example payload for a procurement research task:
 
@@ -59,3 +60,7 @@ The API requires a strong `NEXUS_API_TOKEN` for `/api/*`, but that is single-own
 ```
 
 To read specific pages instead of searching, supply `"urls": ["https://example.org/page"]` in the payload. Only public HTTP/HTTPS pages on standard ports are allowed.
+
+### Deep research mode
+
+Choose `deep_research` when a task needs both public source gathering and a synthesized report. The browser agent reads up to five public pages, then the text agent analyzes only the retrieved source report. The original source report is appended to the artifact. Retrieved page text is treated as untrusted data. This is model-assisted synthesis, not independent fact-checking.
