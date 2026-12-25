@@ -9,7 +9,7 @@ TEKRON NEXUS is a Tekron-owned deal-intelligence and research workspace. It comb
 1. Install Docker Engine and Docker Compose on a machine with persistent storage.
 2. Copy `.env.example` to `.env`.
 3. Generate a strong owner token with `python -c "import secrets; print(secrets.token_urlsafe(48))"` and set `NEXUS_API_TOKEN`.
-4. If you want text generation or deep research, set `NEXUS_LLM_API_KEY` or `OPENROUTER_API_KEY`. Procurement and read-only browser research can run without a model-provider key.
+4. If you want text generation or deep research, optionally set `FREE_AI_API_KEY` (Free.ai; limited free daily pool), `NEXUS_LLM_API_KEY`, or `OPENROUTER_API_KEY`. With only `FREE_AI_API_KEY` set, the worker automatically uses Free.ai's OpenAI-compatible endpoint and `auto-coding`. Procurement and read-only browser research can run without a model-provider key.
 5. Run:
 
 ```bash
@@ -43,7 +43,7 @@ The optional Caddy profile obtains and renews HTTPS certificates. The repository
 - Save generated outputs as files with SHA-256 metadata. A digest verifies file integrity, not factual accuracy.
 
 ### Available agent modes
-- `text`: OpenAI-compatible text generation. Requires a configured model-provider key.
+- `text`: OpenAI-compatible text generation. Requires a configured model-provider key. Free.ai can be configured with `FREE_AI_API_KEY`; its free API tier is limited and is not an always-on compute service.
 - `procurement_research`: read-only TED and SAM.gov notice research. TED works without a key; SAM.gov requires `SAM_API_KEY`.
 - `web_research`: read-only public-web search and page extraction through Playwright Chromium. It can run without a model-provider key.
 - `deep_research`: coordinates the browser researcher with a text synthesis agent. Requires a model-provider key and preserves the original source report in the artifact.
