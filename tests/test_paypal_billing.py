@@ -21,9 +21,9 @@ def test_billing_schema_is_idempotent(tmp_path, monkeypatch):
     assert {"nexus_billing_signups", "nexus_paypal_config", "nexus_paypal_plans", "nexus_paypal_events"} <= tables
 
 
-def test_webhook_requires_registered_webhook(monkeypatch):
+def test_webhook_requires_registered_webhook(monkeypatch, tmp_path):
     import asyncio
     monkeypatch.delenv("NEXUS_PAYPAL_WEBHOOK_ID", raising=False)
-    monkeypatch.setenv("NEXUS_DB", str(monkeypatch.tmpdir) if hasattr(monkeypatch, "tmpdir") else "test-billing.db")
+    monkeypatch.setenv("NEXUS_DB", str(tmp_path / "billing.db"))
     init_billing_db()
     assert asyncio.run(_verify_webhook({}, {})) is False
