@@ -58,3 +58,7 @@ The text worker saves each generated output as a Markdown file under `NEXUS_ARTI
 ## Agent adapter contract
 
 Task execution uses the `TaskAgent` protocol in `app/agents/contracts.py`. The current production adapter is `OpenAICompatibleTextAgent`; `DeterministicMockAgent` provides an offline implementation for CI and contract tests. This makes provider adapters replaceable without changing task persistence. The mock is test-only and does not browse or perform external actions.
+
+## Read-only procurement research agent
+
+The task console now offers a `procurement_research` agent mode. It queries the official TED Search API and SAM.gov opportunities API, then writes a source-linked Markdown report as a task artifact. TED search is anonymous; SAM.gov requires the optional `SAM_API_KEY`. This mode does not need an LLM provider key. It does not submit bids, contact buyers, or change external systems, and its leads remain unverified until checked against the official notice.

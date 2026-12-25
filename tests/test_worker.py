@@ -167,3 +167,54 @@ def test_run_once_accepts_injected_mock_agent(tmp_path, monkeypatch):
     assert saved["status"] == "completed"
     assert saved["result"]["execution"]["mode"] == "deterministic_mock"
     assert saved["result"]["artifact"]["verified"] is False
+
+
+def test_worker_routes_procurement_research_without_model_key(tmp_path, monkeypatch):
+    import app.agents.procurement as procurement
+    from app.task_engine import create_task, get_task, init_task_db
+
+    async def ted(query, limit):
+        return [{
+            "title": "Robotics inspection notice",
+            "buyer": "Utility buyer",
+            "source": "TED",
+            "source_url": "https://ted.europa.eu/notice/worker-test",
+            "region": "EU",
+            "estimated_value": None,
+            "currency": "EUR",
+            "deadline": None,
+            "description": "Read-only test record",
+            "verification": "unverified",
+        }]
+
+    async def sam(query, limit):
+        raise RuntimeError("SAM_API_KEY is not configured")
+
+    monkeypatch.setattr(procurement, "search_ted", ted)
+    monkeypatch.setattr(procurement, "search_sam", sam)
+    monkeypatch.setenv("NEXUS_ARTIFACTS_DIR", str(tmp_path / "procurement-artifacts"))
+    db_path = str(tmp_path / "procurement-worker.db")
+    init_task_db(db_path)
+    task = create_task(
+        db_path, title="Research robotics notices",
+        objective="Find live robotics procurement notices",
+        payload={"agent": "procurement_research", "query": "robotics"},
+    )
+    worked = asyncio.run(run_once(
+        db_path, "procurement-worker", base_url="https://unused.invalid",
+        api_key=None, model="unused",
+    ))
+    saved = get_task(db_path, task["id"])
+    assert worked is True
+    assert saved["status"] == "completed"
+    assert saved["result"]["execution"]["mode"] == "procurement_research"
+    assert "worker-test" in saved["result"]["output"]
+
+
+def test_worker_config_allows_procurement_only_mode_without_model_key(monkeypatch):
+    import app.worker as worker
+
+    monkeypatch.delenv("NEXUS_LLM_API_KEY", raising=False)
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    config = worker._config()
+    assert config[1] is None
