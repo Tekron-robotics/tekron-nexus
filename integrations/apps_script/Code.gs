@@ -1,7 +1,8 @@
 const APP_TITLE = "TEKRON NEXUS";
 const DB_PROPERTY = "NEXUS_SPREADSHEET_ID";
 const HEADERS = {
-  Opportunities: ["id","title","buyer","source","source_url","region","category","estimated_value","currency","deadline","description","status","verification","score","created_at","updated_at"],
+  Opportunities: ["id","title","buyer","source","source_url","region","category","estimated_value","currency","deadline","deadline_status","description","status","verification","score","created_at","updated_at"],
+  ReviewQueue: ["id","title","buyer","source","source_url","region","category","estimated_value","currency","deadline","deadline_status","description","status","verification","score","created_at","updated_at"],
   Contacts: ["id","opportunity_id","name","organization","title","email","source_url","verified","notes","created_at"],
   Outreach: ["id","opportunity_id","contact_id","recipient","subject","body","status","gmail_draft_id","created_at"]
 };
@@ -84,14 +85,17 @@ function getDashboardData() {
   const opportunities = rows_("Opportunities");
   const contacts = rows_("Contacts");
   const outreach = rows_("Outreach");
+  const review = rows_("ReviewQueue");
   return {
     opportunities: opportunities.sort((a,b) => Number(b.score||0)-Number(a.score||0)),
+    review: review.sort((a,b) => Number(b.score||0)-Number(a.score||0)),
     contacts, outreach: outreach.reverse(),
     stats: {
       opportunities: opportunities.length,
       verified: opportunities.filter(x => x.verification === "verified").length,
       qualified: opportunities.filter(x => ["qualified","outreach_ready","in_discussion","proposal_sent"].includes(x.status)).length,
-      drafts: outreach.filter(x => x.status === "gmail_draft_created").length
+      drafts: outreach.filter(x => x.status === "gmail_draft_created").length,
+      needsReview: review.length
     }
   };
 }
@@ -116,7 +120,7 @@ function searchTed(query) {
   }
   const data = JSON.parse(response.getContentText());
   const records = data.results || data.notices || [];
-  const existing = new Set(rows_("Opportunities").map(x => String(x.source_url || "")));
+  const existing = new Set(rows_("Opportunities").concat(rows_("ReviewQueue")).map(x => String(x.source_url || "")));
   let added = 0, duplicates = 0, expiredFiltered = 0;
   records.forEach(r => {
     let title = r["notice-title"] || r.title || "TED procurement notice";
@@ -155,11 +159,11 @@ function searchTed(query) {
       created_at: new Date().toISOString(), updated_at: new Date().toISOString()
     };
     item.score = score_(item);
-    append_("Opportunities", item);
+    append_(deadlineStatus === "future_deadline_check_original_notice" ? "Opportunities" : "ReviewQueue", item);
     if (url) existing.add(String(url));
     added++;
   });
-  return {returned: records.length, imported: added, duplicates: duplicates, expired_filtered: expiredFiltered, source: "TED", note: "All notices remain unverified until the original notice is checked; missing deadlines require manual checking."};
+  return {returned: records.length, imported: added, duplicates: duplicates, expired_filtered: expiredFiltered, source: "TED", note: "Only notices with future deadlines enter the active pipeline; notices without readable future deadlines go to Review Queue. All notices remain unverified until the original notice is checked."};
 }
 
 
