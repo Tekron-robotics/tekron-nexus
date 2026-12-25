@@ -43,7 +43,7 @@ Both containers mount the same named persistent volume at `/data` and use `/data
 1. Install Docker Engine and the Docker Compose plugin on a cloud host or local test machine.
 2. Copy `.env.example` to `.env`.
 3. Generate a private owner token with `python -c "import secrets; print(secrets.token_urlsafe(48))"` and put it in `NEXUS_API_TOKEN`.
-4. Add an OpenAI-compatible provider key to `NEXUS_LLM_API_KEY` (or `OPENROUTER_API_KEY`). The default model is `openrouter/free`; free model availability and quotas are not guaranteed.
+4. Add a real OpenAI-compatible provider key to `NEXUS_LLM_API_KEY` or `OPENROUTER_API_KEY` (the template leaves both blank). The default model is `openrouter/free`; free model availability and quotas are not guaranteed. The worker will not start until a key is configured.
 5. Run `docker compose up -d --build`.
 6. Check `docker compose ps`, `docker compose logs --tail=100 api worker`, and `curl http://127.0.0.1:8000/health`.
 7. Open the dashboard through a private tunnel or an HTTPS reverse proxy, then enter the owner token. Do not expose port 8000 directly to the internet.
