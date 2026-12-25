@@ -24,6 +24,7 @@ def init_db():
         CREATE TABLE IF NOT EXISTS outreach(id TEXT PRIMARY KEY,opportunity_id TEXT,contact_id TEXT,channel TEXT DEFAULT 'email',subject TEXT,body TEXT,status TEXT DEFAULT 'draft',created_at TEXT NOT NULL,FOREIGN KEY(opportunity_id) REFERENCES opportunities(id),FOREIGN KEY(contact_id) REFERENCES contacts(id));
         CREATE UNIQUE INDEX IF NOT EXISTS idx_opp_url ON opportunities(source_url) WHERE source_url IS NOT NULL AND source_url <> '';
         ''')
+    init_task_db(DB_PATH)
 
 def seed_opportunity_snapshot():
     """Import the latest committed discovery snapshot into the persistent app database."""
