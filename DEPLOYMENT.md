@@ -97,3 +97,7 @@ The Compose file includes a Caddy service under the `public` profile. For a publ
 6. Verify Caddy obtained a certificate and that the dashboard/API work over HTTPS. Do not expose port 8000 directly.
 
 Caddy obtains and renews HTTPS certificates automatically. The default Compose profile remains private/local and does not start Caddy. A domain and persistent cloud host are still required; this repository does not provision either and does not activate a paid service.
+
+## Container hardening
+
+The API and worker images run as the unprivileged `nexus` user (UID 10001). Their root filesystem is read-only at runtime, `/tmp` and the browser cache are temporary filesystems, and Docker applies `no-new-privileges`. Persistent writes are limited to the shared `/data` volume. Chromium is installed into a shared read-only browser path during image build.
