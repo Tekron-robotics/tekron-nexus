@@ -15,10 +15,24 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m compileall -q app tests
       - run: pytest -q
-      - name: Validate Google Apps Script source and manifest
+      - name: Validate Google Apps Script source, HTML JavaScript, and manifest
         run: |
           node --check < integrations/apps_script/Code.gs
           python -m json.tool integrations/apps_script/appsscript.json > /dev/null
+          python - <<'PY'
+          import re
+          import subprocess
+          from pathlib import Path
+          html = Path("integrations/apps_script/Index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script>(.*?)</script>", html, flags=re.DOTALL)
+          if not scripts:
+              raise SystemExit("No inline JavaScript found in Apps Script dashboard")
+          for index, script in enumerate(scripts):
+              path = Path(f"/tmp/nexus-apps-script-{index}.js")
+              path.write_text(script, encoding="utf-8")
+              subprocess.run(["node", "--check", str(path)], check=True)
+          print(f"Validated {len(scripts)} dashboard script block(s).")
+          PY
       - name: Validate Docker Compose configuration
         run: |
           cp .env.example .env
