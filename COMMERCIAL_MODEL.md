@@ -25,7 +25,7 @@ NEXUS does not currently submit bids, contact buyers, send email, purchase goods
 | Business | $299/month | High-volume business workspace | 2,000 tasks/month |
 | Enterprise | Custom | Larger organization or private deployment | Contracted |
 
-These prices and quotas are starting hypotheses, not market-validated prices. Task quotas are not yet enforced by the application. Do not publish this table or accept payments until billing, usage metering, plan enforcement, customer identity, and support processes are implemented.
+These prices and quotas are starting hypotheses, not market-validated prices. The application now enforces monthly task quotas for the pilot and paid plans, but Stripe remains disabled until the owner configures its secret key, webhook secret, and public HTTPS URL. Do not publish this table or accept payments until a real Stripe account is configured, live webhook events are tested, and customer identity and support processes are implemented.
 
 ## Revenue model
 
@@ -33,12 +33,13 @@ These prices and quotas are starting hypotheses, not market-validated prices. Ta
 2. Later: paid task-volume add-ons when metering and overage controls exist.
 3. Later: enterprise onboarding, private deployment, and custom integrations once supported and scoped.
 
-A payment processor such as Stripe can support subscriptions, but no Stripe account, product, price, checkout, webhook, or payment method has been configured in this repository.
+Stripe Checkout, the customer billing portal, signed webhook handling, and subscription status updates are implemented behind environment configuration. No Stripe account, secret key, webhook secret, payment method, or live product has been configured.
 
 ## Launch blockers before charging customers
 
 - Customer identity beyond shared API tokens: login, account recovery, roles, and secure team access.
-- Subscription checkout, verified payment webhooks, cancellation, failed-payment handling, invoices, and refunds.
+- A real Stripe account, live/test keys, configured webhook endpoint, billing portal configuration, and end-to-end test transactions.
+- Customer identity beyond API tokens, cancellation workflows, invoice/support policies, and refund handling.
 - Enforced monthly task limits and usage reporting.
 - A persistent cloud host, real domain, HTTPS, backups, monitoring, and incident response.
 - Published terms, privacy notice, retention policy, support contact, and acceptable-use rules.
