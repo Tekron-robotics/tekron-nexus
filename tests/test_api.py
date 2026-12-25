@@ -378,3 +378,22 @@ def test_billing_routes_stay_disabled_without_stripe_configuration(client, monke
     assert checkout.status_code == 503
     webhook = client.post("/webhooks/stripe", content=b"{}", headers={"stripe-signature": "invalid"})
     assert webhook.status_code == 503
+
+
+def test_dashboard_includes_customer_billing_controls(client):
+    html = client.get("/").text
+    assert 'id="billing-panel"' in html
+    assert 'id="billing-plan"' in html
+    assert "Subscribe / upgrade" in html
+    assert "Manage billing" in html
+    assert "/api/billing/checkout" in html
+
+
+def test_stripe_webhook_rejects_invalid_signature(client, monkeypatch):
+    monkeypatch.setenv("STRIPE_WEBHOOK_SECRET", "whsec_test")
+    response = client.post(
+        "/webhooks/stripe",
+        content=b'{"type":"checkout.session.completed"}',
+        headers={"stripe-signature": "not-a-valid-signature"},
+    )
+    assert response.status_code == 400
