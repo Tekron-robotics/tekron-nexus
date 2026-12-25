@@ -43,7 +43,7 @@ Both containers mount the same named persistent volume at `/data`, use `/data/ne
 1. Install Docker Engine and the Docker Compose plugin on a cloud host or local test machine.
 2. Copy `.env.example` to `.env`.
 3. Generate a private owner token with `python -c "import secrets; print(secrets.token_urlsafe(48))"` and put it in `NEXUS_API_TOKEN`.
-4. Add a real OpenAI-compatible provider key to `NEXUS_LLM_API_KEY` or `OPENROUTER_API_KEY` (the template leaves both blank). The default model is `openrouter/free`; free model availability and quotas are not guaranteed. The worker will not start until a key is configured.
+4. Leave `NEXUS_LLM_API_KEY` and `OPENROUTER_API_KEY` blank if you want zero-model-cost operation. The worker supports `procurement_research` (TED works without a key; SAM.gov needs optional `SAM_API_KEY`) and read-only `web_research` without a model key. Add a working OpenAI-compatible provider key only for `text` and `deep_research`; the default `openrouter/free` route is not guaranteed to be available, unlimited, or permanently free.
 5. Run `docker compose up -d --build`.
 6. Check `docker compose ps`, `docker compose logs --tail=100 api worker`, and `curl http://127.0.0.1:8000/health`.
 7. Open the dashboard through a private tunnel or an HTTPS reverse proxy, then enter the owner token. Do not expose port 8000 directly to the internet.
