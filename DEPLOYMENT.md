@@ -36,7 +36,7 @@ The repository now includes `docker-compose.yml` with two services:
 - `api`: FastAPI dashboard and API.
 - `worker`: independent text-only task worker.
 
-Both containers mount the same named persistent volume at `/data` and use `/data/nexus.db`. This is required for the API to see worker task results. The API port is bound to `127.0.0.1:8000` only; do not change it to a public bind without an HTTPS reverse proxy and firewall.
+Both containers mount the same named persistent volume at `/data`, use `/data/nexus.db`, and share `/data/artifacts` for generated Markdown deliverables. This is required for the API to see worker task results and for artifact downloads to survive container restarts. The API port is bound to `127.0.0.1:8000` only; do not change it to a public bind without an HTTPS reverse proxy and firewall.
 
 ### Operator setup
 
@@ -50,3 +50,7 @@ Both containers mount the same named persistent volume at `/data` and use `/data
 8. Back up the named `nexus_data` volume and test restore before relying on it.
 
 This Compose stack is a deployment package, not proof that a cloud host has been provisioned. It does not provide customer accounts, multi-tenant isolation, billing, browser/computer-use tools, or production monitoring. A cloud host may cost money; do not provision a paid plan or enter payment details without explicit owner approval.
+
+## Task deliverables
+
+The text worker saves each generated output as a Markdown file under `NEXUS_ARTIFACTS_DIR`, records its SHA-256 digest and metadata in SQLite, and includes the artifact record in the task result. Authenticated task detail returns artifact metadata; `GET /api/tasks/{task_id}/artifacts/{artifact_id}` downloads the file. Artifacts are marked `verified: false`: the digest proves file integrity, not that the generated content is factually correct. The Docker Compose stack mounts this directory on the same persistent volume as the task database.

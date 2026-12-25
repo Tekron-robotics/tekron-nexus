@@ -303,3 +303,50 @@ def task_events(db_path: str, task_id: str) -> list[dict[str, Any]]:
         ).fetchall()
         return [{"event_type": r["event_type"], "detail": json.loads(r["detail_json"]),
                  "created_at": r["created_at"]} for r in rows]
+
+
+def register_task_artifact(db_path: str, task_id: str, *, name: str,
+                           media_type: str, uri: str, sha256: str,
+                           verified: bool = False) -> dict[str, Any]:
+    """Persist metadata for a task output; verification is explicit and defaults false."""
+    if not name.strip() or not uri.strip():
+        raise ValueError("artifact name and URI are required")
+    if len(sha256) != 64 or any(ch not in "0123456789abcdef" for ch in sha256.lower()):
+        raise ValueError("sha256 must be a 64-character hexadecimal digest")
+    artifact_id = str(uuid.uuid4())
+    created_at = now_iso()
+    with connect(db_path) as con:
+        if not con.execute("SELECT 1 FROM nexus_tasks WHERE id=?", (task_id,)).fetchone():
+            raise KeyError("task not found")
+        # A retry replaces the previous artifact record for the same task output URI.
+        con.execute("DELETE FROM nexus_task_artifacts WHERE task_id=? AND uri=?", (task_id, uri))
+        con.execute(
+            """INSERT INTO nexus_task_artifacts
+               (id,task_id,name,media_type,uri,sha256,verified,created_at)
+               VALUES(?,?,?,?,?,?,?,?)""",
+            (artifact_id, task_id, name[:255], media_type[:120], uri[:1000],
+             sha256.lower(), int(verified), created_at),
+        )
+        _event(con, task_id, "artifact_registered", {
+            "artifact_id": artifact_id, "name": name[:255],
+            "sha256": sha256.lower(), "verified": bool(verified),
+        })
+    return {
+        "id": artifact_id, "task_id": task_id, "name": name[:255],
+        "media_type": media_type[:120], "uri": uri[:1000],
+        "sha256": sha256.lower(), "verified": bool(verified),
+        "created_at": created_at,
+    }
+
+
+def task_artifacts(db_path: str, task_id: str) -> list[dict[str, Any]]:
+    with connect(db_path) as con:
+        rows = con.execute(
+            """SELECT id,task_id,name,media_type,uri,sha256,verified,created_at
+               FROM nexus_task_artifacts WHERE task_id=? ORDER BY created_at,id""",
+            (task_id,),
+        ).fetchall()
+        return [
+            {**dict(row), "verified": bool(row["verified"])}
+            for row in rows
+        ]

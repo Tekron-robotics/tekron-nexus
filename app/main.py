@@ -4,10 +4,10 @@ from pathlib import Path
 from typing import Optional
 import hmac
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from pydantic import BaseModel, Field
 from app.sources import search_ted, search_sam
-from app.task_engine import (init_task_db, create_task, get_task, list_tasks, task_events, cancel_task, approve_task)
+from app.task_engine import (init_task_db, create_task, get_task, list_tasks, task_events, cancel_task, approve_task, task_artifacts)
 
 DB_PATH = os.getenv('NEXUS_DB', 'nexus.db')
 app = FastAPI(title='TEKRON NEXUS', version='0.1.0', description='Global deal intelligence and autonomous commerce workspace')
@@ -384,7 +384,31 @@ def get_task_detail(task_id: str):
     if not task:
         raise HTTPException(404, 'Task not found')
     task['events'] = task_events(DB_PATH, task_id)
+    task['artifacts'] = task_artifacts(DB_PATH, task_id)
     return task
+
+
+@app.get('/api/tasks/{task_id}/artifacts/{artifact_id}')
+def download_task_artifact(task_id: str, artifact_id: str):
+    if not get_task(DB_PATH, task_id):
+        raise HTTPException(404, 'Task not found')
+    artifact = next(
+        (item for item in task_artifacts(DB_PATH, task_id) if item['id'] == artifact_id),
+        None,
+    )
+    if not artifact:
+        raise HTTPException(404, 'Artifact not found')
+    root = Path(os.getenv('NEXUS_ARTIFACTS_DIR', 'artifacts')).resolve()
+    filename = Path(artifact['uri']).name
+    if filename != artifact['uri']:
+        raise HTTPException(404, 'Artifact not found')
+    path = (root / filename).resolve()
+    if path.parent != root or not path.is_file():
+        raise HTTPException(404, 'Artifact file is unavailable')
+    return FileResponse(
+        path, media_type=artifact['media_type'] or 'application/octet-stream',
+        filename=artifact['name'],
+    )
 
 
 @app.post('/api/tasks/{task_id}/approve')

@@ -6,6 +6,7 @@ services:
       - .env
     environment:
       NEXUS_DB: /data/nexus.db
+      NEXUS_ARTIFACTS_DIR: /data/artifacts
       NEXUS_IMPORT_SNAPSHOT: "1"
     ports:
       # Keep the API private on the host; put an HTTPS reverse proxy in front.
@@ -27,6 +28,7 @@ services:
       - .env
     environment:
       NEXUS_DB: /data/nexus.db
+      NEXUS_ARTIFACTS_DIR: /data/artifacts
     volumes:
       - nexus_data:/data
     depends_on:
