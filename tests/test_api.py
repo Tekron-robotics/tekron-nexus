@@ -345,3 +345,51 @@ def test_owner_can_rotate_customer_token_from_api(client):
 
 
 
+
+
+
+def test_snapshot_import_keeps_deadline_review_records_and_is_idempotent(tmp_path, monkeypatch):
+    import json
+    import sqlite3
+
+    snapshot = tmp_path / "opportunities.json"
+    snapshot.write_text(json.dumps({
+        "generated_at": "2026-12-25T00:00:00Z",
+        "opportunities": [{
+            "title": "Current robotics procurement",
+            "buyer": "Example City",
+            "source": "TED",
+            "source_url": "https://ted.example/current",
+            "deadline": "2027-02-01T00:00:00Z",
+            "description": "Current notice",
+            "verification": "unverified",
+        }],
+        "needs_review": [{
+            "title": "Robotics notice needs deadline review",
+            "buyer": "Example Utility",
+            "source": "TED",
+            "source_url": "https://ted.example/review",
+            "deadline": None,
+            "description": "Check original notice for deadline",
+            "verification": "unverified",
+        }],
+    }), encoding="utf-8")
+    db_path = str(tmp_path / "snapshot-test.db")
+    main.init_db(db_path)
+    monkeypatch.setenv("NEXUS_IMPORT_SNAPSHOT", "1")
+    monkeypatch.setenv("NEXUS_SNAPSHOT", str(snapshot))
+
+    first = main.seed_opportunity_snapshot(db_path)
+    second = main.seed_opportunity_snapshot(db_path)
+
+    assert first["imported"] == 2
+    assert first["imported_review"] == 1
+    assert first["snapshot_records"] == 1
+    assert first["review_records"] == 1
+    assert second["imported"] == 0
+    with sqlite3.connect(db_path) as connection:
+        statuses = dict(connection.execute(
+            "SELECT title, status FROM opportunities"
+        ).fetchall())
+    assert statuses["Current robotics procurement"] == "discovered"
+    assert statuses["Robotics notice needs deadline review"] == "needs_review"
