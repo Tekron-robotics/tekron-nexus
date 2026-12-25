@@ -27,3 +27,25 @@ def test_webhook_requires_registered_webhook(monkeypatch, tmp_path):
     monkeypatch.setenv("NEXUS_DB", str(tmp_path / "billing.db"))
     init_billing_db()
     assert asyncio.run(_verify_webhook({}, {})) is False
+
+
+def test_active_payment_event_reactivates_suspended_workspace():
+    from app.paypal_billing import _apply_tenant_subscription_status
+
+    con = sqlite3.connect(":memory:")
+    con.execute("CREATE TABLE nexus_tenants(id TEXT PRIMARY KEY, active INTEGER, subscription_status TEXT)")
+    con.execute("INSERT INTO nexus_tenants VALUES('tenant-1',0,'suspended')")
+    _apply_tenant_subscription_status(con, "tenant-1", "active")
+    row = con.execute("SELECT active,subscription_status FROM nexus_tenants WHERE id='tenant-1'").fetchone()
+    assert row == (1, "active")
+
+
+def test_past_due_payment_does_not_reactivate_revoked_workspace():
+    from app.paypal_billing import _apply_tenant_subscription_status
+
+    con = sqlite3.connect(":memory:")
+    con.execute("CREATE TABLE nexus_tenants(id TEXT PRIMARY KEY, active INTEGER, subscription_status TEXT)")
+    con.execute("INSERT INTO nexus_tenants VALUES('tenant-1',0,'suspended')")
+    _apply_tenant_subscription_status(con, "tenant-1", "past_due")
+    row = con.execute("SELECT active,subscription_status FROM nexus_tenants WHERE id='tenant-1'").fetchone()
+    assert row == (0, "past_due")
