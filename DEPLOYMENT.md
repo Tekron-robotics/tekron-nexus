@@ -84,3 +84,16 @@ The owner can create isolated customer workspaces through the owner-token-protec
 The response includes a new random `api_token` exactly once. Give that token securely to the customer; it is not returned by the tenant-list endpoint and only its SHA-256 hash is stored in the owner registry. Customer API keys resolve to separate SQLite files under `NEXUS_TENANT_DB_DIR`. The worker scans the owner database and active tenant databases, so customer tasks run in their own workspace. The owner can list tenants, rotate a tenant token with `POST /api/admin/tenants/{tenant_id}/rotate-token`, and revoke a tenant token with `DELETE /api/admin/tenants/{tenant_id}`. Rotation invalidates the old key immediately and returns the new key once. Revocation blocks new API requests and stops the worker from claiming new tasks for that workspace; it does not delete stored customer data.
 
 This is API-key-based workspace isolation, not a finished identity system. It does not yet provide email/password login, team invitations, password recovery, customer self-service signup, subscription billing, plan enforcement, or a customer support console. Keep customer onboarding manual and do not sell public subscriptions until those pieces and production security controls are complete.
+
+## Optional public HTTPS reverse proxy
+
+The Compose file includes a Caddy service under the `public` profile. For a public deployment:
+
+1. Provision a persistent cloud host and point a domain's DNS A/AAAA records to it.
+2. Copy `.env.example` to `.env` and set `NEXUS_DOMAIN` to the real domain.
+3. Keep the owner token random and private; set any provider keys needed by the task modes you intend to offer.
+4. Allow inbound TCP 80/443 and UDP 443 at the host firewall.
+5. Run `docker compose --profile public up -d --build`.
+6. Verify Caddy obtained a certificate and that the dashboard/API work over HTTPS. Do not expose port 8000 directly.
+
+Caddy obtains and renews HTTPS certificates automatically. The default Compose profile remains private/local and does not start Caddy. A domain and persistent cloud host are still required; this repository does not provision either and does not activate a paid service.
