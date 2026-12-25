@@ -1,6 +1,5 @@
 import sqlite3
 
-import pytest
 from fastapi import HTTPException
 
 from app.paypal_billing import PLAN_CATALOG, init_billing_db, _verify_webhook
@@ -22,7 +21,7 @@ def test_billing_schema_is_idempotent(tmp_path, monkeypatch):
     assert {"nexus_billing_signups", "nexus_paypal_config", "nexus_paypal_plans", "nexus_paypal_events"} <= tables
 
 
-@pytest.mark.asyncio
-async def test_webhook_requires_registered_webhook(monkeypatch):
+def test_webhook_requires_registered_webhook(monkeypatch):
+    import asyncio
     monkeypatch.delenv("NEXUS_PAYPAL_WEBHOOK_ID", raising=False)
-    assert await _verify_webhook({}, {}) is False
+    assert asyncio.run(_verify_webhook({}, {})) is False
