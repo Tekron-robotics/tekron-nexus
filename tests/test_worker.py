@@ -84,3 +84,24 @@ def test_execute_task_rejects_empty_provider_result(monkeypatch):
     with pytest.raises(RuntimeError, match="empty text result"):
         asyncio.run(execute_task(sample_task(), base_url="https://provider.example/v1",
                                  api_key="test-key", model="test-model"))
+
+def test_run_once_claims_and_completes_approved_task(tmp_path, monkeypatch):
+    import app.worker as worker
+    from app.task_engine import create_task, get_task, init_task_db
+
+    db_path = str(tmp_path / "worker.db")
+    init_task_db(db_path)
+    task = create_task(db_path, title="Summarize supplied notes",
+                       objective="Produce a concise summary")
+    async def fake_execute(*args, **kwargs):
+        return {"output": "Summary generated.", "execution": {"mode": "test"}}
+    monkeypatch.setattr(worker, "execute_task", fake_execute)
+
+    worked = asyncio.run(worker.run_once(
+        db_path, "test-worker", base_url="https://provider.example/v1",
+        api_key="test-key", model="test-model"
+    ))
+    saved = get_task(db_path, task["id"])
+    assert worked is True
+    assert saved["status"] == "completed"
+    assert saved["result"]["output"] == "Summary generated."
