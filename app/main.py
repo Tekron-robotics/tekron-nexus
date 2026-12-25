@@ -6,6 +6,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 from app.sources import search_ted, search_sam
+from app.task_engine import (init_task_db, create_task, get_task, list_tasks, task_events, cancel_task, approve_task)
 
 DB_PATH = os.getenv('NEXUS_DB', 'nexus.db')
 app = FastAPI(title='TEKRON NEXUS', version='0.1.0', description='Global deal intelligence and autonomous commerce workspace')
@@ -317,3 +318,61 @@ async def import_sam(keyword: str = '', limit: int = 50):
         raise HTTPException(503, str(exc))
     except Exception as exc:
         raise HTTPException(502, f'SAM.gov source request failed: {type(exc).__name__}: {exc}')
+
+
+# Durable task API. The service is not production-safe for public exposure until
+# authentication/authorization is deployed; see DEPLOYMENT.md.
+class TaskIn(BaseModel):
+    title: str = Field(min_length=1, max_length=200)
+    objective: str = Field(min_length=1, max_length=10000)
+    payload: dict = Field(default_factory=dict)
+    priority: int = Field(default=50, ge=0, le=100)
+    max_attempts: int = Field(default=3, ge=1, le=10)
+    requires_approval: bool = False
+    idempotency_key: Optional[str] = Field(default=None, max_length=200)
+
+
+class ApprovalIn(BaseModel):
+    approved_by: str = Field(min_length=1, max_length=200)
+
+
+@app.post('/api/tasks')
+def submit_task(data: TaskIn):
+    try:
+        return create_task(
+            DB_PATH, title=data.title, objective=data.objective,
+            payload=data.payload, priority=data.priority,
+            max_attempts=data.max_attempts,
+            requires_approval=data.requires_approval,
+            idempotency_key=data.idempotency_key,
+        )
+    except ValueError as exc:
+        raise HTTPException(422, str(exc))
+
+
+@app.get('/api/tasks')
+def get_tasks(status: Optional[str] = None, limit: int = 100):
+    return list_tasks(DB_PATH, status=status, limit=limit)
+
+
+@app.get('/api/tasks/{task_id}')
+def get_task_detail(task_id: str):
+    task = get_task(DB_PATH, task_id)
+    if not task:
+        raise HTTPException(404, 'Task not found')
+    task['events'] = task_events(DB_PATH, task_id)
+    return task
+
+
+@app.post('/api/tasks/{task_id}/approve')
+def approve_task_endpoint(task_id: str, data: ApprovalIn):
+    if not approve_task(DB_PATH, task_id, data.approved_by):
+        raise HTTPException(409, 'Task is not awaiting approval')
+    return get_task(DB_PATH, task_id)
+
+
+@app.post('/api/tasks/{task_id}/cancel')
+def cancel_task_endpoint(task_id: str):
+    if not cancel_task(DB_PATH, task_id):
+        raise HTTPException(409, 'Task cannot be cancelled')
+    return get_task(DB_PATH, task_id)
