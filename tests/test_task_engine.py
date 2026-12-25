@@ -2,7 +2,7 @@ import pytest
 
 from app.task_engine import (
     cancel_task, claim_task, complete_task, create_task, fail_task,
-    get_task, heartbeat, init_task_db, list_tasks, task_events,
+    approve_task, get_task, heartbeat, init_task_db, list_tasks, task_events,
 )
 
 
@@ -47,7 +47,10 @@ def test_failure_requeues_only_within_retry_budget(db_path):
     task = create_task(db_path, title="Retry task", objective="Test bounded retry", max_attempts=2)
     claim_task(db_path, "worker-a")
     assert fail_task(db_path, task["id"], "worker-a", "temporary issue", retryable=True)
+    assert get_task(db_path, task["id"])["status"] == "waiting_for_approval"
+    assert approve_task(db_path, task["id"], "owner")
     assert get_task(db_path, task["id"])["status"] == "queued"
+    assert claim_task(db_path, "worker-a")["id"] == task["id"]
     claim_task(db_path, "worker-b")
     assert fail_task(db_path, task["id"], "worker-b", "second issue", retryable=True)
     assert get_task(db_path, task["id"])["status"] == "failed"
