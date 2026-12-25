@@ -71,7 +71,7 @@ function rows_(name) {
 
 function append_(name, obj) {
   const sh = ensureDatabase_().getSheetByName(name);
-  const headers = HEADERS[name];
+  const headers = sh.getRange(1,1,1,sh.getLastColumn()).getValues()[0].map(String);
   sh.appendRow(headers.map(h => obj[h] === undefined ? "" : obj[h]));
 }
 
@@ -234,9 +234,10 @@ function updateOpportunityStatus(id, status) {
   if (!allowed.includes(status)) throw new Error("Invalid pipeline status.");
   const sh = ensureDatabase_().getSheetByName("Opportunities");
   const data = sh.getDataRange().getValues();
-  const idCol = HEADERS.Opportunities.indexOf("id");
-  const statusCol = HEADERS.Opportunities.indexOf("status") + 1;
-  const updatedCol = HEADERS.Opportunities.indexOf("updated_at") + 1;
+  const headers = data[0].map(String);
+  const idCol = headers.indexOf("id");
+  const statusCol = headers.indexOf("status") + 1;
+  const updatedCol = headers.indexOf("updated_at") + 1;
   for (let i=1;i<data.length;i++) {
     if (String(data[i][idCol]) === String(id)) {
       sh.getRange(i+1,statusCol).setValue(status);
