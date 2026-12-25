@@ -51,6 +51,7 @@ The optional Caddy profile obtains and renews HTTPS certificates. The repository
 ### Customer workspaces
 - The owner can create, list, rotate, and revoke customer API tokens in the dashboard.
 - Each active customer token is isolated to its own SQLite workspace.
+- Pilot and paid plans have monthly task limits enforced by the API.
 - The worker scans the owner workspace and active customer workspaces.
 - Customer API tokens are stored as hashes and shown only when created or rotated.
 
@@ -64,6 +65,8 @@ The optional Caddy profile obtains and renews HTTPS certificates. The repository
 - `POST /api/tasks/{task_id}/approve`, `/pause`, `/resume`, `/cancel` — task controls.
 - `GET /api/tasks/{task_id}/artifacts/{artifact_id}` — download a task deliverable.
 - `POST /api/admin/tenants`, `GET /api/admin/tenants`, `POST /api/admin/tenants/{tenant_id}/rotate-token`, `DELETE /api/admin/tenants/{tenant_id}` — owner-only customer workspace administration.
+- `GET /api/billing/plans`, `GET /api/billing/status`, `POST /api/billing/checkout`, `POST /api/billing/portal` — customer subscription endpoints.
+- `POST /webhooks/stripe` — signed Stripe subscription webhook endpoint.
 
 All `/api/*` routes require a Bearer token. The owner token is configured through `NEXUS_API_TOKEN`; customer tokens are issued by the owner.
 
@@ -75,7 +78,7 @@ All `/api/*` routes require a Bearer token. The owner token is configured throug
 - Procurement records and browser sources are unverified leads. Verify eligibility, deadlines, buyer details, and values against the official source.
 - Text synthesis is model-assisted and not independently fact-checked.
 - Customer workspaces use API-key isolation, not email/password login, team roles, customer self-service signup, or password recovery.
-- Subscription billing, Stripe checkout, plan enforcement, and customer self-service are not implemented.
+- Stripe Checkout, the customer billing portal, signed webhooks, and monthly task quota enforcement are implemented but remain disabled until the owner configures Stripe secrets and `NEXUS_PUBLIC_URL`. No live payment account or payment method is configured. Customer self-service signup and email/password login are not implemented.
 - No cloud host, domain, paid service, or payment account is provisioned by this repository.
 
 ## Configuration and operations
