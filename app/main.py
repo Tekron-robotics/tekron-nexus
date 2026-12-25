@@ -61,8 +61,6 @@ async def require_private_api_token(request: Request, call_next):
         request.state.is_owner = False
         request.state.tenant_id = tenant["id"]
         request.state.plan = tenant.get("plan", "pilot")
-        request.state.subscription_status = tenant.get("subscription_status", "manual")
-        request.state.monthly_task_limit = int(tenant.get("monthly_task_limit") or 25)
     context_token = CURRENT_DB_PATH.set(db_path)
     try:
         return await call_next(request)
