@@ -11,7 +11,7 @@ from typing import Any
 
 
 STATES = {
-    "queued", "planning", "running", "waiting_for_approval",
+    "queued", "planning", "running", "waiting_for_approval", "paused",
     "verifying", "completed", "failed", "cancelled",
 }
 TERMINAL = {"completed", "failed", "cancelled"}
@@ -350,3 +350,34 @@ def task_artifacts(db_path: str, task_id: str) -> list[dict[str, Any]]:
             {**dict(row), "verified": bool(row["verified"])}
             for row in rows
         ]
+
+
+def pause_task(db_path: str, task_id: str) -> bool:
+    """Pause queued or leased work and revoke the current worker lease."""
+    now = now_iso()
+    with connect(db_path) as con:
+        row = con.execute("SELECT status FROM nexus_tasks WHERE id=?", (task_id,)).fetchone()
+        if row is None or row["status"] not in {"queued", "planning", "running", "verifying"}:
+            return False
+        cur = con.execute(
+            """UPDATE nexus_tasks SET status='paused',worker_id=NULL,lease_until=NULL,
+               updated_at=? WHERE id=? AND status=?""",
+            (now, task_id, row["status"]),
+        )
+        if cur.rowcount:
+            _event(con, task_id, "task_paused", {"previous_status": row["status"]})
+        return cur.rowcount == 1
+
+
+def resume_task(db_path: str, task_id: str) -> bool:
+    """Resume paused work by returning it to the approval-aware queue."""
+    now = now_iso()
+    with connect(db_path) as con:
+        cur = con.execute(
+            """UPDATE nexus_tasks SET status='queued',updated_at=?,error=NULL
+               WHERE id=? AND status='paused'""",
+            (now, task_id),
+        )
+        if cur.rowcount:
+            _event(con, task_id, "task_resumed")
+        return cur.rowcount == 1

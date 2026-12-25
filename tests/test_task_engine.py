@@ -2,7 +2,7 @@ import pytest
 
 from app.task_engine import (
     approve_task, cancel_task, claim_task, complete_task, create_task,
-    fail_task, get_task, heartbeat, init_task_db, list_tasks, task_events,
+    fail_task, get_task, heartbeat, init_task_db, list_tasks, task_events, connect, pause_task, resume_task,
 )
 
 
@@ -69,3 +69,40 @@ def test_approval_required_tasks_are_not_claimed_until_approved(db_path):
     assert approve_task(db_path, task["id"], "owner")
     assert get_task(db_path, task["id"])["status"] == "queued"
     assert claim_task(db_path, "worker-a")["id"] == task["id"]
+
+
+def test_expired_worker_lease_recovers_after_worker_restart(db_path):
+    task = create_task(db_path, title="Recover task", objective="Recover after a worker restart")
+    first_claim = claim_task(db_path, "worker-before-restart")
+    assert first_claim["id"] == task["id"]
+    with connect(db_path) as con:
+        con.execute(
+            "UPDATE nexus_tasks SET lease_until=? WHERE id=?",
+            ("2000-01-01T00:00:00+00:00", task["id"]),
+        )
+
+    recovered = claim_task(db_path, "worker-after-restart")
+    assert recovered["id"] == task["id"]
+    assert recovered["status"] == "running"
+    assert recovered["attempts"] == 2
+    events = task_events(db_path, task["id"])
+    assert any(event["event_type"] == "lease_expired" for event in events)
+
+
+def test_pause_revokes_worker_lease_and_resume_requeues(db_path):
+    task = create_task(db_path, title="Pause task", objective="Pause and resume safely")
+    claimed = claim_task(db_path, "worker-a")
+    assert claimed["id"] == task["id"]
+    assert pause_task(db_path, task["id"])
+    assert get_task(db_path, task["id"])["status"] == "paused"
+    assert not heartbeat(db_path, task["id"], "worker-a")
+    assert not complete_task(db_path, task["id"], "worker-a", {"output": "late"}, "evidence")
+    assert claim_task(db_path, "worker-b") is None
+
+    assert resume_task(db_path, task["id"])
+    resumed = claim_task(db_path, "worker-b")
+    assert resumed["id"] == task["id"]
+    assert resumed["status"] == "running"
+    event_types = [event["event_type"] for event in task_events(db_path, task["id"])]
+    assert "task_paused" in event_types
+    assert "task_resumed" in event_types

@@ -223,3 +223,18 @@ def test_task_artifact_is_listed_and_downloadable(client, tmp_path, monkeypatch)
     assert download.status_code == 200
     assert download.content == payload
     assert "NEXUS%20report.md" in download.headers["content-disposition"]
+
+
+def test_task_api_pause_and_resume(client):
+    task = client.post("/api/tasks", json={
+        "title": "Pause from dashboard",
+        "objective": "Verify authenticated pause and resume controls",
+    }).json()
+    task_id = task["id"]
+    paused = client.post(f"/api/tasks/{task_id}/pause")
+    assert paused.status_code == 200
+    assert paused.json()["status"] == "paused"
+    resumed = client.post(f"/api/tasks/{task_id}/resume")
+    assert resumed.status_code == 200
+    assert resumed.json()["status"] == "queued"
+    assert client.post(f"/api/tasks/{task_id}/resume").status_code == 409

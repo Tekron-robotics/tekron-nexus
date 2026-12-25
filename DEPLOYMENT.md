@@ -28,7 +28,7 @@ Do not select a paid plan, attach a payment method, or enable a billable service
 
 
 ## Task engine status (2026-12-25)
-The first task-persistence foundation is committed: task submission/list/detail, approval hold/release, cancellation, event history, worker lease/heartbeat, bounded retries, and evidence-required completion primitives. A general-purpose worker/agent runtime is not yet deployed. The task API is protected by the single-owner bearer token when configured; the approval name field is not an identity check. Do not expose these endpoints publicly to customers until per-user authentication, authorization, tenant isolation, rate limiting, and audit controls are implemented.
+The task engine supports task submission/list/detail, approval hold/release, pause/resume, cancellation, event history, worker lease/heartbeat, stale-lease recovery, bounded retries, artifact metadata, and evidence-required completion primitives. A general-purpose worker/agent runtime is not yet deployed. The task API is protected by the single-owner bearer token when configured; the approval name field is not an identity check. Do not expose these endpoints publicly to customers until per-user authentication, authorization, tenant isolation, rate limiting, and audit controls are implemented.
 
 ## Single-host API + worker deployment
 
@@ -53,4 +53,4 @@ This Compose stack is a deployment package, not proof that a cloud host has been
 
 ## Task deliverables
 
-The text worker saves each generated output as a Markdown file under `NEXUS_ARTIFACTS_DIR`, records its SHA-256 digest and metadata in SQLite, and includes the artifact record in the task result. Authenticated task detail returns artifact metadata; `GET /api/tasks/{task_id}/artifacts/{artifact_id}` downloads the file. Artifacts are marked `verified: false`: the digest proves file integrity, not that the generated content is factually correct. The Docker Compose stack mounts this directory on the same persistent volume as the task database.
+The text worker saves each generated output as a Markdown file under `NEXUS_ARTIFACTS_DIR`, records its SHA-256 digest and metadata in SQLite, and includes the artifact record in the task result. Authenticated task detail returns artifact metadata; `GET /api/tasks/{task_id}/artifacts/{artifact_id}` downloads the file. Artifacts are marked `verified: false`: the digest proves file integrity, not that the generated content is factually correct. Tasks can be paused to revoke a running worker lease and resumed back into the queue; stale leases are reclaimed by the next worker. The Docker Compose stack mounts this directory on the same persistent volume as the task database.

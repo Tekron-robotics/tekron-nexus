@@ -94,6 +94,8 @@ async def run_once(db_path: str, worker_id: str, *, base_url: str, api_key: str,
         if not heartbeat(db_path, task_id, worker_id, lease_seconds=180):
             raise RuntimeError("Task lease was lost before provider execution.")
         result = await execute_task(task, base_url=base_url, api_key=api_key, model=model)
+        if not heartbeat(db_path, task_id, worker_id, lease_seconds=180):
+            raise RuntimeError("Task lease was lost during provider execution.")
         artifact_dir = Path(os.getenv("NEXUS_ARTIFACTS_DIR", "artifacts")).resolve()
         artifact_dir.mkdir(parents=True, exist_ok=True)
         artifact_name = f"{task_id}.md"
