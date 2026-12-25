@@ -218,3 +218,63 @@ def test_worker_config_allows_procurement_only_mode_without_model_key(monkeypatc
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     config = worker._config()
     assert config[1] is None
+
+
+def test_worker_routes_web_research_without_model_key(tmp_path, monkeypatch):
+    import app.agents.browser as browser_agent
+    from app.task_engine import create_task, get_task, init_task_db
+
+    class FakeBrowserResearchAgent:
+        async def execute(self, task):
+            return {
+                "output": "# Public web research\\nSource: https://example.com",
+                "execution": {"mode": "read_only_browser_research", "pages_read": 1},
+            }
+
+    monkeypatch.setattr(browser_agent, "BrowserResearchAgent", FakeBrowserResearchAgent)
+    monkeypatch.setenv("NEXUS_ARTIFACTS_DIR", str(tmp_path / "web-artifacts"))
+    db_path = str(tmp_path / "web-worker.db")
+    init_task_db(db_path)
+    task = create_task(
+        db_path, title="Research public sources",
+        objective="Find public information about robotics",
+        payload={"agent": "web_research", "query": "robotics"},
+    )
+    worked = asyncio.run(run_once(
+        db_path, "web-worker", base_url="https://unused.invalid",
+        api_key=None, model="unused",
+    ))
+    saved = get_task(db_path, task["id"])
+    assert worked is True
+    assert saved["status"] == "completed"
+    assert saved["result"]["execution"]["mode"] == "read_only_browser_research"
+
+
+def test_worker_routes_browser_research_without_model_key(tmp_path, monkeypatch):
+    import app.agents.browser as browser_agent
+    from app.task_engine import create_task, get_task, init_task_db
+
+    class FakeBrowserResearchAgent:
+        async def execute(self, task):
+            return {
+                "output": "# Browser research\\nRead-only page excerpt.",
+                "execution": {"mode": "read_only_browser_research", "pages_read": 1},
+            }
+
+    monkeypatch.setattr(browser_agent, "BrowserResearchAgent", FakeBrowserResearchAgent)
+    monkeypatch.setenv("NEXUS_ARTIFACTS_DIR", str(tmp_path / "browser-artifacts"))
+    db_path = str(tmp_path / "browser-worker.db")
+    init_task_db(db_path)
+    task = create_task(
+        db_path, title="Read public web pages",
+        objective="Research public robotics information",
+        payload={"agent": "web_research", "query": "robotics"},
+    )
+    worked = asyncio.run(run_once(
+        db_path, "browser-worker", base_url="https://unused.invalid",
+        api_key=None, model="unused",
+    ))
+    saved = get_task(db_path, task["id"])
+    assert worked is True
+    assert saved["status"] == "completed"
+    assert saved["result"]["execution"]["mode"] == "read_only_browser_research"

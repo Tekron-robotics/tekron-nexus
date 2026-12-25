@@ -92,6 +92,35 @@ class OpenAICompatibleTextAgent:
         )
 
 
+async def _execute_with_lease(db_path: str, task_id: str, worker_id: str,
+                              executor: TaskAgent, task: dict[str, Any]) -> AgentResult:
+    """Keep the task lease alive while a long-running agent is working."""
+    try:
+        interval = min(max(int(os.getenv("NEXUS_WORKER_HEARTBEAT_SECONDS", "30")), 5), 60)
+    except ValueError:
+        interval = 30
+    pending = asyncio.create_task(executor.execute(task))
+    try:
+        while True:
+            done, _ = await asyncio.wait({pending}, timeout=interval)
+            if pending in done:
+                result = await pending
+                if not heartbeat(db_path, task_id, worker_id, lease_seconds=180):
+                    raise RuntimeError("Task lease was lost before agent completion.")
+                return result
+            if not heartbeat(db_path, task_id, worker_id, lease_seconds=180):
+                pending.cancel()
+                try:
+                    await pending
+                except BaseException:
+                    pass
+                raise RuntimeError("Task lease was lost during agent execution.")
+    except BaseException:
+        if not pending.done():
+            pending.cancel()
+        raise
+
+
 async def run_once(db_path: str, worker_id: str, *, base_url: str, api_key: str | None,
                    model: str, agent: TaskAgent | None = None) -> bool:
     task = claim_task(db_path, worker_id, lease_seconds=180)
@@ -109,20 +138,21 @@ async def run_once(db_path: str, worker_id: str, *, base_url: str, api_key: str 
             if agent_name == "procurement_research":
                 from app.agents.procurement import ProcurementResearchAgent
                 executor = ProcurementResearchAgent()
+            elif agent_name == "web_research":
+                from app.agents.browser import BrowserResearchAgent
+                executor = BrowserResearchAgent()
             elif agent_name in {"text", "general_text"}:
                 if not api_key:
                     raise RuntimeError(
                         "This text task requires NEXUS_LLM_API_KEY or OPENROUTER_API_KEY; "
-                        "procurement_research tasks can run without a model key."
+                        "procurement_research and web_research tasks can run without a model key."
                     )
                 executor = OpenAICompatibleTextAgent(
                     base_url=base_url, api_key=api_key, model=model
                 )
             else:
                 raise ValueError(f"Unknown NEXUS agent mode: {agent_name}")
-        result = await executor.execute(task)
-        if not heartbeat(db_path, task_id, worker_id, lease_seconds=180):
-            raise RuntimeError("Task lease was lost during provider execution.")
+        result = await _execute_with_lease(db_path, task_id, worker_id, executor, task)
         artifact_dir = Path(os.getenv("NEXUS_ARTIFACTS_DIR", "artifacts")).resolve()
         artifact_dir.mkdir(parents=True, exist_ok=True)
         artifact_name = f"{task_id}.md"
