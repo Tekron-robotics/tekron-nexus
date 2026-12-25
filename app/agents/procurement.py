@@ -12,7 +12,7 @@ class ProcurementResearchAgent:
     async def execute(self, task: dict[str, Any]) -> AgentResult:
         payload = task.get("input") or {}
         query = str(
-            payload.get("query") or payload.get("context") or task.get("objective") or ""
+            payload.get("query") or task.get("objective") or ""
         ).strip()
         if len(query) < 2:
             raise ValueError("Procurement research needs a search query of at least 2 characters.")
