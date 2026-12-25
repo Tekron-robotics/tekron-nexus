@@ -238,3 +238,30 @@ def test_task_api_pause_and_resume(client):
     assert resumed.status_code == 200
     assert resumed.json()["status"] == "queued"
     assert client.post(f"/api/tasks/{task_id}/resume").status_code == 409
+
+
+def test_dashboard_includes_task_console_and_controls(client):
+    html = client.get("/").text
+    assert 'id="task-form"' in html
+    assert 'id="task-rows"' in html
+    assert "loadTasks()" in html
+    assert "data-action=\"pause\"" in html
+    assert "data-action=\"resume\"" in html
+    assert "data-action=\"download\"" in html
+
+
+def test_dashboard_inline_javascript_parses_when_node_is_available():
+    import re
+    import shutil
+    import subprocess
+
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("Node.js is not installed in this test environment")
+    html = main.dashboard()
+    match = re.search(r"<script>(.*?)</script>", html, re.DOTALL)
+    assert match
+    result = subprocess.run(
+        [node, "--check"], input=match.group(1), text=True, capture_output=True
+    )
+    assert result.returncode == 0, result.stderr
