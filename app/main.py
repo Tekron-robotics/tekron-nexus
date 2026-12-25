@@ -459,7 +459,7 @@ def download_task_artifact(task_id: str, artifact_id: str):
     if not get_task(current_db_path(), task_id):
         raise HTTPException(404, 'Task not found')
     artifact = next(
-        (item for item in task_artifacts(DB_PATH, task_id) if item['id'] == artifact_id),
+        (item for item in task_artifacts(current_db_path(), task_id) if item['id'] == artifact_id),
         None,
     )
     if not artifact:
@@ -481,25 +481,25 @@ def download_task_artifact(task_id: str, artifact_id: str):
 def approve_task_endpoint(task_id: str, data: ApprovalIn):
     if not approve_task(current_db_path(), task_id, data.approved_by):
         raise HTTPException(409, 'Task is not awaiting approval')
-    return get_task(DB_PATH, task_id)
+    return get_task(current_db_path(), task_id)
 
 
 @app.post('/api/tasks/{task_id}/pause')
 def pause_task_endpoint(task_id: str):
     if not pause_task(current_db_path(), task_id):
         raise HTTPException(409, 'Task cannot be paused in its current state')
-    return get_task(DB_PATH, task_id)
+    return get_task(current_db_path(), task_id)
 
 
 @app.post('/api/tasks/{task_id}/resume')
 def resume_task_endpoint(task_id: str):
     if not resume_task(current_db_path(), task_id):
         raise HTTPException(409, 'Task is not paused')
-    return get_task(DB_PATH, task_id)
+    return get_task(current_db_path(), task_id)
 
 
 @app.post('/api/tasks/{task_id}/cancel')
 def cancel_task_endpoint(task_id: str):
     if not cancel_task(current_db_path(), task_id):
         raise HTTPException(409, 'Task cannot be cancelled')
-    return get_task(DB_PATH, task_id)
+    return get_task(current_db_path(), task_id)
