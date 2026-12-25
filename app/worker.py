@@ -15,7 +15,7 @@ from typing import Any
 
 import httpx
 
-from app.task_engine import (claim_task, complete_task, fail_task, heartbeat, init_task_db, register_task_artifact)
+from app.agents.contracts import AgentResult, TaskAgent\nfrom app.task_engine import (claim_task, complete_task, fail_task, heartbeat, init_task_db, register_task_artifact)
 
 log = logging.getLogger("nexus.worker")
 
@@ -55,7 +55,7 @@ def build_messages(task: dict[str, Any]) -> list[dict[str, str]]:
 
 
 async def execute_task(task: dict[str, Any], *, base_url: str, api_key: str,
-                       model: str, timeout: float = 90) -> dict[str, Any]:
+                       model: str, timeout: float = 90) -> AgentResult:
     headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
     body = {
         "model": model,
@@ -83,8 +83,22 @@ async def execute_task(task: dict[str, Any], *, base_url: str, api_key: str,
     }
 
 
+class OpenAICompatibleTextAgent:
+    """Concrete provider adapter implementing the shared NEXUS task-agent contract."""
+
+    def __init__(self, *, base_url: str, api_key: str, model: str):
+        self.base_url = base_url
+        self.api_key = api_key
+        self.model = model
+
+    async def execute(self, task: dict[str, Any]) -> AgentResult:
+        return await execute_task(
+            task, base_url=self.base_url, api_key=self.api_key, model=self.model
+        )
+
+
 async def run_once(db_path: str, worker_id: str, *, base_url: str, api_key: str,
-                   model: str) -> bool:
+                   model: str, agent: TaskAgent | None = None) -> bool:
     task = claim_task(db_path, worker_id, lease_seconds=180)
     if task is None:
         return False
@@ -93,7 +107,7 @@ async def run_once(db_path: str, worker_id: str, *, base_url: str, api_key: str,
         # The provider request has a 90-second timeout, shorter than this 180-second lease.
         if not heartbeat(db_path, task_id, worker_id, lease_seconds=180):
             raise RuntimeError("Task lease was lost before provider execution.")
-        result = await execute_task(task, base_url=base_url, api_key=api_key, model=model)
+        executor = agent or OpenAICompatibleTextAgent(base_url=base_url, api_key=api_key, model=model)\n        result = await executor.execute(task)
         if not heartbeat(db_path, task_id, worker_id, lease_seconds=180):
             raise RuntimeError("Task lease was lost during provider execution.")
         artifact_dir = Path(os.getenv("NEXUS_ARTIFACTS_DIR", "artifacts")).resolve()
