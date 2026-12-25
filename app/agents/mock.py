@@ -10,7 +10,7 @@ class DeterministicMockAgent:
         objective = str(task.get("objective") or "").strip()
         return {
             "output": (
-                f"# {title}\\n\\nObjective:\\n\\n{objective}\\n\\n"
+                f"# {title}\n\nObjective:\n\n{objective}\n\n"
                 "This is deterministic mock output. No websites, accounts, or external systems were accessed."
             ),
             "execution": {
