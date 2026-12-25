@@ -181,3 +181,12 @@ def test_api_accepts_configured_owner_bearer_token(client):
         headers={"Authorization": "Bearer test-owner-token-with-at-least-32-characters"},
     )
     assert response.status_code == 200
+
+
+def test_dashboard_escapes_all_user_controlled_opportunity_fields(client):
+    html = client.get("/").text
+    assert "esc(o.title)" in html
+    assert "esc(o.buyer||'—')" in html
+    assert "esc(o.currency)" in html
+    assert "esc(o.status)" in html
+    assert "esc(o.verification)" in html
