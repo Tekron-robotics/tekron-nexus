@@ -26,6 +26,8 @@ def _billing_config() -> tuple[str, str]:
             "Billing is not enabled. The owner must configure STRIPE_SECRET_KEY and NEXUS_PUBLIC_URL."
         )
     parsed = urlsplit(public_url)
+    if not parsed.hostname or parsed.username or parsed.password or parsed.query or parsed.fragment:
+        raise BillingNotConfigured("NEXUS_PUBLIC_URL must be a clean public base URL without credentials, query, or fragment.")
     if parsed.scheme != "https" and parsed.hostname not in {"localhost", "127.0.0.1"}:
         raise BillingNotConfigured("NEXUS_PUBLIC_URL must use HTTPS for public checkout.")
     return secret, public_url
