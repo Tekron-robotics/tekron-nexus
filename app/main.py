@@ -8,7 +8,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from pydantic import BaseModel, Field
 from app.sources import search_ted, search_sam
-from app.tenants import (init_tenant_registry, create_tenant, get_tenant_for_token, list_tenants, revoke_tenant, tenant_db_path)
+from app.tenants import (init_tenant_registry, create_tenant, get_tenant_for_token, list_tenants, revoke_tenant, rotate_tenant_token, tenant_db_path)
 from app.task_engine import (init_task_db, create_task, get_task, list_tasks, task_events, cancel_task, approve_task, task_artifacts, pause_task, resume_task)
 
 DB_PATH = os.getenv('NEXUS_DB', 'nexus.db')
@@ -196,6 +196,19 @@ def list_tenants_endpoint(request: Request):
     if not getattr(request.state, 'is_owner', False):
         raise HTTPException(403, 'Only the owner can list customer workspaces.')
     return list_tenants(DB_PATH)
+
+
+@app.post('/api/admin/tenants/{tenant_id}/rotate-token')
+def rotate_tenant_token_endpoint(tenant_id: str, request: Request):
+    if not getattr(request.state, 'is_owner', False):
+        raise HTTPException(403, 'Only the owner can rotate customer tokens.')
+    try:
+        token = rotate_tenant_token(DB_PATH, tenant_id)
+    except ValueError:
+        token = None
+    if not token:
+        raise HTTPException(404, 'Active tenant not found.')
+    return {'tenant_id': tenant_id, 'api_token': token}
 
 
 @app.delete('/api/admin/tenants/{tenant_id}')
