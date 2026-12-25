@@ -1,0 +1,6 @@
+# PayPal subscription billing (no monthly gateway subscription; transaction fees apply)
+NEXUS_PAYPAL_MODE=sandbox
+NEXUS_PAYPAL_CLIENT_ID=
+NEXUS_PAYPAL_CLIENT_SECRET=
+NEXUS_PAYPAL_WEBHOOK_ID=
+NEXUS_PUBLIC_URL=
