@@ -34,6 +34,7 @@ Use `GET /api/tasks/{task_id}` to read status, events, and artifact metadata. Ge
 - `SAM_API_KEY` — optional; enables the SAM.gov source.
 - Browser research uses the bundled Chromium install in Docker; it accepts only public HTTP/HTTPS destinations, GET/HEAD requests, and standard ports. JavaScript is disabled, and local/private network addresses are blocked.
 - `NEXUS_WORKER_POLL_SECONDS=10` (default).
+- `NEXUS_WORKER_HEARTBEAT_SECONDS=30` (default; lease renewals are bounded to 5–60 seconds).
 
 Start with `python -m app.worker` in a separate process/container from the API. The repository's Docker Compose stack starts both services with the same persistent volume.
 
