@@ -18,8 +18,30 @@ def init_tenant_registry(owner_db_path: str) -> None:
                 name TEXT NOT NULL,
                 token_hash TEXT NOT NULL UNIQUE,
                 created_at TEXT NOT NULL,
-                active INTEGER NOT NULL DEFAULT 1
+                active INTEGER NOT NULL DEFAULT 1,
+                plan TEXT NOT NULL DEFAULT 'pilot',
+                subscription_status TEXT NOT NULL DEFAULT 'manual',
+                monthly_task_limit INTEGER NOT NULL DEFAULT 25,
+                stripe_customer_id TEXT,
+                stripe_subscription_id TEXT,
+                billing_period_end TEXT
             )"""
+        )
+        columns = {row[1] for row in con.execute("PRAGMA table_info(nexus_tenants)")}
+        migrations = {
+            "plan": "TEXT NOT NULL DEFAULT 'pilot'",
+            "subscription_status": "TEXT NOT NULL DEFAULT 'manual'",
+            "monthly_task_limit": "INTEGER NOT NULL DEFAULT 25",
+            "stripe_customer_id": "TEXT",
+            "stripe_subscription_id": "TEXT",
+            "billing_period_end": "TEXT",
+        }
+        for column, definition in migrations.items():
+            if column not in columns:
+                con.execute(f"ALTER TABLE nexus_tenants ADD COLUMN {column} {definition}")
+        con.execute(
+            "CREATE INDEX IF NOT EXISTS idx_nexus_tenants_stripe_subscription "
+            "ON nexus_tenants(stripe_subscription_id)"
         )
 
 
@@ -43,7 +65,9 @@ def create_tenant(owner_db_path: str, name: str) -> dict[str, Any]:
     created_at = datetime.now(timezone.utc).isoformat()
     with sqlite3.connect(owner_db_path) as con:
         con.execute(
-            "INSERT INTO nexus_tenants(id,name,token_hash,created_at,active) VALUES(?,?,?,?,1)",
+            """INSERT INTO nexus_tenants
+               (id,name,token_hash,created_at,active,plan,subscription_status,monthly_task_limit)
+               VALUES(?,?,?,?,1,'pilot','manual',25)""",
             (tenant_id, clean_name, token_hash, created_at),
         )
     return {
@@ -61,7 +85,7 @@ def get_tenant_for_token(owner_db_path: str, token: str) -> dict[str, Any] | Non
     with sqlite3.connect(owner_db_path) as con:
         con.row_factory = sqlite3.Row
         row = con.execute(
-            "SELECT id,name,created_at,active FROM nexus_tenants WHERE token_hash=? AND active=1",
+            "SELECT id,name,created_at,active,plan,subscription_status,monthly_task_limit,stripe_customer_id,stripe_subscription_id,billing_period_end FROM nexus_tenants WHERE token_hash=? AND active=1",
             (token_hash,),
         ).fetchone()
     return dict(row) if row else None
@@ -72,7 +96,7 @@ def list_tenants(owner_db_path: str) -> list[dict[str, Any]]:
     with sqlite3.connect(owner_db_path) as con:
         con.row_factory = sqlite3.Row
         rows = con.execute(
-            "SELECT id,name,created_at,active FROM nexus_tenants ORDER BY created_at DESC"
+            "SELECT id,name,created_at,active,plan,subscription_status,monthly_task_limit,billing_period_end FROM nexus_tenants ORDER BY created_at DESC"
         ).fetchall()
     return [{**dict(row), "active": bool(row["active"])} for row in rows]
 
@@ -108,3 +132,52 @@ def rotate_tenant_token(owner_db_path: str, tenant_id: str) -> str | None:
             (token_hash, safe_id),
         )
     return new_token if cur.rowcount == 1 else None
+
+
+def get_tenant_by_id(owner_db_path: str, tenant_id: str) -> dict[str, Any] | None:
+    init_tenant_registry(owner_db_path)
+    with sqlite3.connect(owner_db_path) as con:
+        con.row_factory = sqlite3.Row
+        row = con.execute(
+            """SELECT id,name,created_at,active,plan,subscription_status,
+                      monthly_task_limit,stripe_customer_id,stripe_subscription_id,
+                      billing_period_end
+               FROM nexus_tenants WHERE id=?""",
+            (str(uuid.UUID(tenant_id)),),
+        ).fetchone()
+    return {**dict(row), "active": bool(row["active"])} if row else None
+
+
+def get_tenant_by_subscription(owner_db_path: str, subscription_id: str) -> dict[str, Any] | None:
+    init_tenant_registry(owner_db_path)
+    with sqlite3.connect(owner_db_path) as con:
+        con.row_factory = sqlite3.Row
+        row = con.execute(
+            """SELECT id,name,plan,subscription_status,stripe_customer_id,
+                      stripe_subscription_id,monthly_task_limit
+               FROM nexus_tenants WHERE stripe_subscription_id=?""",
+            (subscription_id,),
+        ).fetchone()
+    return dict(row) if row else None
+
+
+def update_tenant_billing(
+    owner_db_path: str, tenant_id: str, *, plan: str,
+    subscription_status: str, monthly_task_limit: int,
+    stripe_customer_id: str | None = None,
+    stripe_subscription_id: str | None = None,
+    billing_period_end: str | None = None,
+) -> bool:
+    init_tenant_registry(owner_db_path)
+    with sqlite3.connect(owner_db_path) as con:
+        cur = con.execute(
+            """UPDATE nexus_tenants
+               SET plan=?,subscription_status=?,monthly_task_limit=?,
+                   stripe_customer_id=COALESCE(?,stripe_customer_id),
+                   stripe_subscription_id=COALESCE(?,stripe_subscription_id),
+                   billing_period_end=?
+               WHERE id=? AND active=1""",
+            (plan, subscription_status, monthly_task_limit, stripe_customer_id,
+             stripe_subscription_id, billing_period_end, str(uuid.UUID(tenant_id))),
+        )
+    return cur.rowcount == 1

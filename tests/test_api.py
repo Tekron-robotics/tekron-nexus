@@ -340,3 +340,60 @@ def test_owner_can_rotate_customer_token_from_api(client):
     assert client.post(
         f"/api/admin/tenants/{tenant['id']}/rotate-token", headers=new_headers
     ).status_code == 403
+
+
+def test_tenant_monthly_task_limit_and_billing_status(client):
+    from app.tenants import update_tenant_billing
+
+    tenant = client.post("/api/admin/tenants", json={"name": "Quota Customer"}).json()
+    update_tenant_billing(
+        main.DB_PATH, tenant["id"], plan="starter",
+        subscription_status="active", monthly_task_limit=1,
+    )
+    headers = {"Authorization": "Bearer " + tenant["api_token"]}
+    first = client.post("/api/tasks", headers=headers, json={
+        "title": "First task", "objective": "Use the only monthly task",
+    })
+    second = client.post("/api/tasks", headers=headers, json={
+        "title": "Second task", "objective": "Exceed the monthly limit",
+    })
+    assert first.status_code == 200
+    assert second.status_code == 429
+    status = client.get("/api/billing/status", headers=headers)
+    assert status.status_code == 200
+    assert status.json()["plan"] == "starter"
+    assert status.json()["tasks_used_this_month"] == 1
+    assert status.json()["monthly_task_limit"] == 1
+
+
+def test_billing_routes_stay_disabled_without_stripe_configuration(client, monkeypatch):
+    tenant = client.post("/api/admin/tenants", json={"name": "Billing Disabled"}).json()
+    headers = {"Authorization": "Bearer " + tenant["api_token"]}
+    monkeypatch.delenv("STRIPE_SECRET_KEY", raising=False)
+    monkeypatch.delenv("NEXUS_PUBLIC_URL", raising=False)
+    monkeypatch.delenv("STRIPE_WEBHOOK_SECRET", raising=False)
+    plans = client.get("/api/billing/plans", headers=headers)
+    assert plans.status_code == 200
+    checkout = client.post("/api/billing/checkout", headers=headers, json={"plan": "starter"})
+    assert checkout.status_code == 503
+    webhook = client.post("/webhooks/stripe", content=b"{}", headers={"stripe-signature": "invalid"})
+    assert webhook.status_code == 503
+
+
+def test_dashboard_includes_customer_billing_controls(client):
+    html = client.get("/").text
+    assert 'id="billing-panel"' in html
+    assert 'id="billing-plan"' in html
+    assert "Subscribe / upgrade" in html
+    assert "Manage billing" in html
+    assert "/api/billing/checkout" in html
+
+
+def test_stripe_webhook_rejects_invalid_signature(client, monkeypatch):
+    monkeypatch.setenv("STRIPE_WEBHOOK_SECRET", "whsec_test")
+    response = client.post(
+        "/webhooks/stripe",
+        content=b'{"type":"checkout.session.completed"}',
+        headers={"stripe-signature": "not-a-valid-signature"},
+    )
+    assert response.status_code == 400
