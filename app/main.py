@@ -11,9 +11,12 @@ from app.sources import search_ted, search_sam
 from app.tenants import (init_tenant_registry, create_tenant, get_tenant_for_token, get_tenant_by_id, list_tenants, revoke_tenant, rotate_tenant_token, tenant_db_path)
 from app.task_engine import (init_task_db, create_task, get_task, list_tasks, task_events, cancel_task, approve_task, task_artifacts, pause_task, resume_task, count_tasks_since)
 
+from app.paypal_billing import router as paypal_billing_router, init_billing_db, set_workspace_initializer
+
 DB_PATH = os.getenv('NEXUS_DB', 'nexus.db')
 CURRENT_DB_PATH = ContextVar("nexus_current_db_path", default=None)
 app = FastAPI(title='TEKRON NEXUS', version='0.1.0', description='Global deal intelligence and autonomous commerce workspace')
+app.include_router(paypal_billing_router)
 
 
 def current_db_path():
@@ -61,6 +64,8 @@ async def require_private_api_token(request: Request, call_next):
         request.state.is_owner = False
         request.state.tenant_id = tenant["id"]
         request.state.plan = tenant.get("plan", "pilot")
+        request.state.subscription_status = tenant.get("subscription_status", "manual")
+        request.state.monthly_task_limit = tenant.get("monthly_task_limit", 25)
     context_token = CURRENT_DB_PATH.set(db_path)
     try:
         return await call_next(request)
@@ -122,6 +127,8 @@ def seed_opportunity_snapshot(db_path=None):
 @app.on_event('startup')
 def startup():
     init_tenant_registry(DB_PATH)
+    init_billing_db()
+    set_workspace_initializer(init_db)
     init_db(DB_PATH)
     seed_opportunity_snapshot(DB_PATH)
 
@@ -451,6 +458,15 @@ class ApprovalIn(BaseModel):
 
 @app.post('/api/tasks')
 def submit_task(data: TaskIn, request: Request):
+    if not getattr(request.state, 'is_owner', False) and getattr(request.state, 'plan', 'pilot') != 'pilot':
+        if getattr(request.state, 'subscription_status', '') != 'active':
+            raise HTTPException(402, 'Subscription is not active. Update billing to submit tasks.')
+        now = datetime.now(timezone.utc)
+        period_start = now.replace(day=1, hour=0, minute=0, second=0, microsecond=0).isoformat()
+        used = count_tasks_since(current_db_path(), period_start)
+        limit = int(getattr(request.state, 'monthly_task_limit', 0))
+        if used >= limit:
+            raise HTTPException(429, f'Monthly task limit reached ({limit}). Upgrade your plan to continue.')
     try:
         return create_task(
             current_db_path(), title=data.title, objective=data.objective,
