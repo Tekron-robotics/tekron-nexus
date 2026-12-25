@@ -1,6 +1,6 @@
 {
   "product": "TEKRON NEXUS",
-  "generated_at": "2026-12-25T17:18:00.080402+00:00",
+  "generated_at": "2026-12-25T17:18:45.825538+00:00",
   "queries": [
     "robotics",
     "automation",
@@ -45,11 +45,56 @@
       "records": 28
     }
   },
-  "count": 163,
+  "count": 3,
+  "needs_review_count": 160,
   "expired_deadlines_filtered": 131,
   "missing_deadline_records": 174,
-  "verification_policy": "All imported opportunities remain unverified until checked against the original notice; missing deadlines require manual eligibility checks.",
+  "verification_policy": "Only notices with a future stated deadline appear as current opportunities. Notices with missing or unreadable deadlines are held in needs_review; all notices remain unverified until checked against the original notice.",
   "opportunities": [
+    {
+      "title": "Ireland – Tree-maintenance services – DCC Multi-Party Framework Agreement for the Provision of Tree Care Services",
+      "buyer": "Dublin City Council",
+      "source": "TED",
+      "source_url": "https://ted.europa.eu/en/notice/-/detail/797540-2026",
+      "region": "IRL",
+      "category": "Public procurement",
+      "estimated_value": 10000000.0,
+      "currency": "EUR",
+      "deadline": "2027-02-22T20:00:00Z",
+      "description": "TED publication reference: 797540-2026",
+      "verification": "unverified",
+      "deadline_status": "future_deadline_check_original_notice"
+    },
+    {
+      "title": "Ireland – Structural engineering consultancy services – M161 - MetroLink – Structural and Settlement Monitoring Services",
+      "buyer": "Transport Infrastructure Ireland (TII)",
+      "source": "TED",
+      "source_url": "https://ted.europa.eu/en/notice/-/detail/843747-2026",
+      "region": "IRL",
+      "category": "Public procurement",
+      "estimated_value": 47500000.0,
+      "currency": "EUR",
+      "deadline": "2027-01-15T17:00:00Z",
+      "description": "TED publication reference: 843747-2026",
+      "verification": "unverified",
+      "deadline_status": "future_deadline_check_original_notice"
+    },
+    {
+      "title": "Ireland – Structural engineering consultancy services – M161 - MetroLink – Structural and Settlement Monitoring Services",
+      "buyer": "Transport Infrastructure Ireland (TII)",
+      "source": "TED",
+      "source_url": "https://ted.europa.eu/en/notice/-/detail/896072-2026",
+      "region": "IRL",
+      "category": "Public procurement",
+      "estimated_value": 47500000.0,
+      "currency": "EUR",
+      "deadline": "2027-01-22T17:00:00Z",
+      "description": "TED publication reference: 896072-2026",
+      "verification": "unverified",
+      "deadline_status": "future_deadline_check_original_notice"
+    }
+  ],
+  "needs_review": [
     {
       "title": "Ireland – Training services – Modification Notice for the Provision of Contracted Training Services to LMETB - Robotic Welding",
       "buyer": "Louth and Meath Education and Training Board 1384",
@@ -2221,34 +2266,6 @@
       "deadline_status": "not_provided_check_original_notice"
     },
     {
-      "title": "Ireland – Tree-maintenance services – DCC Multi-Party Framework Agreement for the Provision of Tree Care Services",
-      "buyer": "Dublin City Council",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/797540-2026",
-      "region": "IRL",
-      "category": "Public procurement",
-      "estimated_value": 10000000.0,
-      "currency": "EUR",
-      "deadline": "2027-02-22T20:00:00Z",
-      "description": "TED publication reference: 797540-2026",
-      "verification": "unverified",
-      "deadline_status": "future_deadline_check_original_notice"
-    },
-    {
-      "title": "Ireland – Structural engineering consultancy services – M161 - MetroLink – Structural and Settlement Monitoring Services",
-      "buyer": "Transport Infrastructure Ireland (TII)",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/843747-2026",
-      "region": "IRL",
-      "category": "Public procurement",
-      "estimated_value": 47500000.0,
-      "currency": "EUR",
-      "deadline": "2027-01-15T17:00:00Z",
-      "description": "TED publication reference: 843747-2026",
-      "verification": "unverified",
-      "deadline_status": "future_deadline_check_original_notice"
-    },
-    {
       "title": "Ireland – Driving-test services – Service Provider for the Driver Theory Testing (\"DTT\") Service",
       "buyer": "Road Safety Authority (RSA)",
       "source": "TED",
@@ -2303,20 +2320,6 @@
       "description": "TED publication reference: 885094-2026",
       "verification": "unverified",
       "deadline_status": "not_provided_check_original_notice"
-    },
-    {
-      "title": "Ireland – Structural engineering consultancy services – M161 - MetroLink – Structural and Settlement Monitoring Services",
-      "buyer": "Transport Infrastructure Ireland (TII)",
-      "source": "TED",
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/896072-2026",
-      "region": "IRL",
-      "category": "Public procurement",
-      "estimated_value": 47500000.0,
-      "currency": "EUR",
-      "deadline": "2027-01-22T17:00:00Z",
-      "description": "TED publication reference: 896072-2026",
-      "verification": "unverified",
-      "deadline_status": "future_deadline_check_original_notice"
     },
     {
       "title": "Ireland – Telecommunications services – Operator of the National Emergency Call Answering Service",
