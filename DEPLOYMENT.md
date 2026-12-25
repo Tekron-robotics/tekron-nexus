@@ -101,3 +101,17 @@ Caddy obtains and renews HTTPS certificates automatically. The default Compose p
 ## Container hardening
 
 The API and worker images run as the unprivileged `nexus` user (UID 10001). Their root filesystem is read-only at runtime, `/tmp` and the browser cache are temporary filesystems, and Docker applies `no-new-privileges`. Persistent writes are limited to the shared `/data` volume. Chromium is installed into a shared read-only browser path during image build.
+
+## Optional Stripe subscriptions
+
+Stripe checkout and webhook code is present but **disabled until the owner configures the required secrets**. No Stripe account or payment method has been created by this repository.
+
+1. Create and verify Tekron's Stripe account directly with Stripe.
+2. In `.env`, set `STRIPE_SECRET_KEY` (start with a test-mode key) and `NEXUS_PUBLIC_URL` to the public HTTPS dashboard URL.
+3. Add a Stripe webhook endpoint at `https://YOUR_DOMAIN/webhooks/stripe` and subscribe to `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.paid`, and `invoice.payment_failed`.
+4. Put the webhook signing secret in `STRIPE_WEBHOOK_SECRET`.
+5. Test checkout, successful payment, failed payment, cancellation, and billing-portal access in Stripe test mode before enabling live keys.
+
+The current draft monthly plans are Starter $29 (100 tasks), Pro $99 (500 tasks), and Business $299 (2,000 tasks). New owner-created workspaces start on a manual Pilot allowance of 25 tasks per month. The API enforces the monthly task limit and blocks task submission while a paid subscription is pending, past due, unpaid, or canceled. Other read-only workspace access remains available so the customer can reach billing controls.
+
+Stripe Checkout uses recurring monthly USD price data created from the plan catalog. The Stripe customer portal must be enabled in the Stripe Dashboard for customers to manage or cancel subscriptions. Billing keys are never stored in Git. Do not enable live keys until the owner has tested the webhook and refund/support process.
