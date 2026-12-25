@@ -381,3 +381,71 @@ def test_worker_scans_owner_and_active_tenant_databases(tmp_path, monkeypatch):
     assert owner_db in paths
     assert active_path in paths
     assert inactive_path not in paths
+
+
+
+def test_worker_config_selects_gemini_free_api_when_key_is_configured(monkeypatch):
+    import app.worker as worker
+
+    monkeypatch.setenv("GEMINI_API_KEY", "gemini-test-key")
+    monkeypatch.delenv("NEXUS_LLM_API_KEY", raising=False)
+    monkeypatch.delenv("FREE_AI_API_KEY", raising=False)
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    monkeypatch.delenv("NEXUS_LLM_BASE_URL", raising=False)
+    monkeypatch.delenv("NEXUS_LLM_MODEL", raising=False)
+
+    base_url, api_key, model, _ = worker._config()
+    assert base_url == "https://generativelanguage.googleapis.com/v1beta/openai"
+    assert api_key == "gemini-test-key"
+    assert model == "gemini-3.8-flash"
+
+
+def test_worker_explicit_settings_override_gemini_defaults(monkeypatch):
+    import app.worker as worker
+
+    monkeypatch.setenv("GEMINI_API_KEY", "gemini-test-key")
+    monkeypatch.setenv("NEXUS_LLM_BASE_URL", "https://custom.example/v1")
+    monkeypatch.setenv("NEXUS_LLM_MODEL", "custom-model")
+    base_url, api_key, model, _ = worker._config()
+    assert base_url == "https://custom.example/v1"
+    assert api_key == "gemini-test-key"
+    assert model == "custom-model"
+
+
+def test_execute_task_gemini_uses_openai_compatible_endpoint(monkeypatch):
+    import app.worker as worker
+
+    class FakeResponse:
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {"id": "gemini-test-response", "choices": [
+                {"message": {"content": "NEXUS_GEMINI_OK"}}
+            ]}
+
+    class FakeClient:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args):
+            pass
+
+        async def post(self, url, headers, json):
+            assert url == "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+            assert headers["Authorization"] == "Bearer gemini-test-key"
+            assert json["model"] == "gemini-3.8-flash"
+            return FakeResponse()
+
+    monkeypatch.setattr(worker.httpx, "AsyncClient", FakeClient)
+    result = asyncio.run(worker.execute_task(
+        sample_task(),
+        base_url="https://generativelanguage.googleapis.com/v1beta/openai",
+        api_key="gemini-test-key",
+        model="gemini-3.8-flash",
+    ))
+    assert result["output"] == "NEXUS_GEMINI_OK"
+    assert result["execution"]["provider_response_id"] == "gemini-test-response"
