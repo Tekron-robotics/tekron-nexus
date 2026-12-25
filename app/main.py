@@ -53,6 +53,11 @@ async def require_private_api_token(request: Request, call_next):
                 headers={"WWW-Authenticate": "Bearer"},
             )
         db_path = tenant_db_path(DB_PATH, tenant["id"])
+        if not Path(db_path).is_file():
+            return JSONResponse(
+                status_code=503,
+                content={"detail": "Customer workspace database is unavailable; contact the owner."},
+            )
         request.state.is_owner = False
         request.state.tenant_id = tenant["id"]
     context_token = CURRENT_DB_PATH.set(db_path)
