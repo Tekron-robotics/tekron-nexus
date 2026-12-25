@@ -35,6 +35,8 @@ def init_tenant_registry(owner_db_path: str) -> None:
             "stripe_customer_id": "TEXT",
             "stripe_subscription_id": "TEXT",
             "billing_period_end": "TEXT",
+            "paypal_subscription_id": "TEXT",
+            "payment_provider": "TEXT",
         }
         for column, definition in migrations.items():
             if column not in columns:
@@ -85,7 +87,7 @@ def get_tenant_for_token(owner_db_path: str, token: str) -> dict[str, Any] | Non
     with sqlite3.connect(owner_db_path) as con:
         con.row_factory = sqlite3.Row
         row = con.execute(
-            "SELECT id,name,created_at,active,plan,subscription_status,monthly_task_limit,stripe_customer_id,stripe_subscription_id,billing_period_end FROM nexus_tenants WHERE token_hash=? AND active=1",
+            "SELECT id,name,created_at,active,plan,subscription_status,monthly_task_limit,stripe_customer_id,stripe_subscription_id,billing_period_end,paypal_subscription_id,payment_provider FROM nexus_tenants WHERE token_hash=? AND active=1",
             (token_hash,),
         ).fetchone()
     return dict(row) if row else None
