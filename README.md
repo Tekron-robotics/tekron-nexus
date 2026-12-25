@@ -1,91 +1,89 @@
 # TEKRON NEXUS
 
-**Find the Opportunity. Make the Connection. Close the Deal.**
+**Find the Opportunity. Research the Market. Prepare the Next Move.**
 
-Private Tekron global deal-intelligence workspace. This first MVP provides a persistent SQLite pipeline, opportunity scoring, contact records, outreach drafts, and a browser dashboard.
+TEKRON NEXUS is a Tekron-owned deal-intelligence and research workspace. It combines a persistent opportunity pipeline, a durable task queue, specialized research agents, downloadable task deliverables, and owner-managed customer workspaces.
 
-## Run locally
+## Run the private stack
+
+1. Install Docker Engine and Docker Compose on a machine with persistent storage.
+2. Copy `.env.example` to `.env`.
+3. Generate a strong owner token with `python -c "import secrets; print(secrets.token_urlsafe(48))"` and set `NEXUS_API_TOKEN`.
+4. If you want text generation or deep research, set `NEXUS_LLM_API_KEY` or `OPENROUTER_API_KEY`. Procurement and read-only browser research can run without a model-provider key.
+5. Run:
 
 ```bash
-python -m venv .venv
-# Windows: .venv\\Scripts\\activate
-# macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn app.main:app --reload
+docker compose up -d --build
 ```
 
-Open http://127.0.0.1:8000. API docs: http://127.0.0.1:8000/docs. Health: /health.
+6. Open `http://127.0.0.1:8000` and enter the owner token in the dashboard.
+
+The API and worker share a persistent Docker volume containing the SQLite database, tenant databases, and task artifacts. The Docker image installs Chromium for the browser research agent.
+
+For public HTTPS deployment, set `NEXUS_DOMAIN`, point DNS to a persistent cloud host, open ports 80/443, and run:
+
+```bash
+docker compose --profile public up -d --build
+```
+
+The optional Caddy profile obtains and renews HTTPS certificates. The repository does not provision a cloud host or domain.
 
 ## Current capabilities
 
-- Create, search, score, and track opportunities.
-- Search TED and SAM.gov together from the dashboard or `POST /api/discovery/search?query=...`; a failed source does not block results from the other source.
-- Track buyer/contact details against an opportunity.
-- Prepare email outreach drafts; this version does not send them.
-- Persist data in SQLite (set NEXUS_DB to change the database path).
-- Distinguish `verified` from `unverified` source records.
+### Opportunity and procurement pipeline
+- Create, score, search, and track opportunities, buyers, contacts, and outreach drafts.
+- Search the official TED Search API and SAM.gov opportunities API.
+- Import available source records with provenance and duplicate protection.
+- Keep source records marked unverified until a human checks the original notice.
 
-## Safety and data integrity
+### Agent task console
+- Submit tasks, optionally hold them for owner approval, and view their status.
+- Pause, resume, cancel, and download completed Markdown deliverables.
+- Persist task events, worker leases, retries, heartbeats, and stale-lease recovery.
+- Save generated outputs as files with SHA-256 metadata. A digest verifies file integrity, not factual accuracy.
 
-An opportunity is not a buyer commitment; an estimated procurement value is not Tekron revenue. Do not mark a source verified until the original source and material details have been checked. Contact data should be collected from lawful public/business sources. Outreach remains draft-only until sender identity, consent/compliance rules, and rate limits are configured. No contracts, signatures, purchases, or transfers are performed by this MVP.
+### Available agent modes
+- `text`: OpenAI-compatible text generation. Requires a configured model-provider key.
+- `procurement_research`: read-only TED and SAM.gov notice research. TED works without a key; SAM.gov requires `SAM_API_KEY`.
+- `web_research`: read-only public-web search and page extraction through Playwright Chromium. It can run without a model-provider key.
+- `deep_research`: coordinates the browser researcher with a text synthesis agent. Requires a model-provider key and preserves the original source report in the artifact.
 
-## Roadmap
+### Customer workspaces
+- The owner can create, list, rotate, and revoke customer API tokens in the dashboard.
+- Each active customer token is isolated to its own SQLite workspace.
+- The worker scans the owner workspace and active customer workspaces.
+- Customer API tokens are stored as hashes and shown only when created or rotated.
 
-1. Add public procurement-source connectors (TED and SAM.gov) with provenance and deduplication.
-2. Add background ingestion jobs and persistent scheduling.
-3. Add organization/contact research with source citations.
-4. Add configurable email-provider integration and approval gates.
-5. Add cloud deployment with managed PostgreSQL and worker processes.
+## API overview
 
-No paid API key is required for the current MVP. Live procurement connectors and cloud hosting are not yet configured.
+- `GET /health` — health check.
+- `GET /api/sources` — source connector readiness.
+- `POST /api/discovery/search?query=...` — search TED and SAM.gov.
+- `POST /api/tasks` — create a task.
+- `GET /api/tasks` and `GET /api/tasks/{task_id}` — inspect tasks and event history.
+- `POST /api/tasks/{task_id}/approve`, `/pause`, `/resume`, `/cancel` — task controls.
+- `GET /api/tasks/{task_id}/artifacts/{artifact_id}` — download a task deliverable.
+- `POST /api/admin/tenants`, `GET /api/admin/tenants`, `POST /api/admin/tenants/{tenant_id}/rotate-token`, `DELETE /api/admin/tenants/{tenant_id}` — owner-only customer workspace administration.
 
+All `/api/*` routes require a Bearer token. The owner token is configured through `NEXUS_API_TOKEN`; customer tokens are issued by the owner.
 
-## Live procurement source connectors
+## Security and accuracy limits
 
-The API now includes two source adapters and a combined discovery endpoint:
+- Browser research is read-only: JavaScript and downloads are disabled, only GET/HEAD requests are allowed, and private/internal network destinations are blocked as defense-in-depth.
+- NEXUS does not currently log into websites, click controls, submit forms, send email, make purchases, sign contracts, or change external accounts.
+- Email outreach is draft-only.
+- Procurement records and browser sources are unverified leads. Verify eligibility, deadlines, buyer details, and values against the official source.
+- Text synthesis is model-assisted and not independently fact-checked.
+- Customer workspaces use API-key isolation, not email/password login, team roles, customer self-service signup, or password recovery.
+- Subscription billing, Stripe checkout, plan enforcement, and customer self-service are not implemented.
+- No cloud host, domain, paid service, or payment account is provisioned by this repository.
 
-- **TED (EU):** public search of published procurement notices. Official documentation says the published-notice Search API is anonymous and uses `POST /v3/notices/search`.
-- **SAM.gov (U.S. federal):** current opportunity search. The official public API requires a SAM.gov public API key and mandatory posted-date range parameters.
+## Configuration and operations
 
-### Endpoints
+See [AGENT_WORKER.md](AGENT_WORKER.md) for agent modes and [DEPLOYMENT.md](DEPLOYMENT.md) for Docker, HTTPS, storage, backups, and customer workspace operations.
 
-- `GET /api/sources` — connector readiness and authentication requirements.
-- `POST /api/discovery/search?query=...` — search TED and SAM.gov in parallel, import available results, and report per-source errors without discarding successful results.
-- `POST /api/sources/ted/search?query=...` — search TED and import returned notices.
-- `POST /api/sources/sam/search?keyword=...` — search SAM.gov and import returned notices.
+Keep `.env` private, use HTTPS for public access, restrict host firewall access, and back up the persistent `nexus_data` volume. Never commit provider keys or customer API tokens.
 
-Imported records are always marked `unverified` until a human or a future source-validation process checks the original notice. Duplicate source URLs are skipped. The SAM.gov adapter requires `SAM_API_KEY` in the server environment; never commit this key to Git.
+## Verification
 
-Official API references:
-- TED Search API: https://docs.ted.europa.eu/api/latest/search.html
-- SAM.gov Get Opportunities Public API: https://open.gsa.gov/api/get-opportunities-public-api/
-
-### Important current limitation
-
-GitHub Actions CI is passing on the current main branch (Python compile check plus 8 automated tests covering scoring, API workflows, duplicate protection, draft-only outreach, and TED/SAM normalization). Live API response compatibility and live ingestion have not yet been verified. The combined discovery workflow is covered by automated tests, including partial-source failure handling. Do not treat imported results as validated bid opportunities until the original notice, eligibility, deadlines, and buyer details are checked.
-
-
-## Deployment and launch readiness
-
-This repository is still a development MVP, not a publicly deployed production service. Do not expose it to the public internet yet: authentication, production database migrations/backups, rate limiting, audit logging, and live-source validation must be completed first. GitHub Actions currently validates code only; it does not keep the API running or retain its SQLite database. SAM.gov requires the free `SAM_API_KEY` to be configured as a server-side environment secret. Email outreach remains draft-only.
-
-
-## Durable task engine (Phase 1 foundation)
-
-The first durable task lifecycle is now implemented:
-- `POST /api/tasks` — submit an idempotent task.
-- `GET /api/tasks` — list tasks (optional `status` and `limit`).
-- `GET /api/tasks/{task_id}` — task plus event history.
-- `POST /api/tasks/{task_id}/approve` — release an approval-held task.
-- `POST /api/tasks/{task_id}/cancel` — cancel a non-terminal task.
-
-The SQLite task store includes event history, worker leases, heartbeats, bounded retry state, and evidence-required completion primitives in `app/task_engine.py`. The worker/agent execution process is not yet deployed; these APIs currently accept and track tasks but do not by themselves execute general Manus-like assignments.
-
-**Security warning:** the existing MVP API, including these new task endpoints, does not yet enforce user authentication or authorization. Keep it private and do not expose it to the public internet. The `approved_by` field is an audit label, not proof of identity, until authentication and role-based authorization are implemented.
-
-CI now covers the task lifecycle and API approval flow in addition to the existing opportunity pipeline.
-
-
-## Run the private API and worker together
-
-For a single-host deployment, see [DEPLOYMENT.md](DEPLOYMENT.md) and use the included `docker-compose.yml`. The API and worker share the same persistent database volume. Copy `.env.example` to `.env`, add a strong `NEXUS_API_TOKEN` and a supported model-provider key, then run `docker compose up -d --build`. Keep the API bound to localhost behind an HTTPS reverse proxy. This is an operator deployment package; no cloud host is provisioned by this repository.
+GitHub Actions validates Python compilation, automated tests, and Docker Compose configuration. CI does not prove live API compatibility, fact-check model outputs, provision cloud hosting, or keep a service running. The application becomes always-on only after the Compose stack is deployed to a persistent host.
