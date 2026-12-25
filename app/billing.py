@@ -38,8 +38,8 @@ def create_checkout_session(owner_db_path: str, tenant_id: str, plan_key: str) -
     tenant = get_tenant_by_id(owner_db_path, tenant_id)
     if not tenant or not tenant["active"]:
         raise ValueError("Customer workspace is not active.")
-    if tenant["subscription_status"] in {"active", "trialing"}:
-        raise ValueError("This workspace already has an active subscription. Use Manage billing.")
+    if tenant["subscription_status"] in {"active", "trialing", "past_due", "unpaid", "incomplete", "paused"}:
+        raise ValueError("This workspace already has a Stripe customer or subscription. Use Manage billing.")
 
     secret, public_url = _billing_config()
     stripe.api_key = secret
