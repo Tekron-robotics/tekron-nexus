@@ -98,7 +98,7 @@ def list_tenants(owner_db_path: str) -> list[dict[str, Any]]:
     with sqlite3.connect(owner_db_path) as con:
         con.row_factory = sqlite3.Row
         rows = con.execute(
-            "SELECT id,name,created_at,active,plan,subscription_status,monthly_task_limit,billing_period_end FROM nexus_tenants ORDER BY created_at DESC"
+            "SELECT id,name,created_at,active,plan,subscription_status,monthly_task_limit,billing_period_end,paypal_subscription_id,payment_provider FROM nexus_tenants ORDER BY created_at DESC"
         ).fetchall()
     return [{**dict(row), "active": bool(row["active"])} for row in rows]
 
