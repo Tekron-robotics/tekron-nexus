@@ -1,3 +1,4 @@
+import asyncio
 import pytest
 
 from app.worker import build_messages, execute_task
@@ -19,8 +20,7 @@ def test_build_messages_includes_task_and_external_action_limits():
     assert "Do not claim to have browsed" in messages[0]["content"]
 
 
-@pytest.mark.asyncio
-async def test_execute_task_uses_openai_compatible_chat_completions(monkeypatch):
+def test_execute_task_uses_openai_compatible_chat_completions(monkeypatch):
     import app.worker as worker
 
     class FakeResponse:
@@ -49,16 +49,15 @@ async def test_execute_task_uses_openai_compatible_chat_completions(monkeypatch)
             return FakeResponse()
 
     monkeypatch.setattr(worker.httpx, "AsyncClient", FakeClient)
-    result = await execute_task(
+    result = asyncio.run(execute_task(
         sample_task(), base_url="https://provider.example/v1",
         api_key="test-key", model="test-model"
-    )
+    ))
     assert result["output"] == "A concise research brief."
     assert result["execution"]["mode"] == "text_only_no_external_tools"
 
 
-@pytest.mark.asyncio
-async def test_execute_task_rejects_empty_provider_result(monkeypatch):
+def test_execute_task_rejects_empty_provider_result(monkeypatch):
     import app.worker as worker
 
     class FakeResponse:
@@ -83,5 +82,5 @@ async def test_execute_task_rejects_empty_provider_result(monkeypatch):
 
     monkeypatch.setattr(worker.httpx, "AsyncClient", FakeClient)
     with pytest.raises(RuntimeError, match="empty text result"):
-        await execute_task(sample_task(), base_url="https://provider.example/v1",
-                           api_key="test-key", model="test-model")
+        asyncio.run(execute_task(sample_task(), base_url="https://provider.example/v1",
+                                 api_key="test-key", model="test-model"))
