@@ -7,6 +7,9 @@ from __future__ import annotations
 import os
 import sqlite3
 import uuid
+import secrets
+import hashlib
+import hmac
 from datetime import datetime, timezone
 from typing import Any
 
@@ -48,7 +51,7 @@ def init_billing_db() -> None:
             id TEXT PRIMARY KEY, business_name TEXT NOT NULL, email TEXT NOT NULL,
             plan TEXT NOT NULL, created_at TEXT NOT NULL,
             paypal_subscription_id TEXT UNIQUE, status TEXT NOT NULL DEFAULT 'created',
-            tenant_id TEXT
+            tenant_id TEXT, activation_nonce_hash TEXT
         );
         CREATE TABLE IF NOT EXISTS nexus_paypal_config(
             config_key TEXT PRIMARY KEY, config_value TEXT NOT NULL
@@ -196,10 +199,12 @@ async def checkout(data: CheckoutIn, request: Request):
         raise HTTPException(503, "Secure public HTTPS deployment is required before checkout can start.")
     plan_ids = await _ensure_paypal_catalog()
     signup_id = str(uuid.uuid4())
+    activation_state = secrets.token_urlsafe(32)
+    activation_hash = hashlib.sha256(activation_state.encode('utf-8')).hexdigest()
     now = datetime.now(timezone.utc).isoformat()
     with _connect() as con:
-        con.execute("INSERT INTO nexus_billing_signups(id,business_name,email,plan,created_at) VALUES(?,?,?,?,?)",
-                    (signup_id, data.business_name.strip(), str(data.email).lower(), code, now))
+        con.execute("INSERT INTO nexus_billing_signups(id,business_name,email,plan,created_at,activation_nonce_hash) VALUES(?,?,?,?,?,?)",
+                    (signup_id, data.business_name.strip(), str(data.email).lower(), code, now, activation_hash))
     base = os.getenv("NEXUS_PUBLIC_URL").rstrip("/")
     sub = await _paypal_request("POST", "/v1/billing/subscriptions", {
         "plan_id": plan_ids[code], "custom_id": signup_id,
@@ -207,7 +212,7 @@ async def checkout(data: CheckoutIn, request: Request):
         "application_context": {
             "brand_name": "TEKRON NEXUS", "locale": "en-US",
             "shipping_preference": "NO_SHIPPING", "user_action": "SUBSCRIBE_NOW",
-            "return_url": base + "/billing/complete",
+            "return_url": base + "/billing/complete?state=" + activation_state,
             "cancel_url": base + "/billing?cancelled=1"
         }
     }, signup_id)
@@ -278,11 +283,12 @@ async def paypal_webhook(request: Request):
 
 @router.get("/billing/complete", response_class=HTMLResponse)
 def billing_complete_page():
-    return HTMLResponse("""<!doctype html><html><head><meta charset=utf-8><title>TEKRON NEXUS activation</title></head><body style='font:16px Arial;background:#101216;color:#eee;padding:30px'><h1 style='color:#ff792e'>TEKRON NEXUS</h1><h2>Confirming subscription…</h2><p id=m>Please keep this page open.</p><textarea id=t rows=4 style='width:100%;display:none'></textarea><script>let id=new URLSearchParams(location.search).get('subscription_id');if(!id){document.getElementById('m').textContent='Subscription reference missing. Contact Tekron support.'}else fetch('/billing/activate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subscription_id:id})}).then(async r=>{let j=await r.json();if(!r.ok)throw new Error(j.detail||'Activation failed');document.getElementById('m').textContent='Workspace activated. Copy and securely save your private access token. It will not be shown again unless you repeat this activation link.';let t=document.getElementById('t');t.value=j.api_token;t.style.display='block'}).catch(e=>document.getElementById('m').textContent=e.message)</script></body></html>""")
+    return HTMLResponse("""<!doctype html><html><head><meta charset=utf-8><title>TEKRON NEXUS activation</title></head><body style='font:16px Arial;background:#101216;color:#eee;padding:30px'><h1 style='color:#ff792e'>TEKRON NEXUS</h1><h2>Confirming subscription…</h2><p id=m>Please keep this page open.</p><textarea id=t rows=4 style='width:100%;display:none'></textarea><script>let params=new URLSearchParams(location.search);let id=params.get('subscription_id');let state=params.get('state');if(!id||!state){document.getElementById('m').textContent='Subscription reference missing. Contact Tekron support.'}else fetch('/billing/activate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subscription_id:id,state:state})}).then(async r=>{let j=await r.json();if(!r.ok)throw new Error(j.detail||'Activation failed');document.getElementById('m').textContent='Workspace activated. Copy and securely save your private access token. It will not be shown again unless you repeat this activation link.';let t=document.getElementById('t');t.value=j.api_token;t.style.display='block'}).catch(e=>document.getElementById('m').textContent=e.message)</script></body></html>""")
 
 
 class ActivateIn(BaseModel):
     subscription_id: str = Field(min_length=5, max_length=128)
+    state: str = Field(min_length=32, max_length=128)
 
 
 @router.post("/billing/activate")
@@ -295,7 +301,7 @@ async def activate_subscription(data: ActivateIn):
         raise HTTPException(400, "Subscription is not linked to a NEXUS signup.")
     with _connect() as con:
         signup = con.execute("SELECT * FROM nexus_billing_signups WHERE id=? AND paypal_subscription_id=?", (signup_id, data.subscription_id)).fetchone()
-    if not signup:
+    if not signup or not hmac.compare_digest(signup["activation_nonce_hash"] or "", hashlib.sha256(data.state.encode("utf-8")).hexdigest()):
         raise HTTPException(404, "NEXUS signup was not found.")
     if _workspace_initializer is None:
         raise HTTPException(503, "Workspace provisioning is not ready.")
