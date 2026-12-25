@@ -7,7 +7,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from pydantic import BaseModel, Field
 from app.sources import search_ted, search_sam
-from app.task_engine import (init_task_db, create_task, get_task, list_tasks, task_events, cancel_task, approve_task, task_artifacts)
+from app.task_engine import (init_task_db, create_task, get_task, list_tasks, task_events, cancel_task, approve_task, task_artifacts, pause_task, resume_task)
 
 DB_PATH = os.getenv('NEXUS_DB', 'nexus.db')
 app = FastAPI(title='TEKRON NEXUS', version='0.1.0', description='Global deal intelligence and autonomous commerce workspace')
@@ -415,6 +415,20 @@ def download_task_artifact(task_id: str, artifact_id: str):
 def approve_task_endpoint(task_id: str, data: ApprovalIn):
     if not approve_task(DB_PATH, task_id, data.approved_by):
         raise HTTPException(409, 'Task is not awaiting approval')
+    return get_task(DB_PATH, task_id)
+
+
+@app.post('/api/tasks/{task_id}/pause')
+def pause_task_endpoint(task_id: str):
+    if not pause_task(DB_PATH, task_id):
+        raise HTTPException(409, 'Task cannot be paused in its current state')
+    return get_task(DB_PATH, task_id)
+
+
+@app.post('/api/tasks/{task_id}/resume')
+def resume_task_endpoint(task_id: str):
+    if not resume_task(DB_PATH, task_id):
+        raise HTTPException(409, 'Task is not paused')
     return get_task(DB_PATH, task_id)
 
 
