@@ -23,3 +23,7 @@ Before opening the dashboard beyond a private test:
 
 ## Zero-upfront constraint
 Do not select a paid plan, attach a payment method, or enable a billable service without the owner's explicit approval. GitHub Actions continues to run the scheduled public-source collector without requiring a continuously running laptop.
+
+
+## Task engine status (2026-12-25)
+The first task-persistence foundation is committed: task submission/list/detail, approval hold/release, cancellation, event history, worker lease/heartbeat, bounded retries, and evidence-required completion primitives. A general-purpose worker/agent runtime is not yet deployed. The task API is not authenticated; the approval name field is not an identity check. Do not expose these endpoints publicly until authentication, authorization, tenant isolation, rate limiting, and audit controls are implemented.
