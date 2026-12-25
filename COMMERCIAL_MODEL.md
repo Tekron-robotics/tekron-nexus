@@ -16,34 +16,15 @@ Current product value:
 
 NEXUS does not currently submit bids, contact buyers, send email, purchase goods, sign agreements, or change external accounts. Those actions must not be advertised as available.
 
-## Proposed subscription pricing
+## Current launch model
 
-| Plan | Draft price | Intended customer | Draft usage allowance |
-|---|---:|---|---:|
-| Starter | $29/month | Solo operator or small business | 100 tasks/month |
-| Pro | $99/month | Active research and procurement team | 500 tasks/month |
-| Business | $299/month | High-volume business workspace | 2,000 tasks/month |
-| Enterprise | Custom | Larger organization or private deployment | Contracted |
+NEXUS is not accepting payment and has no live paid plans. Keep customer access owner-provisioned and limited to pilot evaluation. Do not publish the earlier $29/$99/$299 subscription prices as live offers: checkout, payment verification, customer self-service signup, and a persistent public service are not deployed.
 
-These prices and quotas are starting hypotheses, not market-validated prices. The application now enforces monthly task quotas for the pilot and paid plans, but Stripe remains disabled until the owner configures its secret key, webhook secret, and public HTTPS URL. Do not publish this table or accept payments until a real Stripe account is configured, live webhook events are tested, and customer identity and support processes are implemented.
+## Revenue path after a verified free launch
 
-## Revenue model
-
-1. Monthly recurring subscriptions.
-2. Later: paid task-volume add-ons when metering and overage controls exist.
-3. Later: enterprise onboarding, private deployment, and custom integrations once supported and scoped.
-
-Stripe Checkout, the customer billing portal, signed webhook handling, and subscription status updates are implemented behind environment configuration. No Stripe account, secret key, webhook secret, payment method, or live product has been configured.
-
-## Launch blockers before charging customers
-
-- Customer identity beyond shared API tokens: login, account recovery, roles, and secure team access.
-- A real Stripe account, live/test keys, configured webhook endpoint, billing portal configuration, and end-to-end test transactions.
-- Customer identity beyond API tokens, cancellation workflows, invoice/support policies, and refund handling.
-- Enforced monthly task limits and usage reporting.
-- A persistent cloud host, real domain, HTTPS, backups, monitoring, and incident response.
-- Published terms, privacy notice, retention policy, support contact, and acceptable-use rules.
-- Live source compatibility checks and clear limits for AI-generated findings.
+1. Validate the pilot with real users and measure task costs and support needs.
+2. Only then choose a zero-upfront payment route already available to Tekron and confirm its current fees and webhook capabilities.
+3. Do not activate paid access until payment confirmation, refunds, cancellations, customer identity, and support processes work end-to-end.
 
 ## Revenue integrity
 
