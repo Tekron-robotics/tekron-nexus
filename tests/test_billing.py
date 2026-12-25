@@ -118,3 +118,18 @@ def test_checkout_completion_event_links_customer_and_subscription(tmp_path):
     assert saved["plan"] == "business"
     assert saved["stripe_customer_id"] == "cus_checkout"
     assert saved["stripe_subscription_id"] == "sub_checkout"
+
+
+def test_active_subscription_cannot_create_duplicate_checkout(tmp_path, monkeypatch):
+    from app.tenants import update_tenant_billing
+
+    owner_db = str(tmp_path / "owner.db")
+    tenant = create_tenant(owner_db, "Already Subscribed")
+    update_tenant_billing(
+        owner_db, tenant["id"], plan="starter", subscription_status="active",
+        monthly_task_limit=100, stripe_customer_id="cus_existing",
+    )
+    monkeypatch.setenv("STRIPE_SECRET_KEY", "sk_test_example")
+    monkeypatch.setenv("NEXUS_PUBLIC_URL", "https://nexus.example.com")
+    with pytest.raises(ValueError, match="Use Manage billing"):
+        create_checkout_session(owner_db, tenant["id"], "pro")
