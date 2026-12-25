@@ -278,3 +278,46 @@ def test_worker_routes_browser_research_without_model_key(tmp_path, monkeypatch)
     assert worked is True
     assert saved["status"] == "completed"
     assert saved["result"]["execution"]["mode"] == "read_only_browser_research"
+
+
+def test_worker_routes_deep_research_to_two_agent_pipeline(tmp_path, monkeypatch):
+    import app.worker as worker
+    import app.agents.deep_research as deep_research
+    from app.task_engine import create_task, get_task, init_task_db
+
+    class FakeBrowserAgent:
+        async def execute(self, task):
+            return {
+                "output": "Source: https://example.org/report\\nEvidence text.",
+                "execution": {"pages_read": 1},
+            }
+
+    class FakeTextAgent:
+        def __init__(self, **kwargs):
+            pass
+
+        async def execute(self, task):
+            return {
+                "output": "Synthesized findings from supplied evidence.",
+                "execution": {"mode": "fake"},
+            }
+
+    monkeypatch.setattr(deep_research, "BrowserResearchAgent", FakeBrowserAgent)
+    monkeypatch.setattr(worker, "OpenAICompatibleTextAgent", FakeTextAgent)
+    monkeypatch.setenv("NEXUS_ARTIFACTS_DIR", str(tmp_path / "deep-artifacts"))
+    db_path = str(tmp_path / "deep-worker.db")
+    init_task_db(db_path)
+    task = create_task(
+        db_path, title="Deep research task",
+        objective="Research a public program",
+        payload={"agent": "deep_research", "query": "public program"},
+    )
+    worked = asyncio.run(run_once(
+        db_path, "deep-worker", base_url="https://unused.invalid",
+        api_key="test-key", model="unused",
+    ))
+    saved = get_task(db_path, task["id"])
+    assert worked is True
+    assert saved["status"] == "completed"
+    assert saved["result"]["execution"]["mode"] == "deep_research"
+    assert "Synthesized findings" in saved["result"]["output"]
