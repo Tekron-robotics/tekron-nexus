@@ -381,3 +381,13 @@ def resume_task(db_path: str, task_id: str) -> bool:
         if cur.rowcount:
             _event(con, task_id, "task_resumed")
         return cur.rowcount == 1
+
+
+def count_tasks_since(db_path: str, since_iso: str) -> int:
+    """Count task submissions since a UTC timestamp for monthly plan enforcement."""
+    with connect(db_path) as con:
+        row = con.execute(
+            "SELECT COUNT(*) AS total FROM nexus_tasks WHERE created_at>=?",
+            (since_iso,),
+        ).fetchone()
+        return int(row["total"])
