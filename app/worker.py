@@ -19,9 +19,16 @@ log = logging.getLogger("nexus.worker")
 
 
 def _config() -> tuple[str, str | None, str, str]:
-    base_url = os.getenv("NEXUS_LLM_BASE_URL", "https://openrouter.ai/api/v1").rstrip("/")
-    api_key = os.getenv("NEXUS_LLM_API_KEY") or os.getenv("OPENROUTER_API_KEY")
-    model = os.getenv("NEXUS_LLM_MODEL", "openrouter/free")
+    free_ai_key = os.getenv("FREE_AI_API_KEY")
+    openrouter_key = os.getenv("OPENROUTER_API_KEY")
+    base_default = (
+        "https://api.free.ai/v1" if free_ai_key and not openrouter_key
+        else "https://openrouter.ai/api/v1"
+    )
+    model_default = "auto-coding" if free_ai_key and not openrouter_key else "openrouter/free"
+    base_url = os.getenv("NEXUS_LLM_BASE_URL", base_default).rstrip("/")
+    api_key = os.getenv("NEXUS_LLM_API_KEY") or free_ai_key or openrouter_key
+    model = os.getenv("NEXUS_LLM_MODEL", model_default)
     db_path = os.getenv("NEXUS_DB", "nexus.db")
     if not model.strip():
         raise RuntimeError("NEXUS_LLM_MODEL cannot be empty.")
