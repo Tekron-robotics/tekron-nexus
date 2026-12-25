@@ -222,4 +222,4 @@ def test_task_artifact_is_listed_and_downloadable(client, tmp_path, monkeypatch)
     )
     assert download.status_code == 200
     assert download.content == payload
-    assert "NEXUS report.md" in download.headers["content-disposition"]
+    assert "NEXUS%20report.md" in download.headers["content-disposition"]
