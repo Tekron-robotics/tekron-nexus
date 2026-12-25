@@ -109,6 +109,9 @@ async def run_once(db_path: str, worker_id: str, *, base_url: str, api_key: str 
             if agent_name == "procurement_research":
                 from app.agents.procurement import ProcurementResearchAgent
                 executor = ProcurementResearchAgent()
+            elif agent_name == "web_research":
+                from app.agents.browser import BrowserResearchAgent
+                executor = BrowserResearchAgent()
             elif agent_name in {"text", "general_text"}:
                 if not api_key:
                     raise RuntimeError(
