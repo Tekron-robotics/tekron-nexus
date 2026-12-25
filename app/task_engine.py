@@ -113,6 +113,7 @@ def create_task(db_path: str, *, title: str, objective: str,
     if not 0 <= priority <= 100:
         raise ValueError("priority must be between 0 and 100")
     task_id, now = str(uuid.uuid4()), now_iso()
+    initial_status = "waiting_for_approval" if requires_approval else "queued"
     with connect(db_path) as con:
         if idempotency_key:
             existing = con.execute(
@@ -128,7 +129,7 @@ def create_task(db_path: str, *, title: str, objective: str,
                  max_attempts,requires_approval,created_at,updated_at)
                 VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
                 (task_id, idempotency_key, title[:200], objective[:10000],
-                 "queued", priority, json.dumps(payload or {}, sort_keys=True),
+                 initial_status, priority, json.dumps(payload or {}, sort_keys=True),
                  max_attempts, int(requires_approval), now, now),
             )
         except sqlite3.IntegrityError:
@@ -140,7 +141,7 @@ def create_task(db_path: str, *, title: str, objective: str,
             ).fetchone()
             return _task(existing)
         _event(con, task_id, "task_created", {
-            "status": "queued", "priority": priority,
+            "status": initial_status, "priority": priority,
             "requires_approval": requires_approval,
         })
         return _task(con.execute("SELECT * FROM nexus_tasks WHERE id=?", (task_id,)).fetchone())
@@ -149,6 +150,23 @@ def create_task(db_path: str, *, title: str, objective: str,
 def get_task(db_path: str, task_id: str) -> dict[str, Any] | None:
     with connect(db_path) as con:
         return _task(con.execute("SELECT * FROM nexus_tasks WHERE id=?", (task_id,)).fetchone())
+
+
+
+def approve_task(db_path: str, task_id: str, approved_by: str) -> bool:
+    """Release a task from its approval hold; caller must enforce user authorization."""
+    if not approved_by.strip():
+        raise ValueError("approved_by is required")
+    now = now_iso()
+    with connect(db_path) as con:
+        cur = con.execute(
+            """UPDATE nexus_tasks SET status='queued',requires_approval=0,updated_at=?
+               WHERE id=? AND status='waiting_for_approval' AND requires_approval=1""",
+            (now, task_id),
+        )
+        if cur.rowcount:
+            _event(con, task_id, "approval_granted", {"approved_by": approved_by[:200]})
+        return cur.rowcount == 1
 
 
 def list_tasks(db_path: str, status: str | None = None, limit: int = 100) -> list[dict[str, Any]]:
