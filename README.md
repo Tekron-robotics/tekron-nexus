@@ -54,7 +54,7 @@ The optional Caddy profile obtains and renews HTTPS certificates. The repository
 - The worker scans the owner workspace and active customer workspaces.
 - Customer API tokens are stored as hashes and shown only when created or rotated.
 
-## API overview
+## Subscription billing (PayPal)\n\nThe repository includes an optional PayPal Subscriptions integration with a public plan page at `/billing`, owner setup at `POST /api/admin/billing/paypal/setup`, signed webhook verification at `/billing/webhook`, and customer workspace provisioning after PayPal confirms an active subscription. See `PAYMENTS_PAYPAL.md`. It is not live until PayPal credentials, a public HTTPS deployment, sandbox verification, and live-account activation are completed. PayPal transaction fees apply; no monthly gateway subscription is required.\n\n## API overview
 
 - `GET /health` — health check.
 - `GET /api/sources` — source connector readiness.
