@@ -105,3 +105,26 @@ def test_run_once_claims_and_completes_approved_task(tmp_path, monkeypatch):
     assert worked is True
     assert saved["status"] == "completed"
     assert saved["result"]["output"] == "Summary generated."
+
+
+def test_run_once_does_not_execute_after_lease_is_lost(tmp_path, monkeypatch):
+    import app.worker as worker
+    from app.task_engine import create_task, get_task, init_task_db
+
+    db_path = str(tmp_path / "lease-lost.db")
+    init_task_db(db_path)
+    task = create_task(db_path, title="Lease test", objective="Do not run without a lease")
+
+    async def should_not_execute(*args, **kwargs):
+        raise AssertionError("provider must not be called after lease loss")
+
+    monkeypatch.setattr(worker, "heartbeat", lambda *args, **kwargs: False)
+    monkeypatch.setattr(worker, "execute_task", should_not_execute)
+    worked = asyncio.run(worker.run_once(
+        db_path, "test-worker", base_url="https://provider.example/v1",
+        api_key="test-key", model="test-model"
+    ))
+    saved = get_task(db_path, task["id"])
+    assert worked is True
+    assert saved["status"] == "queued"
+    assert "lease was lost" in saved["error"]
