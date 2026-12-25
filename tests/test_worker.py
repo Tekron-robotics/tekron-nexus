@@ -2,7 +2,7 @@ import asyncio
 from pathlib import Path
 import pytest
 
-from app.worker import build_messages, execute_task
+from app.worker import build_messages, execute_task, run_once
 
 
 def sample_task():
@@ -136,3 +136,34 @@ def test_run_once_does_not_execute_after_lease_is_lost(tmp_path, monkeypatch):
     assert worked is True
     assert saved["status"] == "queued"
     assert "lease was lost" in saved["error"]
+
+
+def test_deterministic_mock_agent_implements_typed_contract():
+    from app.agents.contracts import TaskAgent
+    from app.agents.mock import DeterministicMockAgent
+
+    agent: TaskAgent = DeterministicMockAgent()
+    result = asyncio.run(agent.execute(sample_task()))
+    assert result["execution"]["mode"] == "deterministic_mock"
+    assert "Compare the supplied competitors" in result["output"]
+    assert "No websites" in result["output"]
+
+
+def test_run_once_accepts_injected_mock_agent(tmp_path, monkeypatch):
+    from app.agents.mock import DeterministicMockAgent
+    from app.task_engine import create_task, get_task, init_task_db
+
+    monkeypatch.setenv("NEXUS_ARTIFACTS_DIR", str(tmp_path / "mock-artifacts"))
+    db_path = str(tmp_path / "mock-worker.db")
+    init_task_db(db_path)
+    task = create_task(db_path, title="Offline mock run",
+                       objective="Exercise the typed agent adapter without network access")
+    worked = asyncio.run(run_once(
+        db_path, "mock-worker", base_url="https://unused.invalid",
+        api_key="unused", model="unused", agent=DeterministicMockAgent()
+    ))
+    saved = get_task(db_path, task["id"])
+    assert worked is True
+    assert saved["status"] == "completed"
+    assert saved["result"]["execution"]["mode"] == "deterministic_mock"
+    assert saved["result"]["artifact"]["verified"] is False
