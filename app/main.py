@@ -2,14 +2,36 @@ import os, sqlite3, json, uuid, asyncio
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
-from fastapi import FastAPI, HTTPException
-from fastapi.responses import HTMLResponse
+import hmac
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import BaseModel, Field
 from app.sources import search_ted, search_sam
 from app.task_engine import (init_task_db, create_task, get_task, list_tasks, task_events, cancel_task, approve_task)
 
 DB_PATH = os.getenv('NEXUS_DB', 'nexus.db')
 app = FastAPI(title='TEKRON NEXUS', version='0.1.0', description='Global deal intelligence and autonomous commerce workspace')
+
+@app.middleware("http")
+async def require_private_api_token(request: Request, call_next):
+    """Fail closed on API access unless a strong owner token is configured."""
+    if request.url.path.startswith("/api/"):
+        expected = os.getenv("NEXUS_API_TOKEN", "")
+        if len(expected) < 32:
+            return JSONResponse(
+                status_code=503,
+                content={"detail": "Private API is locked: configure a random NEXUS_API_TOKEN of at least 32 characters."},
+            )
+        supplied = request.headers.get("authorization", "")
+        prefix = "Bearer "
+        if not supplied.startswith(prefix) or not hmac.compare_digest(supplied[len(prefix):], expected):
+            return JSONResponse(
+                status_code=401,
+                content={"detail": "A valid Bearer token is required."},
+                headers={"WWW-Authenticate": "Bearer"},
+            )
+    return await call_next(request)
+
 
 def db():
     con = sqlite3.connect(DB_PATH)
