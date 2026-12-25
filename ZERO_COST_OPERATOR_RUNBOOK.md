@@ -23,6 +23,14 @@ The existing worker supports:
 
 The API and worker can therefore stay running with the model key blank, and the no-model procurement/web-research modes remain usable. Do not advertise unlimited AI generation as free.
 
+### Free.ai as an optional model provider
+
+Free.ai publishes an OpenAI-compatible API at `https://api.free.ai/v1`. The provider advertises a free pool of 30,000 tokens per day and a free-plan API cap of 1,000 requests per month. NEXUS now accepts `FREE_AI_API_KEY`; when it is the only provider key set, the worker defaults to `auto-coding` at that endpoint. Explicit `NEXUS_LLM_BASE_URL` and `NEXUS_LLM_MODEL` settings override those defaults.
+
+Free.ai's free pool is useful for limited text-agent work, not a permanent 24/7 compute host. It does not remove the need for a persistent NEXUS server. Capacity may be unavailable, the daily pool and monthly request cap can be exhausted, and the provider documents 503/402/429 failure conditions. Do not configure paid models, token packs, or upgrades under Tekron's zero-upfront rule.
+
+**Confidentiality caution:** Free.ai's privacy policy says prompts are processed by its servers, and that when its own servers are overloaded or unavailable, a chat request may be routed to an external AI provider. Do not send Tekron's unreleased CAD, patent-sensitive designs, credentials, customer records, or other confidential information through this provider. Restrict initial use to public-source research and non-confidential drafts.
+
 ## Single-host install
 
 Requirements: a supported Linux computer/server, Docker Engine, Docker Compose plugin, outbound internet access, and persistent disk space. Docker Desktop can be used for a local Windows test, but the host must remain awake for continuous service.
