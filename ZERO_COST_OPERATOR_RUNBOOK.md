@@ -69,6 +69,19 @@ A trusted operator can host a **separate full NEXUS installation** using the ste
 
 **Important architecture boundary:** the current worker reads the SQLite database and artifact directory mounted beside the API. It is not a secure remote worker protocol. Do not point an independently hosted worker at the central Tekron database over a network share, and do not give outside operators database access. Multiple independently hosted operators do not currently pool compute into one shared task queue. A central distributed-worker feature needs a separate authenticated HTTPS claim/heartbeat/result API, per-worker credentials, revocation, rate limits, artifact upload, and tenant-safe authorization before it can be enabled.
 
+## Delegated Google Apps Script workers
+
+The Apps Script procurement collector now uses a durable checkpoint and one category per execution, rather than attempting all eight TED searches inside one six-minute run. The six-hour trigger starts a batch; one-minute worker triggers resume the next category. The project-wide Apps Script lock prevents two accounts from processing the same slice simultaneously.
+
+To add two, three, or four trusted operators:
+1. Share the Apps Script project and its private `TEKRON NEXUS Data` spreadsheet with each operator as Editor.
+2. Each operator runs `installNexusWorker` once from the Apps Script editor under their own Google account and approves the requested scopes.
+3. Each account owns its own one-minute trigger and contributes execution capacity. Triggers execute as their creator; they do not require the Tekron owner's laptop to be on.
+4. Operators can run `uninstallNexusWorker` to remove only their own worker trigger. Shared checkpoints remain intact.
+5. Do not give operators the owner's credentials, provider API keys, Docker `.env`, private customer data, or unreleased engineering files.
+
+This is cooperative scheduled execution, not a continuously running remote shell or a shared Docker worker queue. Apps Script triggers are best-effort and subject to per-account quotas and six-minute per-execution limits. One category is processed per invocation to keep each slice short; a later trigger resumes if an invocation stops.
+
 ## Backups and updates
 
 - Back up the Docker volume `nexus_data` and test restoration before production use. Keep encrypted off-host backups under Tekron control.
