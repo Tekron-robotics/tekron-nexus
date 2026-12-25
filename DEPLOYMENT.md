@@ -104,4 +104,10 @@ The API and worker images run as the unprivileged `nexus` user (UID 10001). Thei
 
 ## Payment and customer access
 
-NEXUS is pilot-only. Stripe has been removed from the application and dependency list. There is no checkout, recurring billing, Payhip webhook, or automatic payment-to-workspace activation. Do not advertise paid subscriptions or grant paid access based on a payment screenshot. Existing Payhip is a separate storefront; the mini-games product does not grant NEXUS access. Any future payment integration must use an already-owned zero-upfront provider path, verify server-side payment notifications, and be tested before paid access is offered.
+PayPal Subscriptions integration is present in the application; it is **not yet a live payment service**. The billing page is `/billing`, checkout is `POST /billing/checkout`, the owner-only PayPal catalog/webhook setup route is `POST /api/admin/billing/paypal/setup`, activation is `POST /billing/activate`, and signed PayPal notifications are received at `POST /billing/webhook`.
+
+To activate it, Tekron must have PayPal Business REST API credentials configured as host secrets, a public persistent HTTPS deployment with a stable database volume, and a reachable `NEXUS_PUBLIC_URL`. Configure sandbox credentials first, run the owner setup route to create the PayPal product/plans and webhook, and verify checkout, workspace provisioning, cancellation, suspension, and refund/reversal handling. Only after those tests pass should live credentials be configured. Never commit credentials or paste them into chat.
+
+The current code's draft plan catalog is Starter $29/month (100 tasks), Pro $99/month (500 tasks), and Business $299/month (2,000 tasks). These prices are not approved for public release until Tekron confirms them. PayPal transaction fees apply; no monthly gateway subscription is required.
+
+A GitHub Actions run is not a persistent web server and cannot receive PayPal webhooks. No cloud host, domain, PayPal credentials, or live payment transaction is verified by this repository. Do not advertise subscriptions, collect customer payments, or claim paid access is active until sandbox and live verification are complete.
