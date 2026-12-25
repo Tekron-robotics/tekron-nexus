@@ -4,7 +4,7 @@ The worker supports two task modes behind the shared `TaskAgent` contract.
 
 ## Task modes
 
-- `text`: OpenAI-compatible text generation. Requires `NEXUS_LLM_API_KEY` or `OPENROUTER_API_KEY`.
+- `text`: OpenAI-compatible text generation. Requires `NEXUS_LLM_API_KEY`, `FREE_AI_API_KEY`, or `OPENROUTER_API_KEY`.
 - `procurement_research`: read-only search of the official TED Search API and SAM.gov opportunities API. TED works without a key; SAM.gov requires `SAM_API_KEY`.
 - `web_research`: read-only public-web search and page extraction using an isolated Playwright Chromium browser. It can run without a model-provider key.
 - `deep_research`: coordinates a read-only browser researcher, a text synthesis agent, and a separate evidence-review agent. It requires a model-provider key and makes two model calls; it appends the original source report and review to the artifact. The review is not independent fact verification.
@@ -29,9 +29,9 @@ Use `GET /api/tasks/{task_id}` to read status, events, and artifact metadata. Ge
 
 - `NEXUS_DB=/data/nexus.db` — must be the same persistent SQLite database used by the API.
 - `NEXUS_ARTIFACTS_DIR=/data/artifacts` — must be shared by API and worker.
-- `NEXUS_LLM_API_KEY` or `OPENROUTER_API_KEY` — required only for `text` tasks.
-- `NEXUS_LLM_BASE_URL=https://openrouter.ai/api/v1` (default).
-- `NEXUS_LLM_MODEL=openrouter/free` (default; free model availability and quotas are not guaranteed).
+- `FREE_AI_API_KEY` — optional Free.ai key; if set alone, defaults to `https://api.free.ai/v1` and `auto-coding`. Free.ai advertises 30,000 tokens/day and 1,000 API requests/month on its free tier; availability and capacity are provider-controlled, not guaranteed.
+- `NEXUS_LLM_API_KEY` or `OPENROUTER_API_KEY` — alternative OpenAI-compatible provider credentials, required only for `text` tasks.
+- `NEXUS_LLM_BASE_URL` and `NEXUS_LLM_MODEL` — optional overrides. With only `FREE_AI_API_KEY`, defaults are Free.ai's OpenAI-compatible endpoint and `auto-coding`; otherwise the existing OpenRouter defaults remain.
 - `SAM_API_KEY` — optional; enables the SAM.gov source.
 - Browser research uses the bundled Chromium install in Docker; it accepts only public HTTP/HTTPS destinations, GET/HEAD requests, and standard ports. JavaScript is disabled, and local/private network addresses are blocked.
 - `NEXUS_WORKER_POLL_SECONDS=10` (default).
