@@ -7,7 +7,7 @@ verified bids or buyer commitments.
 import asyncio
 import json
 import os
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 from app.sources import search_sam, search_ted
@@ -49,8 +49,37 @@ async def collect():
                     "error": f"{type(exc).__name__}: {exc}"[:300],
                 }
 
-    deduped = {}
+    # Drop notices with an explicitly expired submission deadline. Keep records
+    # with no deadline, but label them as needing manual eligibility verification.
+    today = datetime.now(timezone.utc).date()
+    eligible_window = []
+    expired_filtered = 0
+    no_deadline = 0
     for item in gathered:
+        raw_deadline = str(item.get("deadline") or "").strip()
+        if not raw_deadline:
+            item["deadline_status"] = "not_provided_check_original_notice"
+            no_deadline += 1
+            eligible_window.append(item)
+            continue
+        try:
+            parsed = datetime.fromisoformat(raw_deadline.replace("Z", "+00:00"))
+            deadline_date = parsed.date()
+        except ValueError:
+            try:
+                deadline_date = date.fromisoformat(raw_deadline[:10])
+            except ValueError:
+                item["deadline_status"] = "unparseable_check_original_notice"
+                eligible_window.append(item)
+                continue
+        if deadline_date < today:
+            expired_filtered += 1
+            continue
+        item["deadline_status"] = "future_deadline_check_original_notice"
+        eligible_window.append(item)
+
+    deduped = {}
+    for item in eligible_window:
         url = item.get("source_url")
         key = url or "|".join([
             str(item.get("source", "")),
@@ -66,7 +95,9 @@ async def collect():
         "queries": QUERIES,
         "source_stats": source_stats,
         "count": len(deduped),
-        "verification_policy": "All imported opportunities remain unverified until checked against the original notice.",
+        "expired_deadlines_filtered": expired_filtered,
+        "missing_deadline_records": no_deadline,
+        "verification_policy": "All imported opportunities remain unverified until checked against the original notice; missing deadlines require manual eligibility checks.",
         "opportunities": list(deduped.values()),
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
