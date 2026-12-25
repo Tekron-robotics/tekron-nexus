@@ -115,3 +115,5 @@ Stripe checkout and webhook code is present but **disabled until the owner confi
 The current draft monthly plans are Starter $29 (100 tasks), Pro $99 (500 tasks), and Business $299 (2,000 tasks). New owner-created workspaces start on a manual Pilot allowance of 25 tasks per month. The API enforces the monthly task limit and blocks task submission while a paid subscription is pending, past due, unpaid, or canceled. Other read-only workspace access remains available so the customer can reach billing controls.
 
 Stripe Checkout uses recurring monthly USD price data created from the plan catalog. The Stripe customer portal must be enabled in the Stripe Dashboard for customers to manage or cancel subscriptions. Billing keys are never stored in Git. Do not enable live keys until the owner has tested the webhook and refund/support process.
+
+The worker scans the owner database and active customer databases concurrently, with a bounded default of three workspaces at once. Set `NEXUS_WORKER_MAX_CONCURRENT_WORKSPACES` between 1 and 10 based on host memory and browser workload. Each workspace uses its own database and task leases.
