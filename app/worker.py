@@ -202,7 +202,7 @@ async def run_once(db_path: str, worker_id: str, *, base_url: str, api_key: str 
             raise RuntimeError("Task lease was lost before completion could be recorded.")
         return True
     except Exception as exc:
-        retryable = not isinstance(exc, ValueError) and "requires NEXUS_LLM_API_KEY" not in str(exc)
+        retryable = not isinstance(exc, ValueError) and "requires a configured model-provider key" not in str(exc)
         fail_task(db_path, task_id, worker_id, f"{type(exc).__name__}: {str(exc)[:1500]}", retryable=retryable)
         log.exception("Task %s failed", task_id)
         return True
