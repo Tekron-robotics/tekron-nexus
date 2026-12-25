@@ -1,5 +1,8 @@
+import hashlib
+from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
+from app.task_engine import register_task_artifact
 
 from app import main
 
@@ -190,3 +193,33 @@ def test_dashboard_escapes_all_user_controlled_opportunity_fields(client):
     assert "esc(o.currency)" in html
     assert "esc(o.status)" in html
     assert "esc(o.verification)" in html
+
+
+def test_task_artifact_is_listed_and_downloadable(client, tmp_path, monkeypatch):
+    task = client.post("/api/tasks", json={
+        "title": "Write a short report",
+        "objective": "Save the report as a task artifact",
+    }).json()
+    artifact_dir = tmp_path / "artifacts"
+    artifact_dir.mkdir()
+    filename = f"{task['id']}.md"
+    payload = b"# NEXUS report\\nArtifact body.\\n"
+    (artifact_dir / filename).write_bytes(payload)
+    monkeypatch.setenv("NEXUS_ARTIFACTS_DIR", str(artifact_dir))
+    artifact = register_task_artifact(
+        main.DB_PATH, task["id"], name="NEXUS report.md",
+        media_type="text/markdown", uri=filename,
+        sha256=hashlib.sha256(payload).hexdigest(),
+    )
+
+    detail = client.get(f"/api/tasks/{task['id']}")
+    assert detail.status_code == 200
+    assert detail.json()["artifacts"][0]["id"] == artifact["id"]
+    assert detail.json()["artifacts"][0]["verified"] is False
+
+    download = client.get(
+        f"/api/tasks/{task['id']}/artifacts/{artifact['id']}"
+    )
+    assert download.status_code == 200
+    assert download.content == payload
+    assert "NEXUS report.md" in download.headers["content-disposition"]
