@@ -19,16 +19,23 @@ log = logging.getLogger("nexus.worker")
 
 
 def _config() -> tuple[str, str | None, str, str]:
+    # Prefer Gemini when its key is present; all supported providers use the
+    # OpenAI-compatible chat-completions interface in execute_task().
+    gemini_key = os.getenv("GEMINI_API_KEY")
     free_ai_key = os.getenv("FREE_AI_API_KEY")
     openrouter_key = os.getenv("OPENROUTER_API_KEY")
-    base_default = (
-        "https://api.free.ai/v1" if free_ai_key and not openrouter_key
-        else "https://openrouter.ai/api/v1"
-    )
-    model_default = "auto-coding" if free_ai_key and not openrouter_key else "openrouter/free"
-    # Empty values in .env are common; treat them as unset so provider defaults apply.
+    if gemini_key:
+        base_default, model_default = (
+            "https://generativelanguage.googleapis.com/v1beta/openai",
+            "gemini-3.8-flash",
+        )
+    elif free_ai_key and not openrouter_key:
+        base_default, model_default = "https://api.free.ai/v1", "auto-coding"
+    else:
+        base_default, model_default = "https://openrouter.ai/api/v1", "openrouter/free"
+    # Explicit NEXUS_LLM_* settings override provider defaults.
     base_url = (os.getenv("NEXUS_LLM_BASE_URL") or base_default).rstrip("/")
-    api_key = os.getenv("NEXUS_LLM_API_KEY") or free_ai_key or openrouter_key
+    api_key = os.getenv("NEXUS_LLM_API_KEY") or gemini_key or free_ai_key or openrouter_key
     model = os.getenv("NEXUS_LLM_MODEL") or model_default
     db_path = os.getenv("NEXUS_DB", "nexus.db")
     if not model.strip():
