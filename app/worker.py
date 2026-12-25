@@ -1,8 +1,4 @@
-"""Provider-neutral NEXUS task worker (text execution only; no external actions).
-
-Requires an OpenAI-compatible endpoint and credentials in environment variables.
-This worker does not browse, send messages, purchase, sign, or modify external systems.
-"""
+"""NEXUS task worker with text generation and read-only official procurement research."""
 import asyncio
 import hashlib
 import json
@@ -21,13 +17,11 @@ from app.task_engine import (claim_task, complete_task, fail_task, heartbeat, in
 log = logging.getLogger("nexus.worker")
 
 
-def _config() -> tuple[str, str, str, str]:
+def _config() -> tuple[str, str | None, str, str]:
     base_url = os.getenv("NEXUS_LLM_BASE_URL", "https://openrouter.ai/api/v1").rstrip("/")
     api_key = os.getenv("NEXUS_LLM_API_KEY") or os.getenv("OPENROUTER_API_KEY")
     model = os.getenv("NEXUS_LLM_MODEL", "openrouter/free")
     db_path = os.getenv("NEXUS_DB", "nexus.db")
-    if not api_key:
-        raise RuntimeError("Set NEXUS_LLM_API_KEY (or OPENROUTER_API_KEY) before starting the worker.")
     if not model.strip():
         raise RuntimeError("NEXUS_LLM_MODEL cannot be empty.")
     return base_url, api_key, model, db_path
@@ -98,7 +92,7 @@ class OpenAICompatibleTextAgent:
         )
 
 
-async def run_once(db_path: str, worker_id: str, *, base_url: str, api_key: str,
+async def run_once(db_path: str, worker_id: str, *, base_url: str, api_key: str | None,
                    model: str, agent: TaskAgent | None = None) -> bool:
     task = claim_task(db_path, worker_id, lease_seconds=180)
     if task is None:
@@ -108,7 +102,24 @@ async def run_once(db_path: str, worker_id: str, *, base_url: str, api_key: str,
         # The provider request has a 90-second timeout, shorter than this 180-second lease.
         if not heartbeat(db_path, task_id, worker_id, lease_seconds=180):
             raise RuntimeError("Task lease was lost before provider execution.")
-        executor = agent or OpenAICompatibleTextAgent(base_url=base_url, api_key=api_key, model=model)
+        if agent is not None:
+            executor = agent
+        else:
+            agent_name = str((task.get("input") or {}).get("agent") or "text")
+            if agent_name == "procurement_research":
+                from app.agents.procurement import ProcurementResearchAgent
+                executor = ProcurementResearchAgent()
+            elif agent_name in {"text", "general_text"}:
+                if not api_key:
+                    raise RuntimeError(
+                        "This text task requires NEXUS_LLM_API_KEY or OPENROUTER_API_KEY; "
+                        "procurement_research tasks can run without a model key."
+                    )
+                executor = OpenAICompatibleTextAgent(
+                    base_url=base_url, api_key=api_key, model=model
+                )
+            else:
+                raise ValueError(f"Unknown NEXUS agent mode: {agent_name}")
         result = await executor.execute(task)
         if not heartbeat(db_path, task_id, worker_id, lease_seconds=180):
             raise RuntimeError("Task lease was lost during provider execution.")
@@ -137,7 +148,8 @@ async def run_once(db_path: str, worker_id: str, *, base_url: str, api_key: str,
             raise RuntimeError("Task lease was lost before completion could be recorded.")
         return True
     except Exception as exc:
-        fail_task(db_path, task_id, worker_id, f"{type(exc).__name__}: {str(exc)[:1500]}", retryable=True)
+        retryable = not isinstance(exc, ValueError) and "requires NEXUS_LLM_API_KEY" not in str(exc)
+        fail_task(db_path, task_id, worker_id, f"{type(exc).__name__}: {str(exc)[:1500]}", retryable=retryable)
         log.exception("Task %s failed", task_id)
         return True
 
@@ -147,7 +159,7 @@ async def serve() -> None:
     init_task_db(db_path)
     worker_id = f"{socket.gethostname()}-{os.getpid()}"
     poll_seconds = max(2, int(os.getenv("NEXUS_WORKER_POLL_SECONDS", "10")))
-    log.info("NEXUS text worker started; model=%s endpoint=%s", model, base_url)
+    log.info("NEXUS worker started; model=%s endpoint=%s provider_key_configured=%s", model, base_url, bool(api_key))
     while True:
         worked = await run_once(db_path, worker_id, base_url=base_url,
                                 api_key=api_key, model=model)
