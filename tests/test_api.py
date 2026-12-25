@@ -6,9 +6,10 @@ from app import main
 
 @pytest.fixture()
 def client(tmp_path, monkeypatch):
+    monkeypatch.setenv("NEXUS_API_TOKEN", "test-owner-token-with-at-least-32-characters")
     monkeypatch.setattr(main, "DB_PATH", str(tmp_path / "nexus-test.db"))
     main.init_db()
-    with TestClient(main.app) as test_client:
+    with TestClient(main.app, headers={"Authorization": "Bearer test-owner-token-with-at-least-32-characters"}) as test_client:
         yield test_client
 
 
@@ -154,3 +155,29 @@ def test_task_api_cancel_and_missing_task(client):
     task_id = created["id"]
     assert client.post(f"/api/tasks/{task_id}/cancel").json()["status"] == "cancelled"
     assert client.get("/api/tasks/not-a-real-id").status_code == 404
+
+
+def test_api_rejects_missing_and_invalid_bearer_tokens(client):
+    response = client.get("/api/summary", headers={"Authorization": "Bearer wrong-token"})
+    assert response.status_code == 401
+    assert response.headers["www-authenticate"] == "Bearer"
+
+
+def test_api_fails_closed_when_owner_token_is_not_configured(client, monkeypatch):
+    monkeypatch.delenv("NEXUS_API_TOKEN", raising=False)
+    response = client.get("/api/summary")
+    assert response.status_code == 503
+    assert "NEXUS_API_TOKEN" in response.json()["detail"]
+
+
+def test_dashboard_shell_and_health_remain_reachable_without_api_token(client):
+    assert client.get("/health").status_code == 200
+    assert client.get("/").status_code == 200
+
+
+def test_api_accepts_configured_owner_bearer_token(client):
+    response = client.get(
+        "/api/summary",
+        headers={"Authorization": "Bearer test-owner-token-with-at-least-32-characters"},
+    )
+    assert response.status_code == 200
