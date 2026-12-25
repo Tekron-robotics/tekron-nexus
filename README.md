@@ -20,7 +20,9 @@ docker compose up -d --build
 
 The API and worker share a persistent Docker volume containing the SQLite database, tenant databases, and task artifacts. The Docker image installs Chromium for the browser research agent.
 
-For zero-upfront Docker operation and trusted-operator handoff, see [ZERO_COST_OPERATOR_RUNBOOK.md](ZERO_COST_OPERATOR_RUNBOOK.md). For no-hosting-cost unattended procurement refreshes using a six-hour Google Apps Script trigger and private Google Sheet, see [the Apps Script deployment guide](integrations/apps_script/SETUP.md). The Apps Script collector is a scheduled research workflow, not a continuously running API server.\n\nFor public HTTPS deployment, set `NEXUS_DOMAIN`, point DNS to a persistent cloud host, open ports 80/443, and run:
+For zero-upfront Docker operation and trusted-operator handoff, see [ZERO_COST_OPERATOR_RUNBOOK.md](ZERO_COST_OPERATOR_RUNBOOK.md). For no-hosting-cost unattended procurement refreshes using a six-hour Google Apps Script trigger and private Google Sheet, see [the Apps Script deployment guide](integrations/apps_script/SETUP.md). The Apps Script collector is a scheduled research workflow, not a continuously running API server.
+
+For public HTTPS deployment, set `NEXUS_DOMAIN`, point DNS to a persistent cloud host, open ports 80/443, and run:
 
 ```bash
 docker compose --profile public up -d --build
@@ -53,6 +55,10 @@ The optional Caddy profile obtains and renews HTTPS certificates. The repository
 - Each active customer token is isolated to its own SQLite workspace.
 - The worker scans the owner workspace and active customer workspaces.
 - Customer API tokens are stored as hashes and shown only when created or rotated.
+
+## Subscription billing (PayPal)
+
+The repository includes an optional PayPal Subscriptions integration with a public plan page at `/billing`, owner setup at `POST /api/admin/billing/paypal/setup`, signed webhook verification at `/billing/webhook`, and customer workspace provisioning after PayPal confirms an active subscription. See `PAYMENTS_PAYPAL.md`. It is not live until PayPal credentials, a public HTTPS deployment, sandbox verification, and live-account activation are completed. PayPal transaction fees apply; no monthly gateway subscription is required.
 
 ## API overview
 
