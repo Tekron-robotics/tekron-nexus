@@ -271,3 +271,36 @@ def test_task_console_has_manual_and_automatic_refresh(client):
     html = client.get("/").text
     assert "Refresh tasks" in html
     assert "setInterval(()=>loadTasks()" in html
+
+
+def test_customer_api_tokens_get_isolated_workspaces(client):
+    from app.tenants import tenant_db_path
+
+    created = client.post("/api/admin/tenants", json={"name": "Customer Alpha"})
+    assert created.status_code == 200
+    tenant = created.json()
+    assert tenant["api_token"]
+    assert tenant["id"]
+
+    tenant_headers = {"Authorization": "Bearer " + tenant["api_token"]}
+    tenant_opportunity = client.post(
+        "/api/opportunities",
+        headers=tenant_headers,
+        json={"title": "Customer-only opportunity", "buyer": "Alpha buyer"},
+    )
+    assert tenant_opportunity.status_code == 200
+
+    tenant_list = client.get("/api/opportunities", headers=tenant_headers)
+    owner_list = client.get("/api/opportunities")
+    assert any(item["title"] == "Customer-only opportunity" for item in tenant_list.json())
+    assert all(item["title"] != "Customer-only opportunity" for item in owner_list.json())
+    assert client.get("/api/admin/tenants", headers=tenant_headers).status_code == 403
+    assert Path(tenant_db_path(main.DB_PATH, tenant["id"])).is_file()
+
+    listed = client.get("/api/admin/tenants")
+    assert listed.status_code == 200
+    assert listed.json()[0]["id"] == tenant["id"]
+    assert "token_hash" not in listed.json()[0]
+    revoked = client.delete(f"/api/admin/tenants/{tenant['id']}")
+    assert revoked.status_code == 200
+    assert client.get("/api/opportunities", headers=tenant_headers).status_code == 401
