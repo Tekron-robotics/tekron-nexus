@@ -54,3 +54,7 @@ This Compose stack is a deployment package, not proof that a cloud host has been
 ## Task deliverables
 
 The text worker saves each generated output as a Markdown file under `NEXUS_ARTIFACTS_DIR`, records its SHA-256 digest and metadata in SQLite, and includes the artifact record in the task result. Authenticated task detail returns artifact metadata; `GET /api/tasks/{task_id}/artifacts/{artifact_id}` downloads the file. Artifacts are marked `verified: false`: the digest proves file integrity, not that the generated content is factually correct. Tasks can be paused to revoke a running worker lease and resumed back into the queue; stale leases are reclaimed by the next worker. The Docker Compose stack mounts this directory on the same persistent volume as the task database.
+
+## Agent adapter contract
+
+Task execution uses the `TaskAgent` protocol in `app/agents/contracts.py`. The current production adapter is `OpenAICompatibleTextAgent`; `DeterministicMockAgent` provides an offline implementation for CI and contract tests. This makes provider adapters replaceable without changing task persistence. The mock is test-only and does not browse or perform external actions.
