@@ -84,3 +84,8 @@ The SQLite task store includes event history, worker leases, heartbeats, bounded
 **Security warning:** the existing MVP API, including these new task endpoints, does not yet enforce user authentication or authorization. Keep it private and do not expose it to the public internet. The `approved_by` field is an audit label, not proof of identity, until authentication and role-based authorization are implemented.
 
 CI now covers the task lifecycle and API approval flow in addition to the existing opportunity pipeline.
+
+
+## Run the private API and worker together
+
+For a single-host deployment, see [DEPLOYMENT.md](DEPLOYMENT.md) and use the included `docker-compose.yml`. The API and worker share the same persistent database volume. Copy `.env.example` to `.env`, add a strong `NEXUS_API_TOKEN` and a supported model-provider key, then run `docker compose up -d --build`. Keep the API bound to localhost behind an HTTPS reverse proxy. This is an operator deployment package; no cloud host is provisioned by this repository.

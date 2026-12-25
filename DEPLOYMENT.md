@@ -29,3 +29,24 @@ Do not select a paid plan, attach a payment method, or enable a billable service
 
 ## Task engine status (2026-12-25)
 The first task-persistence foundation is committed: task submission/list/detail, approval hold/release, cancellation, event history, worker lease/heartbeat, bounded retries, and evidence-required completion primitives. A general-purpose worker/agent runtime is not yet deployed. The task API is protected by the single-owner bearer token when configured; the approval name field is not an identity check. Do not expose these endpoints publicly to customers until per-user authentication, authorization, tenant isolation, rate limiting, and audit controls are implemented.
+
+## Single-host API + worker deployment
+
+The repository now includes `docker-compose.yml` with two services:
+- `api`: FastAPI dashboard and API.
+- `worker`: independent text-only task worker.
+
+Both containers mount the same named persistent volume at `/data` and use `/data/nexus.db`. This is required for the API to see worker task results. The API port is bound to `127.0.0.1:8000` only; do not change it to a public bind without an HTTPS reverse proxy and firewall.
+
+### Operator setup
+
+1. Install Docker Engine and the Docker Compose plugin on a cloud host or local test machine.
+2. Copy `.env.example` to `.env`.
+3. Generate a private owner token with `python -c "import secrets; print(secrets.token_urlsafe(48))"` and put it in `NEXUS_API_TOKEN`.
+4. Add a real OpenAI-compatible provider key to `NEXUS_LLM_API_KEY` or `OPENROUTER_API_KEY` (the template leaves both blank). The default model is `openrouter/free`; free model availability and quotas are not guaranteed. The worker will not start until a key is configured.
+5. Run `docker compose up -d --build`.
+6. Check `docker compose ps`, `docker compose logs --tail=100 api worker`, and `curl http://127.0.0.1:8000/health`.
+7. Open the dashboard through a private tunnel or an HTTPS reverse proxy, then enter the owner token. Do not expose port 8000 directly to the internet.
+8. Back up the named `nexus_data` volume and test restore before relying on it.
+
+This Compose stack is a deployment package, not proof that a cloud host has been provisioned. It does not provide customer accounts, multi-tenant isolation, billing, browser/computer-use tools, or production monitoring. A cloud host may cost money; do not provision a paid plan or enter payment details without explicit owner approval.
