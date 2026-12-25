@@ -9,8 +9,6 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from pydantic import BaseModel, Field
 from app.sources import search_ted, search_sam
 from app.tenants import (init_tenant_registry, create_tenant, get_tenant_for_token, get_tenant_by_id, list_tenants, revoke_tenant, rotate_tenant_token, tenant_db_path)
-from app.billing import BillingNotConfigured, create_checkout_session, create_billing_portal_session, handle_stripe_event
-from app.plans import public_plans
 from app.task_engine import (init_task_db, create_task, get_task, list_tasks, task_events, cancel_task, approve_task, task_artifacts, pause_task, resume_task, count_tasks_since)
 
 DB_PATH = os.getenv('NEXUS_DB', 'nexus.db')
@@ -132,9 +130,6 @@ def startup():
 class TenantIn(BaseModel):
     name: str = Field(min_length=2, max_length=120)
 
-class CheckoutIn(BaseModel):
-    plan: str = Field(min_length=1, max_length=40)
-
 class OpportunityIn(BaseModel):
     title: str = Field(min_length=3, max_length=300)
     buyer: Optional[str] = None
@@ -179,79 +174,6 @@ def score_opportunity(o):
     return min(score, 100)
 
 def rowdict(row): return dict(row) if row else None
-
-
-@app.get('/api/billing/plans')
-def billing_plans():
-    return public_plans()
-
-
-@app.get('/api/billing/status')
-def billing_status(request: Request):
-    if getattr(request.state, 'is_owner', False):
-        raise HTTPException(403, 'Owner workspace does not use customer subscriptions.')
-    tenant = get_tenant_by_id(DB_PATH, request.state.tenant_id)
-    if not tenant:
-        raise HTTPException(404, 'Customer workspace not found.')
-    now = datetime.now(timezone.utc)
-    month_start = now.replace(day=1, hour=0, minute=0, second=0, microsecond=0).isoformat()
-    used = count_tasks_since(current_db_path(), month_start)
-    return {
-        'plan': tenant['plan'],
-        'subscription_status': tenant['subscription_status'],
-        'monthly_task_limit': tenant['monthly_task_limit'],
-        'tasks_used_this_month': used,
-        'billing_period_end': tenant.get('billing_period_end'),
-        'can_manage_billing': bool(tenant.get('stripe_customer_id')),
-    }
-
-
-@app.post('/api/billing/checkout')
-def billing_checkout(data: CheckoutIn, request: Request):
-    if getattr(request.state, 'is_owner', False):
-        raise HTTPException(403, 'Owner workspace does not use customer subscriptions.')
-    try:
-        url = create_checkout_session(DB_PATH, request.state.tenant_id, data.plan)
-        return {'checkout_url': url}
-    except BillingNotConfigured as exc:
-        raise HTTPException(503, str(exc))
-    except ValueError as exc:
-        raise HTTPException(400, str(exc))
-    except Exception:
-        raise HTTPException(502, 'Payment provider could not create a checkout session.')
-
-
-@app.post('/api/billing/portal')
-def billing_portal(request: Request):
-    if getattr(request.state, 'is_owner', False):
-        raise HTTPException(403, 'Owner workspace does not use customer subscriptions.')
-    try:
-        return {'portal_url': create_billing_portal_session(DB_PATH, request.state.tenant_id)}
-    except BillingNotConfigured as exc:
-        raise HTTPException(503, str(exc))
-    except ValueError as exc:
-        raise HTTPException(400, str(exc))
-    except Exception:
-        raise HTTPException(502, 'Payment provider could not create a billing portal session.')
-
-
-@app.post('/webhooks/stripe')
-async def stripe_webhook(request: Request):
-    webhook_secret = os.getenv('STRIPE_WEBHOOK_SECRET', '').strip()
-    if not webhook_secret:
-        raise HTTPException(503, 'Stripe webhooks are not configured.')
-    payload = await request.body()
-    signature = request.headers.get('stripe-signature', '')
-    try:
-        import stripe
-        event = stripe.Webhook.construct_event(payload, signature, webhook_secret)
-    except Exception:
-        raise HTTPException(400, 'Invalid Stripe webhook signature or payload.')
-    try:
-        handled = handle_stripe_event(DB_PATH, event)
-    except Exception:
-        raise HTTPException(500, 'Stripe event could not be applied.')
-    return {'received': True, 'handled': handled}
 
 
 @app.get('/health')
