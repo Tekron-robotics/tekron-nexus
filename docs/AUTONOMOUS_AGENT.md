@@ -24,7 +24,7 @@ Then open `https://tekron-robotics.github.io/tekron-nexus/nexus-agent.html`, ver
 ## Commercial positioning (honest, "no limits" without breaking the law)
 - **Unlimited work on Tekron's own infrastructure:** no per-seat subscriptions, no task caps imposed by a third-party vendor, no marketplaces taking a cut, no equity dilution — 100% Tekron-owned.
 - **Safety boundaries are product features, not "limits":** human approval for email/publishing/account creation/payments; manual bank reconciliation for Lili fulfillment; fail-closed access; sandboxed execution; no credentials in logs or artifacts.
-- Payments: Lili business account only (`https://lili.co/pay/bryan-spruce-tekron`). Entering a reference ID never authorizes access by itself.
+- Payments: Lili business account only. **The older `https://lili.co/pay/bryan-spruce-tekron` URL returned HTTP 404 and was removed on 2026-12-26.** Bryan must generate a real invoice payment link in Lili Invoicing (`https://pay.lili.co/...`) and paste it into `docs/index.html` and `docs/nexus-agent.html`. Entering a reference ID never authorizes access by itself.
 
 ## Related: Tekron AI Agent installation
 The matching OpenCode-style runtime is installed in `C:\Users\sprub\Documents\tekron-agent\tekron\autonomous.py` and wired into `tekron\workers.py` as task kinds `autonomous` and `nexus_status`, so the two running `agent.py` workers can execute multi-step tool tasks and publish verified artifacts into `workspace/autonomous_runs/`.
