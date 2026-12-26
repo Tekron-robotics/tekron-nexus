@@ -4,6 +4,7 @@ import hashlib
 import json
 import logging
 import os
+import re
 import socket
 import time
 from pathlib import Path
@@ -173,6 +174,25 @@ async def run_once(db_path: str, worker_id: str, *, base_url: str, api_key: str 
                     synthesis_agent=synthesis_agent,
                     reviewer_agent=reviewer_agent,
                 )
+            elif agent_name in {"autonomous", "manus_class", "general_agent"}:
+                from app.agents.autonomous import AutonomousAgent
+                planner = None
+                if api_key and os.getenv("NEXUS_AUTONOMOUS_LLM", "0") == "1":
+                    async def _llm_planner(obj: str, plan: list[dict[str, Any]]) -> list[dict[str, Any]]:
+                        llm = OpenAICompatibleTextAgent(base_url=base_url, api_key=api_key, model=model)
+                        probe = {
+                            "id": "nexus-planner", "title": "Tool planner", "objective": (
+                                "Choose 1-6 tool calls from ONLY [plan, read_file, write_file, "
+                                "run_python, web_search, verify] for this objective. Return a JSON "
+                                "array of objects {tool, args, why}. Never request external actions."
+                            ),
+                            "input": {"context": obj, "constraints": ["JSON array only", "No external actions"]},
+                        }
+                        res = await llm.execute(probe)
+                        match = re.search(r"\[.*\]", res["output"], flags=re.DOTALL)
+                        return json.loads(match.group(0)) if match else plan
+                    planner = _llm_planner
+                executor = AutonomousAgent(planner=planner)
             elif agent_name in {"text", "general_text"}:
                 if not api_key:
                     raise RuntimeError(

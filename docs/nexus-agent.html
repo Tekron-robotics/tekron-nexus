@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tekron Nexus — Autonomous Agent Console</title>
+  <meta name="description" content="Tekron Nexus by Tekron Robotics LLC. Bank-confirmed autonomous task execution, sandboxed tools, durable artifacts and human approval gates." />
+  <style>
+    :root { --bg:#0b1220; --card:#121b2f; --muted:#94a3b8; --text:#f8fafc; --accent:#38bdf8; --accent2:#0284c7; --ok:#4ade80; --err:#f87171; --warn:#fbbf24; --line:#23304d; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:radial-gradient(1200px 600px at 20% -10%,#163056 0%,var(--bg) 55%),var(--bg); color:var(--text); min-height:100vh; padding:24px; }
+    .wrap { width:100%; max-width:1180px; margin:auto; }
+    header { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:20px; }
+    .brand { font-size:12px; letter-spacing:.18em; color:var(--accent); font-weight:700; text-transform:uppercase; }
+    h1 { margin:4px 0 6px; font-size:30px; line-height:1.15; }
+    h2 { margin:0 0 8px; font-size:19px; }
+    h3 { margin:16px 0 6px; font-size:14px; color:var(--accent); text-transform:uppercase; letter-spacing:.08em; }
+    p { color:var(--muted); line-height:1.6; margin:0 0 12px; }
+    a { color:var(--accent); }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    @media (max-width:840px){ .grid{ grid-template-columns:1fr; } }
+    .card { background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0)),var(--card); border:1px solid var(--line); border-radius:16px; padding:22px; box-shadow:0 10px 30px rgba(0,0,0,.35); }
+    .pill { display:inline-block; padding:5px 10px; border-radius:999px; background:#0f223d; border:1px solid #1f3b63; color:#bfe9ff; font-size:12px; margin:0 8px 8px 0; }
+    label { display:block; font-size:13px; color:#cbd5e1; margin:10px 0 6px; font-weight:600; }
+    input, textarea, select { width:100%; padding:11px 12px; border-radius:10px; border:1px solid #2a3a58; background:#0a1426; color:#fff; font:inherit; font-size:14px; }
+    textarea { min-height:96px; resize:vertical; }
+    .btn { display:inline-block; padding:12px 16px; border-radius:10px; background:var(--accent2); color:#fff; text-decoration:none; font-weight:700; border:none; cursor:pointer; }
+    .btn:hover { filter:brightness(1.08); }
+    .btn.secondary { background:#17253f; border:1px solid #2a3f63; color:#dbeafe; }
+    .btn:disabled { opacity:.45; cursor:not-allowed; }
+    .result { margin-top:12px; font-size:14px; line-height:1.6; }
+    .ok{color:var(--ok)} .err{color:var(--err)} .warn{color:var(--warn)}
+    .locked { opacity:.55; pointer-events:none; }
+    .steps { margin:10px 0 0; padding-left:18px; color:var(--muted); line-height:1.7; font-size:14px; }
+    .log { background:#08101e; border:1px solid var(--line); border-radius:10px; padding:12px; font-family:ui-monospace,Consolas,monospace; font-size:12px; white-space:pre-wrap; max-height:340px; overflow:auto; color:#cbd5e1; }
+    .small { font-size:12px; color:#8ea3bf; }
+    .divider { height:1px; background:var(--line); margin:16px 0; }
+    footer { text-align:center; color:#7f93ad; font-size:12px; margin-top:24px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="brand">Tekron Robotics LLC · 100% U.S.-owned</div>
+      <h1>Tekron Nexus — Autonomous Agent Console</h1>
+      <p class="small">Independently built Manus-class work platform: plan → act → observe → verify, sandboxed tools, durable artifacts, human approval gates. No equity, no subscriptions, no third-party processor.</p>
+    </div>
+    <a class="btn secondary" href="index.html">← Secure Access Portal</a>
+  </header>
+
+  <div class="grid">
+    <section class="card" id="gateCard">
+      <h2>1. Verify Lili payment</h2>
+      <p>Payments are received directly into Tekron's Lili business account. <strong>Entering a reference ID never authorizes access.</strong> The console unlocks only after a manual bank-confirmed record matches.</p>
+      <span class="pill">Lili direct payment</span><span class="pill">Manual bank reconciliation</span><span class="pill">Fail-closed</span>
+      <a class="btn" style="width:100%;text-align:center;margin:8px 0 6px" href="https://lili.co/pay/bryan-spruce-tekron" target="_blank" rel="noopener noreferrer">Pay via Lili (Official)</a>
+      <label for="refId">Lili reference / transaction ID</label>
+      <input id="refId" placeholder="e.g. LILI-XXXXXXX" autocomplete="off" />
+      <div style="height:12px"></div>
+      <button class="btn secondary" onclick="verifyAccess()">Verify &amp; Unlock Console</button>
+      <div id="gateResult" class="result" aria-live="polite"></div>
+      <div class="divider"></div>
+      <h3>What you get</h3>
+      <ul class="steps">
+        <li>Multi-step planning with real sandboxed tools (files, Python, read-only web research, artifact verification).</li>
+        <li>Durable task history, step-by-step evidence, and SHA-256 verified deliverables.</li>
+        <li>Human approval gate for every external action — email, publishing, account creation, payments.</li>
+        <li>Zero vendor lock-in: your own workspace, your own infrastructure, 100% Tekron-owned.</li>
+      </ul>
+      <p class="small">Independent implementation. No Manus source code, prompts, trademarks, or private APIs are used. Support: <a href="mailto:support@tekronrobotics.com">support@tekronrobotics.com</a></p>
+    </section>
+
+    <section class="card locked" id="consoleCard">
+      <h2>2. Agent Console</h2>
+      <p id="consoleStatus" class="warn">LOCKED — verify a bank-confirmed Lili reference first.</p>
+      <div class="divider"></div>
+      <label for="apiBase">NEXUS API endpoint (local or your hosted deployment)</label>
+      <input id="apiBase" value="http://127.0.0.1:8000" />
+      <label for="tenantToken">Owner / tenant token (optional, leave empty on owner machine)</label>
+      <input id="tenantToken" type="password" placeholder="Only if your deployment requires X-Tenant-Token" autocomplete="off" />
+      <label for="agentMode">Agent mode</label>
+      <select id="agentMode">
+        <option value="autonomous">Autonomous (plan → act → observe → verify)</option>
+        <option value="deep_research">Deep Research (citations &amp; evidence audit)</option>
+        <option value="web_research">Read-only Web Research</option>
+        <option value="procurement_research">Procurement Research</option>
+      </select>
+      <label for="objective">Outcome you want completed</label>
+      <textarea id="objective" placeholder="Example: Build a verified funding-source table for RoofBot with official URLs and deadlines."></textarea>
+      <label for="context">Supplied context / constraints</label>
+      <textarea id="context" placeholder="Optional files, facts, or guardrails"></textarea>
+      <div style="height:12px"></div>
+      <button class="btn" id="runBtn" onclick="runTask()">Run autonomous task</button>
+      <div id="runResult" class="result" aria-live="polite"></div>
+      <h3>Live step log</h3>
+      <div class="log" id="log">Awaiting verified session...</div>
+    </section>
+  </div>
+  <footer>&copy; 2026 Tekron Robotics LLC · Tekron Nexus · Payments via Lili business account · All rights reserved.</footer>
+</div>
+
+<script>
+  const CONFIRMED_RECORDS_URL = "confirmed_payments.json";
+  let unlockedRef = null;
+
+  function normalizeRef(v){ return (v || "").trim().toUpperCase(); }
+  function log(msg){
+    const el = document.getElementById("log");
+    el.textContent += (el.textContent === "Awaiting verified session..." ? "" : "\n") + "[" + new Date().toLocaleTimeString() + "] " + msg;
+    el.scrollTop = el.scrollHeight;
+  }
+  async function loadConfirmedRecords(){
+    const res = await fetch(CONFIRMED_RECORDS_URL + "?v=" + Date.now(), { cache:"no-store" });
+    if (!res.ok) throw new Error("Confirmation records unavailable");
+    const data = await res.json();
+    return (data && typeof data.confirmed === "object" && data.confirmed !== null) ? data.confirmed : (data || {});
+  }
+  function getConfirmedLink(records, ref){
+    if (!Object.prototype.hasOwnProperty.call(records, ref)) return null;
+    const e = records[ref];
+    if (typeof e === "string") return e;
+    return (e && typeof e.download_url === "string" && e.download_url.trim()) ? e.download_url : null;
+  }
+  async function verifyAccess(){
+    const ref = normalizeRef(document.getElementById("refId").value);
+    const out = document.getElementById("gateResult");
+    if (!ref){ out.innerHTML = "<span class='err'>Enter your Lili reference ID.</span>"; return; }
+    out.innerHTML = "<span class='small'>Checking Tekron bank-confirmed Lili records...</span>";
+    let records;
+    try { records = await loadConfirmedRecords(); }
+    catch(e){
+      out.innerHTML = "<span class='err'>Access denied.</span> Confirmation records could not be loaded; fail-closed protection remains active.";
+      return;
+    }
+    if (!getConfirmedLink(records, ref)){
+      out.innerHTML = "<span class='err'>Not authorized.</span> This reference ID is not in Tekron's bank-confirmed Lili payment records. Manual bank reconciliation is required.";
+      document.getElementById("consoleCard").classList.add("locked");
+      unlockedRef = null;
+      return;
+    }
+    unlockedRef = ref;
+    const card = document.getElementById("consoleCard");
+    card.classList.remove("locked");
+    document.getElementById("consoleStatus").innerHTML = "<span class='ok'>UNLOCKED — bank-confirmed Lili reference " + ref + "</span>";
+    out.innerHTML = "<span class='ok'>Payment verified against Tekron bank-confirmed Lili record.</span> Console unlocked.";
+    log("Verified bank-confirmed reference " + ref + ". Ready to submit tasks to configured NEXUS API.");
+  }
+  document.getElementById("refId").addEventListener("keydown", e => { if (e.key === "Enter") verifyAccess(); });
+
+  async function runTask(){
+    if (!unlockedRef) return;
+    const base = document.getElementById("apiBase").value.replace(/\/$/, "");
+    const out = document.getElementById("runResult");
+    const objective = document.getElementById("objective").value.trim();
+    if (!objective){ out.innerHTML = "<span class='err'>Describe the outcome first.</span>"; return; }
+    const headers = { "Content-Type":"application/json" };
+    const token = document.getElementById("tenantToken").value.trim();
+    if (token) headers["X-Tenant-Token"] = token;
+    out.innerHTML = "<span class='small'>Submitting to " + base + "...</span>";
+    log("POST " + base + "/api/tasks (agent=" + document.getElementById("agentMode").value + ")");
+    try {
+      const res = await fetch(base + "/api/tasks", {
+        method:"POST", headers,
+        body: JSON.stringify({
+          title: objective.slice(0, 120),
+          objective,
+          payload: {
+            agent: document.getElementById("agentMode").value,
+            context: document.getElementById("context").value.trim(),
+            lili_ref: unlockedRef
+          }
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error((data.detail || JSON.stringify(data)));
+      const id = data.id;
+      out.innerHTML = "<span class='ok'>Task " + id + " queued.</span> Polling progress...";
+      log("Queued task " + id + " status=" + data.status);
+      for (let i = 0; i < 40; i++){
+        await new Promise(r => setTimeout(r, 1500));
+        const resp = await fetch(base + "/api/tasks/" + encodeURIComponent(id), { headers });
+        if (!resp.ok) throw new Error("Status fetch failed HTTP " + resp.status);
+        const detail = await resp.json();
+        log("status=" + detail.status + " events=" + (detail.events || []).length + " artifacts=" + (detail.artifacts || []).length);
+        if (["completed","failed","cancelled","waiting_for_approval"].includes(detail.status)){
+          const last = (detail.events || []).slice(-3).map(e => e.event_type).join(", ");
+          const artifacts = (detail.artifacts || []).map(a => "<a href='" + base + "/api/tasks/" + id + "/artifacts/" + a.id + "' target='_blank' rel='noopener'>" + a.name + "</a>").join(" · ");
+          out.innerHTML = "<span class='" + (detail.status === "completed" ? "ok" : "warn") + "'>Terminal status: " + detail.status + "</span>" +
+            (last ? "<br><span class='small'>Last events: " + last + "</span>" : "") +
+            (artifacts ? "<br>Deliverables: " + artifacts : "") + (detail.error ? "<br><span class='err'>" + detail.error + "</span>" : "");
+          return;
+        }
+      }
+      out.innerHTML = "<span class='warn'>Task still running on the backend; keep this page open or check /api/tasks/" + id + ".</span>";
+    } catch (err) {
+      out.innerHTML = "<span class='err'>Could not reach the NEXUS backend.</span> Start it on this computer with <code>uvicorn app.main:app --port 8000</code> (requires <code>pip install -r requirements.txt</code>), or enter your hosted NEXUS API URL. Details: " + String(err.message || err);
+      log("Backend error: " + String(err.message || err));
+    }
+  }
+</script>
+</body>
+</html>
