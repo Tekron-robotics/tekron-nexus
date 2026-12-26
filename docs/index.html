@@ -86,21 +86,34 @@
   </main>
 
   <script>
-    // BANK-CONFIRMED RECORDS ONLY.
-    // Bryan/Tekron adds an entry ONLY AFTER manually confirming the Lili payment in the bank account.
-    // Entering/knowing a reference ID alone NEVER authorizes access - it must match a confirmed record below.
-    const verifiedReconciliations = {
-      // "LILI-REFERENCE-ID": "https://secure-download-link-here"
-    };
+    // BANK-CONFIRMED RECORDS ONLY (loaded from confirmed_payments.json).
+    // Records are published ONLY by the reconciliation/publish process AFTER manual bank confirmation.
+    // Entering/knowing a reference ID alone NEVER authorizes access - it must match a bank-confirmed record.
+    const CONFIRMED_RECORDS_URL = "confirmed_payments.json";
 
     function normalizeRef(v){ return (v || "").trim().toUpperCase(); }
 
-    function isBankConfirmed(ref){
-      // Authorization rule: access is granted only when the reference exists in the bank-confirmed record.
-      return Object.prototype.hasOwnProperty.call(verifiedReconciliations, ref);
+    async function loadConfirmedRecords(){
+      const url = CONFIRMED_RECORDS_URL + "?v=" + Date.now();
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) throw new Error("Could not load confirmation records.");
+      const data = await res.json();
+      // Supported shapes: { confirmed: { "REF": {download_url: "..."} } } or { "REF": "url" }
+      if (data && typeof data.confirmed === "object" && data.confirmed !== null) return data.confirmed;
+      return data || {};
     }
 
-    function unlockVault() {
+    function getConfirmedLink(records, ref){
+      if (!Object.prototype.hasOwnProperty.call(records, ref)) return null;
+      const entry = records[ref];
+      if (typeof entry === "string") return entry;
+      if (entry && typeof entry === "object" && typeof entry.download_url === "string" && entry.download_url.trim()) {
+        return entry.download_url;
+      }
+      return null;
+    }
+
+    async function unlockVault() {
       const ref = normalizeRef(document.getElementById("refId").value);
       const output = document.getElementById("output");
 
@@ -109,9 +122,20 @@
         return;
       }
 
-      // Never authorize based on the entered ID alone. Check bank-confirmed records only.
-      if (isBankConfirmed(ref)) {
-        const link = verifiedReconciliations[ref];
+      output.innerHTML = "<span class='small'>Checking Tekron bank-confirmed Lili records...</span>";
+
+      let records;
+      try {
+        records = await loadConfirmedRecords();
+      } catch (e) {
+        // Fail closed: no confirmation data = no access.
+        output.innerHTML = "<span class='err'>Unable to verify right now.</span> Confirmation records could not be loaded. For security, access is denied until bank-confirmed verification is available.";
+        return;
+      }
+
+      // Never authorize based on the entered ID alone. Access only on a bank-confirmed record match.
+      const link = getConfirmedLink(records, ref);
+      if (link) {
         const safe = encodeURI(link);
         output.innerHTML = "<span class='ok'>Payment verified against Tekron bank-confirmed Lili record.</span><br><br><a class='btn secondary' href='" + safe + "' target='_blank' rel='noopener noreferrer'>Open Secure Access / Download</a>";
         return;

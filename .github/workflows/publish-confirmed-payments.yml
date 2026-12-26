@@ -1,0 +1,38 @@
+﻿name: Publish bank-confirmed Lili access
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/lili_reconciled_payments.csv"
+      - "scripts/publish_confirmed_payments.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-confirmed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Publish bank-confirmed references
+        env:
+          NEXUS_DOWNLOAD_URL: ${{ vars.NEXUS_DOWNLOAD_URL }}
+        run: python scripts/publish_confirmed_payments.py
+      - name: Commit and push confirmed records
+        run: |
+          if git diff --quiet; then
+            echo "No changes to publish."
+            exit 0
+          fi
+          git config user.name "tekron-agent"
+          git config user.email "tekron@tekronrobotics.com"
+          git add docs/confirmed_payments.json data/verified_revenue_ledger.csv data/lili_reconciled_payments.csv
+          git commit -m "Auto-publish bank-confirmed Lili access records" || exit 0
+          git push

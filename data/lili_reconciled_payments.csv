@@ -1,0 +1,3 @@
+﻿name,amount,currency,payer_email,status,download_url
+# Add bank-confirmed Lili payments below (one per line). Example:
+# LILI-ABC123,29.00,USD,customer@example.com,BANK_CONFIRMED,https://your-secure-download-link
