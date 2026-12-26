@@ -67,7 +67,7 @@
 
     <section class="card">
       <h2>Access your purchase</h2>
-      <p>Enter the Lili payment reference / transaction ID you received after payment. If your payment has been bank-confirmed, your secure access link will appear.</p>
+      <p>Enter the Lili payment reference / transaction ID you received after payment. <strong>Entering a reference ID does not grant access.</strong> Access is released only when the ID matches a Tekron bank-confirmed Lili payment record.</p>
 
       <label for="refId">Lili reference / transaction ID</label>
       <input type="text" id="refId" placeholder="e.g. LILI-XXXXXXX" autocomplete="off" />
@@ -76,7 +76,7 @@
       <div id="output" class="result" aria-live="polite"></div>
 
       <div class="divider"></div>
-      <p class="small"><strong>Not confirmed yet?</strong> Bank reconciliation is manual for security. If you just paid, check back after confirmation, or contact Tekron with your reference ID.</p>
+      <p class="small"><strong>Authorization rule:</strong> A reference ID is accepted for lookup only. It is checked against Tekron's bank-confirmed Lili payment records. The secure download is released only after a confirmed match. Manual bank reconciliation is required.</p>
       <p class="small">Support: <a class="inline" href="mailto:support@tekronrobotics.com">support@tekronrobotics.com</a></p>
     </section>
 
@@ -86,13 +86,19 @@
   </main>
 
   <script>
-    // Bank-confirmed Lili references -> secure access links.
-    // Bryan/Tekron updates this list after confirming payment in the Lili business account.
+    // BANK-CONFIRMED RECORDS ONLY.
+    // Bryan/Tekron adds an entry ONLY AFTER manually confirming the Lili payment in the bank account.
+    // Entering/knowing a reference ID alone NEVER authorizes access - it must match a confirmed record below.
     const verifiedReconciliations = {
-      "LILI-TEST-999": "https://tekronrobotics.com/downloads/nexus-archive?order=LILI-TEST-999&token=verified_lili_grant"
+      // "LILI-REFERENCE-ID": "https://secure-download-link-here"
     };
 
     function normalizeRef(v){ return (v || "").trim().toUpperCase(); }
+
+    function isBankConfirmed(ref){
+      // Authorization rule: access is granted only when the reference exists in the bank-confirmed record.
+      return Object.prototype.hasOwnProperty.call(verifiedReconciliations, ref);
+    }
 
     function unlockVault() {
       const ref = normalizeRef(document.getElementById("refId").value);
@@ -103,13 +109,15 @@
         return;
       }
 
-      const link = verifiedReconciliations[ref];
-      if (link) {
+      // Never authorize based on the entered ID alone. Check bank-confirmed records only.
+      if (isBankConfirmed(ref)) {
+        const link = verifiedReconciliations[ref];
         const safe = encodeURI(link);
-        output.innerHTML = "<span class='ok'>Payment verified (Lili, bank-confirmed).</span><br><br><a class='btn secondary' href='" + safe + "' target='_blank' rel='noopener noreferrer'>Open Secure Access / Download</a>";
-      } else {
-        output.innerHTML = "<span class='err'>Reference not found yet.</span> If you just paid, your Lili payment may not be reconciled yet. Please check back after bank confirmation, or contact <a class='inline' href='mailto:support@tekronrobotics.com'>support@tekronrobotics.com</a> with your reference ID.";
+        output.innerHTML = "<span class='ok'>Payment verified against Tekron bank-confirmed Lili record.</span><br><br><a class='btn secondary' href='" + safe + "' target='_blank' rel='noopener noreferrer'>Open Secure Access / Download</a>";
+        return;
       }
+
+      output.innerHTML = "<span class='err'>Not authorized.</span> This reference ID was not found in Tekron's bank-confirmed Lili payment records. Entering a reference ID does not grant access. If you just paid, wait for manual bank reconciliation, or contact <a class='inline' href='mailto:support@tekronrobotics.com'>support@tekronrobotics.com</a> with your reference ID.";
     }
 
     document.getElementById("refId").addEventListener("keydown", function(e){
