@@ -5,14 +5,18 @@ on:
     branches: [main]
     paths:
       - "data/lili_reconciled_payments.csv"
-      - "scripts/publish_confirmed_payments.py"
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: publish-confirmed-lili
+  cancel-in-progress: false
+
 jobs:
   publish-confirmed:
+    if: ${{ !contains(github.event.head_commit.message, 'Auto-publish bank-confirmed') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
